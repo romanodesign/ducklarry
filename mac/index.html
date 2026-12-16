@@ -83,7 +83,15 @@
   .section { padding-top: clamp(88px, 12vw, 168px); }
   .section h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
   .lede { margin-top: 16px; max-width: 36em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
-  .grid { display: grid; gap: clamp(16px, 2vw, 28px); margin-top: 40px; }
+  /* The lesson step by step: each shot of the app on its own, its words
+     beside it, not on it; the shots take turns left and right. */
+  .steps { list-style: none; display: grid; gap: clamp(64px, 9vw, 128px); margin-top: clamp(48px, 6vw, 80px); }
+  .step { display: grid; gap: 28px; align-items: center; }
+  .step-n { display: block; margin-bottom: 14px; color: var(--pink-ink); font-size: 40px; font-weight: 700;
+            letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .step h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; }
+  .step p { margin-top: 14px; max-width: 22em; color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; }
+  .step .shot { width: 100%; max-width: 480px; justify-self: center; }
 
   .end { text-align: center; padding-top: clamp(104px, 14vw, 200px); padding-bottom: clamp(120px, 14vw, 200px); }
   .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
@@ -130,7 +138,8 @@
     .dock { padding-left: 8px; }
   }
   @media (min-width: 720px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
+    .step:nth-child(even) .step-text { order: 2; }
     .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 1080px) {
@@ -165,8 +174,8 @@
   <p class="note">Get a free month of Pro when it’s ready.</p>
   <div class="shot lead-shot">
     <picture>
-      <source srcset="../img/mac/1-words.avif" type="image/avif">
-      <img src="../img/mac/1-words.jpg" width="1600" height="1000" fetchpriority="high" alt="Learning with a tutor? Every lesson becomes words in your own dictionary. DuckLarry for Mac shows the new words from a lesson, each with its meaning, ready to send to your phone.">
+      <source srcset="../img/mac2/1-words-full.avif" type="image/avif">
+      <img src="../img/mac2/1-words-full.jpg" width="1600" height="1000" fetchpriority="high" alt="DuckLarry for Mac on a Mac's desktop: the new words from a lesson, each with its meaning, ticked to keep, ready to send to your phone.">
     </picture>
   </div>
 </header>
@@ -174,24 +183,36 @@
 <main>
 <section class="wrap section" aria-labelledby="how">
   <h2 id="how">From the call to your phone.</h2>
-  <ul class="grid">
-    <li class="shot"><picture>
-      <source srcset="../img/mac/2-call.avif" type="image/avif">
-      <img src="../img/mac/2-call.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Lesson time? When a call starts, DuckLarry offers to listen in one click.">
-    </picture></li>
-    <li class="shot"><picture>
-      <source srcset="../img/mac/3-listening.avif" type="image/avif">
-      <img src="../img/mac/3-listening.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Just talk. Speech becomes text on your Mac. Nothing is recorded.">
-    </picture></li>
-    <li class="shot"><picture>
-      <source srcset="../img/mac/4-known.avif" type="image/avif">
-      <img src="../img/mac/4-known.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Already know it? Words already in your dictionary wait in their own tab.">
-    </picture></li>
-    <li class="shot"><picture>
-      <source srcset="../img/mac/5-sent.avif" type="image/avif">
-      <img src="../img/mac/5-sent.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Off to your phone. Your words arrive in DuckLarry, grouped by lesson.">
-    </picture></li>
-  </ul>
+  <ol class="steps">
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">01</span><h3>Lesson time?</h3><p>When a call starts, DuckLarry offers to listen in one click.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../img/mac2/2-call.avif" type="image/avif">
+        <img src="../img/mac2/2-call.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="The DuckLarry panel under the menu bar: a call has started, is it a lesson? The lesson is in Spanish, explanations in English, and a pink Start Lesson button.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">02</span><h3>Just talk</h3><p>Speech becomes text on your Mac. Nothing is recorded.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../img/mac2/3-listening.avif" type="image/avif">
+        <img src="../img/mac2/3-listening.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="The DuckLarry panel during a lesson: listening for 43 minutes to you and the call, with an End Lesson button. It ends by itself when the call ends.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">03</span><h3>Already know it?</h3><p>Words already in your dictionary wait in their own tab.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../img/mac2/4-known.avif" type="image/avif">
+        <img src="../img/mac2/4-known.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="The lesson's words on the Mac, on the In Your Dictionary tab: nine words you already have, such as semana, week, and trabajar, to work.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">04</span><h3>Off to your phone</h3><p>Your words arrive in DuckLarry, grouped by lesson.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../img/mac2/5-sent.avif" type="image/avif">
+        <img src="../img/mac2/5-sent.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="The lesson's window after sending: 13 words are on their way to your phone, listed with their meanings, one left out.">
+      </picture></div>
+    </li>
+  </ol>
 </section>
 
 <section class="wrap end" aria-labelledby="wait">
