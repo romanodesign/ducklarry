@@ -60,13 +60,14 @@ a { color: inherit; }
 .home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
         font-weight: 700; font-size: 18px; letter-spacing: -0.02em; min-height: 44px; }
 .home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
-.langs { display: flex; margin-right: auto; gap: 2px; padding: 3px; border-radius: 12px; background: var(--veil); }
-.langs a { display: flex; align-items: center; justify-content: center; min-width: 44px; height: 38px; padding: 0 8px;
+.langs { display: flex; margin-right: auto; gap: 2px; padding: 3px; border-radius: 11px; background: var(--veil); }
+.langs a { display: flex; align-items: center; justify-content: center; min-width: 44px; height: 32px; padding: 0 8px;
            border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
 .langs a[aria-current] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px var(--shade); }
 
-.bar .key { min-height: 44px; padding: 0 16px 2px; border: 0; border-radius: 12px; gap: 8px; font-family: inherit; font-size: 15px; cursor: pointer; }
-.bar .light { display: none; } .bar .light + .key { margin-left: -8px; }
+/* Its keys are sized by header.css, as on the start page. */
+.bar .key { border: 0; gap: 8px; font-family: inherit; cursor: pointer; }
+.bar .light { display: none; }
 .bar .i { width: 20px; height: 20px; }
 .bar .short { display: none; }
 /* The list the bar's key opens: under the bar, at its right edge. */
@@ -300,7 +301,10 @@ footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-hei
 
 @media (max-width: 559px) { .sheet .key { width: 100%; } }
 /* On a phone the key says it in two words, and the duck alone stands for the name. */
-@media (max-width: 679px) { .nav .home { gap: 0; font-size: 0; } .nav .bar { gap: 10px; } .bar .key { padding: 0 12px 2px; font-size: 14px; } .bar .key > * { display: none; } .bar .key .short { display: inline; } }
+@media (max-width: 679px) { .nav .home { gap: 0; font-size: 0; } .nav .bar { gap: 10px; } .bar .key > * { display: none; } .bar .key .short { display: inline; } }
+@media (max-width: 374px) { .langs a { min-width: 36px; padding: 0 6px; } }
+@media (max-width: 359px) { .nav .bar { gap: 6px; } }
+@media (max-width: 339px) { .langs a { min-width: 0; padding: 0 4px; } }
 @media (max-width: 559px) { .bird .top { grid-template-columns: minmax(0, 1fr) 106px; } .bird .top > div { display: contents; }
   .bird .top img { grid-area: 1 / 2; margin: -4px 0 -6px; } .bird .top h3 + p { grid-column: 1 / -1; } }
 @media (max-width: 359px) { .bento { grid-template-columns: minmax(0, 1fr); } .bird .top { grid-template-columns: minmax(0, 1fr) 84px; } }
@@ -332,8 +336,12 @@ footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-hei
   .bento li:first-child { grid-area: 1 / 1 / 3 / 2; } .bento li:last-child { grid-column: 2 / -1; }
   .bento b { padding-bottom: 56px; } .bento li:first-child b { margin-left: -3px; font-size: 240px; } .bento span { margin-left: 3px; }
 }
+/* Both keys fit in the bar from 960 px, in every language; below that the
+   dock at the bottom holds them. */
+@media (min-width: 960px) {
+  .dock { display: none; } .bar .light { display: inline-flex; } .bar .light + .key { margin-left: -8px; }
+}
 @media (min-width: 900px) {
-  .dock { display: none; } .bar .light { display: inline-flex; }
   footer .links { grid-template-columns: repeat(3, auto); justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .key, .key:active, .tap, .dock, summary::after { transition: none; } .key:active, .tap:active { transform: none; } }
