@@ -13,6 +13,11 @@ https://ducklarry.com/.
 - `mac/` — DuckLarry for Mac, before it is in the App Store: what it does in
   a lesson, and the form to hear when it is out. The form is a Google Form;
   the privacy policy describes it.
+- `partners/` — the offer for language teachers and schools, in English
+  (`partners/`), Ukrainian (`partners/uk/`) and Spanish (`partners/es/`), each
+  with the same offer as a PDF. The English address sends a reader whose
+  browser is in Ukrainian or Spanish to that language. The early-bird button
+  opens a Google Form; the privacy policy describes it.
 - `beta/` — the page for beta testers (16–30 November 2026), in English and
   Ukrainian: what DuckLarry is, how to install it through TestFlight's public
   link, and how to send feedback. Not indexed by search engines.
