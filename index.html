@@ -76,6 +76,12 @@
   .nav-links { display: flex; align-items: center; gap: 22px; }
   .nav-links .link { text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 0; }
   .nav-links .link:hover { color: var(--pink-ink); }
+  /* On a narrow screen the bar has no room for this link: it stands on a line
+     of its own under the bar and scrolls away with the page. */
+  .under-nav { display: none; padding: 11px var(--gutter); border-bottom: 1px solid var(--line); text-align: center;
+               text-decoration: none; font-size: 15px; font-weight: 500; }
+  .under-nav:hover { color: var(--pink-ink); }
+  .under-nav:focus-visible { outline-offset: -3px; }
 
   /* The first screen: the name, what it is, the two ways in, the film. */
   .hero { text-align: center; padding-top: clamp(40px, 4.6vw, 64px); }
@@ -247,6 +253,10 @@
   .foot-col a:hover { color: var(--pink-ink); }
   .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
+  @media (max-width: 719px) {
+    .nav-links .link--wide { display: none; }
+    .under-nav { display: block; }
+  }
   @media (max-width: 559px) {
     .s { display: inline; }
     .nav-links .link { display: none; }
@@ -290,10 +300,12 @@
     <a class="home" href="./"><img src="img/icon.png" width="30" height="30" alt="">DuckLarry</a>
     <div class="nav-links">
       <a class="link" href="mac/">DuckLarry for Mac</a>
+      <a class="link link--wide" href="partners/">For schools and teachers</a>
       <a class="key key--small" href="https://apps.apple.com/app/id6824313956">Get the app</a>
     </div>
   </div>
 </nav>
+<a class="under-nav" href="partners/">For schools and teachers</a>
 
 <header class="wrap hero">
   <h1><img src="img/ducklarry.svg" width="555" height="110" alt="DuckLarry"></h1>
@@ -432,7 +444,7 @@
         <span>DuckLarry</span>
         <a href="https://apps.apple.com/app/id6824313956">For iPhone</a>
         <a href="mac/">For Mac</a>
-        <a href="partners/">For teachers and schools</a>
+        <a href="partners/">For schools and teachers</a>
       </div>
       <div class="foot-col">
         <span>Privacy</span>
