@@ -9,7 +9,8 @@ https://ducklarry.com/.
 - `index.html` — the start page, also the App Store support address: what
   DuckLarry does, with the app's own screens, film, medals and farm, and the
   App Store badge. Its pictures are in `img/`, its films in `video/`, the
-  badge in `badges/`.
+  badge in `badges/`: Apple's black one, and Apple's white one for the dark
+  theme on screen.
 - `mac/` — DuckLarry for Mac, before it is in the App Store: what it does in
   a lesson, and the form to hear when it is out. The form is a Google Form;
   the privacy policy describes it.

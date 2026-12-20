@@ -64,6 +64,9 @@
   .key--light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
   .badge { display: block; border-radius: 9px; }
   .badge img { height: 52px; width: auto; }
+  /* Apple's black badge; in the dark theme on screen, Apple's white one. */
+  .badge .on-dark { display: none; }
+  @media screen and (prefers-color-scheme: dark) { .badge .on-light { display: none; } .badge .on-dark { display: block; } }
 
   /* The bar along the top is header.css. */
   .home { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
@@ -296,7 +299,7 @@
   <p class="display">The dictionary you build yourself.</p>
   <p class="sub">Say a new word and DuckLarry adds its meaning, every form and its topic. Then learn your words in short sprints.</p>
   <div class="ways">
-    <a class="badge" href="https://apps.apple.com/app/id6824313956"><img src="badges/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store"></a>
+    <a class="badge" href="https://apps.apple.com/app/id6824313956"><img class="on-light" src="badges/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store"><img class="on-dark" src="badges/download-on-the-app-store-white.svg" width="156" height="52" alt="Download on the App Store"></a>
     <a class="key key--light" href="mac/">DuckLarry for Mac</a>
   </div>
   <p class="note">Free to start · For iPhone</p>
