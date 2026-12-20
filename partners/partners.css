@@ -7,7 +7,7 @@
         --pink: #FF57D5; --pink-band: #D2009D; --pink-ink: #DC00A5; --yellow: #F8D01D; --yellow-band: #CFA700; --green: #A6E630; --none: rgba(118, 118, 128, .16);
         --bg: #ffffff; --text: #1d1d1f; --body: #37373c; --soft: #55555b; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea;
         --tint: #fff0fb; --mark: #fdf0b4; --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --line-strong: #c7c7cc; --glass: rgba(255, 255, 255, .86); --shade: rgba(0, 0, 0, .18); --veil: rgba(29, 29, 31, .06);
-        --gutter: 22px; --col: 782px; --bar: 1100px; --edge: clamp(20px, 6.4vw, 92px);
+        --gutter: 22px; --col: 782px; --edge: clamp(20px, 6.4vw, 92px);
         /* What parts the page: a wave, never a straight line. One tile, two humps; `round` fits whole waves to the width. */
         --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23c7c7cc' stroke-width='1.6'/%3E%3C/svg%3E");
         --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
@@ -55,11 +55,8 @@ a { color: inherit; }
 .contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 .contacts .key { grid-column: 1 / -1; }
 
-.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
-       border-bottom: 1px solid var(--line); }
-.nav .bar { display: flex; align-items: center; gap: 18px; height: 60px;
-            max-width: var(--bar); margin: 0 auto; padding: 0 var(--gutter); }
+/* The bar itself, its width and height, is the site's: header.css. */
+.nav .bar { gap: 18px; }
 .home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
         font-weight: 700; font-size: 18px; letter-spacing: -0.02em; min-height: 44px; }
 .home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
@@ -73,7 +70,7 @@ a { color: inherit; }
 .bar .i { width: 20px; height: 20px; }
 .bar .short { display: none; }
 /* The list the bar's key opens: under the bar, at its right edge. */
-.reach { position: fixed; inset: auto; top: 66px; right: max(var(--gutter), calc((100% - var(--bar)) / 2 + var(--gutter))); width: min(300px, calc(100% - 2 * var(--gutter)));
+.reach { position: fixed; inset: auto; top: 70px; right: max(var(--nav-edge), calc((100% - 1256px) / 2)); width: min(300px, calc(100% - 2 * var(--gutter)));
          margin: 0; padding: 6px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
 .reach p { padding: 10px 12px 8px; font-size: 15px; font-weight: 500; line-height: 1.35; }
 .reach li > * { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 12px; border-radius: 12px; text-decoration: none; }
@@ -101,7 +98,7 @@ h1 { font-size: clamp(34px, 9.6vw, 54px); line-height: 1.04; } h1 span { display
 .film.paused button .play { display: block; }
 
 section { padding-top: clamp(48px, 10vw, 76px); }
-h2 { font-size: clamp(26px, 7vw, 34px); line-height: 1.12; } h2[id] { scroll-margin-top: 84px; }
+h2 { font-size: clamp(26px, 7vw, 34px); line-height: 1.12; } h2[id] { scroll-margin-top: 88px; }
 h2 + p, h2 + .big { margin-top: 14px; }
 .big { color: var(--text); font-size: clamp(18px, 4.8vw, 21px); font-weight: 500; line-height: 1.42; letter-spacing: -0.02em; }
 p + p, .big + p { margin-top: 12px; }
@@ -223,7 +220,7 @@ h2.offer { display: flex; align-items: center; gap: 14px; color: var(--muted); f
 
 /* Early birds: an offer on a card of its own. Who it is for, three figures in the order they come,
    what schools alone will have, and the key. */
-.bird { scroll-margin-top: 76px; margin-top: clamp(36px, 7vw, 56px); padding: clamp(20px, 4.4vw, 30px) clamp(16px, 4.2vw, 28px) clamp(22px, 4.6vw, 32px); border-radius: 24px; background: var(--yellow); color: #1d1d1f;
+.bird { scroll-margin-top: 80px; margin-top: clamp(36px, 7vw, 56px); padding: clamp(20px, 4.4vw, 30px) clamp(16px, 4.2vw, 28px) clamp(22px, 4.6vw, 32px); border-radius: 24px; background: var(--yellow); color: #1d1d1f;
         box-shadow: inset 0 -6px 4px -1px var(--yellow-band); }
 .bird h3, .bird h4 { color: #1d1d1f; }
 .bird .top { display: grid; grid-template-columns: minmax(0, 1fr) 168px; align-items: center; gap: 4px 12px; }
@@ -347,7 +344,7 @@ footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-hei
           --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23c7c7cc' stroke-width='1.6'/%3E%3C/svg%3E");
           --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
   .nav .langs, .nav .key, .dock, footer .home, footer .links, .sheet { display: none; } footer { padding: 12px 0 0; background: none; } footer .small { margin: 0; color: #6e6e73; font-size: 10px; }
-  .nav { position: static; border: 0; } .wide { padding: 0 var(--gutter); } .film { margin: 14px 0 0; border-radius: 14px; } .film button { display: none; }
+  .nav { position: static; border: 0; } .nav .bar { height: 60px; max-width: none; padding: 0 var(--gutter); } .wide { padding: 0 var(--gutter); } .film { margin: 14px 0 0; border-radius: 14px; } .film button { display: none; }
   body { font-size: 12.5px; } section { padding-top: 22px; } .hero { padding-top: 8px; }
   h1 { font-size: 34px; } h2 { font-size: 23px; } h2.offer { font-size: 11px; } h3 { font-size: 17px; } .lead, .big { font-size: 15px; }
   .tiles > li, .path, .gift, .wins li, .steps li, details, .key, .end { break-inside: avoid; } h2, h3 { break-after: avoid; }

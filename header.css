@@ -1,0 +1,31 @@
+/* The bar along the top of every page: one width, one height, one glass.
+   What stands in it is each page's own. The colours come from the page. */
+:root { --nav-edge: clamp(20px, 6.4vw, 92px); }
+
+.nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 86%, transparent);
+       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+       border-bottom: 1px solid var(--line); }
+.nav-bar { display: flex; align-items: center; gap: 32px; height: 64px;
+           max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+
+/* The pages start at the name; the key stands at the far end. On a narrow
+   screen they have no room in the bar: they go on a line of their own under
+   it, which scrolls away with the page. */
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links + .key { margin-left: auto; }
+.nav-links .link, .under-nav .link { text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.nav-links .link { padding: 10px 0; }
+.nav-links .link:hover, .under-nav .link:hover { color: var(--pink-ink); }
+.under-nav { display: none; gap: 22px; padding: 0 var(--nav-edge); border-bottom: 1px solid var(--line); }
+.under-nav .link { padding: 11px 0; }
+.soon { display: inline-block; margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: #A6E630; color: #000;
+        font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; vertical-align: 1px; }
+
+@media (max-width: 719px) {
+  .nav-links { display: none; }
+  .under-nav { display: flex; }
+}
+@media (max-width: 359px) {
+  .under-nav { gap: 14px; }
+  .under-nav .link { font-size: 14px; }
+}
