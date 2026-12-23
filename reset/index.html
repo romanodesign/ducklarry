@@ -40,6 +40,94 @@
     }
   })();
 </script>
+<script>
+  // The page's words in the reader's language: Ukrainian or Spanish when the
+  // browser asks for it, English otherwise. `inMyLanguage` gives the words
+  // for one English sentence; `translate` turns the ones on the page.
+  (function () {
+    var words = {
+      "Choose a new password":
+        ["Обери новий пароль",
+         "Elige una contraseña nueva"],
+      "For your DuckLarry account. At least 6 characters.":
+        ["Для твого акаунта DuckLarry. Щонайменше 6 символів.",
+         "Para tu cuenta de DuckLarry. Al menos 6 caracteres."],
+      "New password":
+        ["Новий пароль",
+         "Contraseña nueva"],
+      "Show password":
+        ["Показати пароль",
+         "Mostrar contraseña"],
+      "Hide password":
+        ["Сховати пароль",
+         "Ocultar contraseña"],
+      "Save password":
+        ["Зберегти пароль",
+         "Guardar contraseña"],
+      "Saving…":
+        ["Зберігаю…",
+         "Guardando…"],
+      "Password changed":
+        ["Пароль змінено",
+         "Contraseña cambiada"],
+      "Go back to DuckLarry and sign in with your email and your new password.":
+        ["Повернися в DuckLarry й увійди за допомогою пошти й нового пароля.",
+         "Vuelve a DuckLarry e inicia sesión con tu correo y tu contraseña nueva."],
+      "This link didn't work":
+        ["Посилання не спрацювало",
+         "El enlace no ha funcionado"],
+      "It may have expired or been used already. In DuckLarry, tap “Forgot password?” again for a new link. If that doesn't help, write to us at":
+        ["Можливо, його термін минув або його вже використано. Натисни в DuckLarry «Не памʼятаєш пароль?» ще раз, щоб отримати нове посилання. Якщо це не допоможе, напиши нам:",
+         "Puede que haya caducado o que ya se haya usado. En DuckLarry, toca otra vez «¿Olvidaste tu contraseña?» para recibir un enlace nuevo. Si eso no lo soluciona, escríbenos a"],
+      "Too many attempts just now. Wait a minute and try again.":
+        ["Забагато спроб. Зачекай хвилину й спробуй ще раз.",
+         "Demasiados intentos seguidos. Espera un minuto y vuelve a intentarlo."],
+      "Something went wrong (error {n}). Try again in a moment.":
+        ["Щось пішло не так (помилка {n}). Спробуй ще раз за мить.",
+         "Algo ha fallado (error {n}). Vuelve a intentarlo en un momento."],
+      "Use at least 6 characters.":
+        ["Потрібно щонайменше 6 символів.",
+         "Usa al menos 6 caracteres."],
+      "That password is too long. Choose a shorter one.":
+        ["Цей пароль задовгий. Обери коротший.",
+         "Esa contraseña es demasiado larga. Elige una más corta."],
+      "That's the password the account has already. Choose another, or go back to the app and sign in with it.":
+        ["Це і є поточний пароль твого акаунта. Обери інший або повернися в застосунок і увійди з ним.",
+         "Esa ya es la contraseña de la cuenta. Elige otra, o vuelve a la app e inicia sesión con ella."],
+      "Choose a stronger password — a longer one, or one you haven't used anywhere else.":
+        ["Обери надійніший пароль: довший або такий, якого немає більше ніде.",
+         "Elige una contraseña más segura: más larga, o una que no uses en ningún otro sitio."],
+      "That password can't be used. Choose another one, of at least 6 characters.":
+        ["Цей пароль не підходить. Обери інший, щонайменше 6 символів.",
+         "Esa contraseña no se puede usar. Elige otra, de al menos 6 caracteres."],
+      "No connection. Try again when you have signal.":
+        ["Немає звʼязку. Спробуй ще раз, коли зʼявиться мережа.",
+         "Sin conexión. Vuelve a intentarlo cuando tengas cobertura."]
+    };
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    var code = "en";
+    for (var i = 0; i < list.length; i++) {
+      var c = String(list[i]).slice(0, 2).toLowerCase();
+      if (c === "en" || c === "uk" || c === "es") { code = c; break; }
+    }
+    document.documentElement.lang = code;
+    window.inMyLanguage = function (text) {
+      var said = code !== "en" && words[text];
+      return said ? said[code === "uk" ? 0 : 1] : text;
+    };
+    window.translate = function () {
+      if (code === "en") return;
+      var walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), node;
+      while ((node = walker.nextNode())) {
+        var bare = node.data.trim();
+        if (bare && words[bare]) node.data = node.data.replace(bare, window.inMyLanguage(bare));
+      }
+      document.querySelectorAll("main [aria-label]").forEach(function (x) {
+        x.setAttribute("aria-label", window.inMyLanguage(x.getAttribute("aria-label")));
+      });
+    };
+  })();
+</script>
 <style>
   @font-face { font-family: "Rubik"; src: url("../fonts/Rubik.woff2") format("woff2");
                font-weight: 400 900; font-style: normal; font-display: swap; }
@@ -109,6 +197,7 @@
 </main>
 <script>
   (function () {
+    translate();
     // The project's public key, as the app carries it: it names the project,
     // not a person, and reaches nobody's data on its own.
     var server = "https://ahppbrsueguewvvxgusi.supabase.co";
@@ -157,7 +246,7 @@
       var shown = input.type === "password";
       input.type = shown ? "text" : "password";
       field.classList.toggle("shown", shown);
-      eye.setAttribute("aria-label", shown ? "Hide password" : "Show password");
+      eye.setAttribute("aria-label", inMyLanguage(shown ? "Hide password" : "Show password"));
       input.focus();
     });
 
@@ -181,9 +270,9 @@
               link.session = body.access_token;
               return link.session;
             }
-            if (answer.status === 429) throw { say: "Too many attempts just now. Wait a minute and try again." };
+            if (answer.status === 429) throw { say: inMyLanguage("Too many attempts just now. Wait a minute and try again.") };
             if (answer.ok || failed(answer, body) || answer.status === 400) throw { failed: true };
-            throw { say: "Something went wrong (error " + answer.status + "). Try again in a moment." };
+            throw { say: inMyLanguage("Something went wrong (error {n}). Try again in a moment.").replace("{n}", answer.status) };
           });
         });
     }
@@ -193,11 +282,11 @@
       if (finished || save.disabled) return;
       if (!link.code && !link.session) { show("failed"); return; }
       var password = input.value;
-      if (letters(password) < 6) { say("Use at least 6 characters."); return; }
-      if (bytes(password) > 72) { say("That password is too long. Choose a shorter one."); return; }
+      if (letters(password) < 6) { say(inMyLanguage("Use at least 6 characters.")); return; }
+      if (bytes(password) > 72) { say(inMyLanguage("That password is too long. Choose a shorter one.")); return; }
       say("");
       save.disabled = true;
-      save.textContent = "Saving…";
+      save.textContent = inMyLanguage("Saving…");
       session()
         .then(function (token) {
           return fetch(server + "/auth/v1/user", { method: "PUT",
@@ -215,26 +304,26 @@
           return answer.json().catch(function () { return {}; }).then(function (body) {
             var code = codeOf(body);
             if (code === "same_password") {
-              say("That's the password the account has already. Choose another, or go back to the app and sign in with it.");
+              say(inMyLanguage("That's the password the account has already. Choose another, or go back to the app and sign in with it."));
             } else if (code === "weak_password") {
-              say("Choose a stronger password — a longer one, or one you haven't used anywhere else.");
+              say(inMyLanguage("Choose a stronger password — a longer one, or one you haven't used anywhere else."));
             } else if (code === "validation_failed" || answer.status === 400) {
-              say("That password can't be used. Choose another one, of at least 6 characters.");
+              say(inMyLanguage("That password can't be used. Choose another one, of at least 6 characters."));
             } else if (answer.status === 429) {
-              say("Too many attempts just now. Wait a minute and try again.");
+              say(inMyLanguage("Too many attempts just now. Wait a minute and try again."));
             } else if (failed(answer, body)) {
               link.session = null;
               show("failed");
             } else {
-              say("Something went wrong (error " + answer.status + "). Try again in a moment.");
+              say(inMyLanguage("Something went wrong (error {n}). Try again in a moment.").replace("{n}", answer.status));
             }
           });
         })
         .catch(function (trouble) {
           if (trouble && trouble.failed) { show("failed"); return; }
-          say(trouble && trouble.say ? trouble.say : "No connection. Try again when you have signal.");
+          say(trouble && trouble.say ? trouble.say : inMyLanguage("No connection. Try again when you have signal."));
         })
-        .then(function () { save.disabled = false; save.textContent = "Save password"; });
+        .then(function () { save.disabled = false; save.textContent = inMyLanguage("Save password"); });
     });
   })();
 </script>

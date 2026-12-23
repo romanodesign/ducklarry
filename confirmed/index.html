@@ -29,6 +29,49 @@
     }
   })();
 </script>
+<script>
+  // The page's words in the reader's language: Ukrainian or Spanish when the
+  // browser asks for it, English otherwise. `inMyLanguage` gives the words
+  // for one English sentence; `translate` turns the ones on the page.
+  (function () {
+    var words = {
+      "Email confirmed":
+        ["Пошту підтверджено",
+         "Correo confirmado"],
+      "Your DuckLarry account is ready. Go back to the app and sign in with your email and password.":
+        ["Твій акаунт DuckLarry готовий. Повернися в застосунок і увійди за допомогою пошти й пароля.",
+         "Tu cuenta de DuckLarry está lista. Vuelve a la app e inicia sesión con tu correo y tu contraseña."],
+      "This link didn't work":
+        ["Посилання не спрацювало",
+         "El enlace no ha funcionado"],
+      "It may have expired or been used already. Go back to DuckLarry and try signing in with your email and password: if the address is confirmed, you'll get in. If not, write to us at":
+        ["Можливо, його термін минув або його вже використано. Повернися в DuckLarry і спробуй увійти за допомогою пошти й пароля: якщо адресу підтверджено, вхід спрацює. Якщо ні, напиши нам:",
+         "Puede que haya caducado o que ya se haya usado. Vuelve a DuckLarry e intenta iniciar sesión con tu correo y tu contraseña: si la dirección está confirmada, podrás entrar. Si no, escríbenos a"]
+    };
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    var code = "en";
+    for (var i = 0; i < list.length; i++) {
+      var c = String(list[i]).slice(0, 2).toLowerCase();
+      if (c === "en" || c === "uk" || c === "es") { code = c; break; }
+    }
+    document.documentElement.lang = code;
+    window.inMyLanguage = function (text) {
+      var said = code !== "en" && words[text];
+      return said ? said[code === "uk" ? 0 : 1] : text;
+    };
+    window.translate = function () {
+      if (code === "en") return;
+      var walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), node;
+      while ((node = walker.nextNode())) {
+        var bare = node.data.trim();
+        if (bare && words[bare]) node.data = node.data.replace(bare, window.inMyLanguage(bare));
+      }
+      document.querySelectorAll("main [aria-label]").forEach(function (x) {
+        x.setAttribute("aria-label", window.inMyLanguage(x.getAttribute("aria-label")));
+      });
+    };
+  })();
+</script>
 <style>
   @font-face { font-family: "Rubik"; src: url("../fonts/Rubik.woff2") format("woff2");
                font-weight: 400 900; font-style: normal; font-display: swap; }
@@ -50,7 +93,7 @@
 </head>
 <body>
 <main>
-<section lang="en">
+<section>
 <div class="ok">
 <h1>Email confirmed</h1>
 <p>Your DuckLarry account is ready. Go back to the app and sign in with your email and password.</p>
@@ -62,5 +105,6 @@
 </section>
 
 </main>
+<script>translate();</script>
 </body>
 </html>

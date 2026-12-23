@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="uk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<link rel="canonical" href="https://ducklarry.com/uk/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/">
+<meta property="og:url" content="https://ducklarry.com/uk/">
+<!-- /language -->
+<title>DuckLarry: застосунок для вивчення слів із власним словником</title>
+<meta name="description" content="Збирай власний словник: скажи нове слово, і DuckLarry додасть значення, форми й тему. Потім вчи свої слова в коротких спринтах і бережи DuckLarry від лиса.">
+<meta name="apple-itunes-app" content="app-id=6824313956">
+<meta property="og:site_name" content="DuckLarry">
+<meta property="og:title" content="DuckLarry: застосунок для вивчення слів із власним словником">
+<meta property="og:description" content="Збирай власний словник: скажи нове слово, і DuckLarry додасть значення, форми й тему.">
+<meta property="og:image" content="https://ducklarry.com/img/icon-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../header.css?v=273e44a2">
+<link rel="stylesheet" href="../film.css?v=4b11a806">
+<script>document.documentElement.className = 'js';</script>
+<style>
+  @font-face { font-family: "Rubik"; src: url("../fonts/Rubik.woff2") format("woff2");
+               font-weight: 400 900; font-style: normal; font-display: swap; }
+
+  /* A white page (black in the dark). Colour comes from the film, the
+     screens, the yellow name and the pink key: the app's own. */
+  :root { color-scheme: light dark;
+          --pink: #FF57D5; --pink-band: #D2009D;
+          --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea;
+          --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7;
+          --bezel: #1d1d1f; --chip: #ffffff; --shade: rgba(0, 0, 0, .18);
+          --gutter: clamp(20px, 6.4vw, 92px); }
+  @media (prefers-color-scheme: dark) {
+    :root {
+            --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e;
+            --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e;
+            --bezel: #0b0b0c; --chip: #2c2c2e; --shade: rgba(0, 0, 0, .6); }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  picture { display: block; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .s { display: inline-block; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: calc(1256px + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+  /* The app's key (RaisedButton): pink, a darker band blurred along its
+     bottom, Rubik Medium; it goes down when pressed. The light one is the
+     same key in white, for the second choice. */
+  .key { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px;
+         padding: 0 26px 3px; border-radius: 14px; background: var(--pink); color: #000; text-decoration: none;
+         font-size: 17px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap;
+         box-shadow: inset 0 -4px 3px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+  .key--light { background: var(--key); color: var(--text);
+                box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -4px 3px -1px var(--key-band); }
+  .key--light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
+  .badge { display: block; border-radius: 9px; }
+  .badge img { height: 52px; width: auto; }
+  /* Apple's black badge; in the dark theme on screen, Apple's white one. */
+  .badge .on-dark { display: none; }
+  @media screen and (prefers-color-scheme: dark) { .badge .on-light { display: none; } .badge .on-dark { display: block; } }
+
+  /* The bar along the top, and the name in it, are header.css. */
+
+  /* The first screen: the name, what it is, the two ways in, the film. */
+  .hero { text-align: center; padding-top: clamp(40px, 4.6vw, 64px); }
+  .hero h1 { display: flex; justify-content: center; }
+  .hero h1 img { width: clamp(124px, 16vw, 216px); height: auto; }
+  .display { margin: 20px auto 0; max-width: 12em; font-size: clamp(36px, 6vw, 72px); line-height: 1.02;
+             font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+  .sub { margin: 20px auto 0; max-width: 35em; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; text-wrap: balance; }
+  .ways { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+  .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .film { margin-top: clamp(36px, 4vw, 56px); }    /* the player is film.css */
+
+  /* A section: its heading, its picture, its three short columns. */
+  .section { padding-top: clamp(88px, 12vw, 168px); }
+  .section h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+  .section .lede { margin-top: 16px; max-width: 36em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
+  .centred { text-align: center; }
+  .centred h2, .centred .lede { margin-left: auto; margin-right: auto; }
+  .centred h2 { max-width: 14em; }
+  .cols { display: grid; gap: 28px; margin-top: 40px; }
+  .cols h3 { font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; }
+  /* An icon on a tile in one of the app's three colours, with the band
+     along its bottom that the app's keys have. */
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px;
+         color: #000; background: var(--c); box-shadow: inset 0 -4px 3px -1px var(--b); }
+  .centred .ico { margin-left: auto; margin-right: auto; }
+  .ico svg { width: 24px; height: 24px; margin-top: -2px; }
+  .ico--num { display: block; width: auto; height: auto; margin-bottom: 14px; border-radius: 0; background: none; box-shadow: none; color: var(--pink);
+              font-size: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ico--pink { --c: #FF57D5; --b: #D2009D; }
+  .ico--yellow { --c: #F8D01D; --b: #CFA700; }
+  .ico--green { --c: #A6E630; --b: #7DBA12; }
+  .cols p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+
+  /* Two iPhones standing at an angle, with a body you can see: the face is
+     the screen in its black bezel; behind it, layer on layer, the frame. */
+  .stage { position: relative; height: calc(var(--pw) * 2.32); margin: 40px auto 0; max-width: 880px;
+           --pw: clamp(124px, 26vw, 292px); }
+  .dev { position: absolute; top: 0; width: var(--pw); height: calc(var(--pw) * 2.107);
+         perspective: 2200px; }
+  .dev-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: var(--turn); }
+  .dev-face, .dev-body i { position: absolute; inset: 0; border-radius: calc(var(--pw) * .165); }
+  .dev-face { padding: calc(var(--pw) * .028); background: var(--bezel); transform: translateZ(1px);
+              box-shadow: inset 0 0 0 calc(var(--pw) * .007) #8e8e93; overflow: hidden; }
+  .dev-face img, .dev-face video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: calc(var(--pw) * .137); }
+  .dev-face::after { content: ""; position: absolute; inset: calc(var(--pw) * .028); border-radius: calc(var(--pw) * .137);
+                     background: linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%); pointer-events: none; }
+  .dev-body i { background: hsl(230 4% calc(80% - var(--k) * 2.6%));
+                transform: translateZ(calc(var(--pw) * -.0078 * var(--k))); }
+  .dev-body i:last-child { box-shadow: 0 calc(var(--pw) * .16) calc(var(--pw) * .3) calc(var(--pw) * -.04) var(--shade); }
+  .dev--back { left: calc(50% - var(--pw) * 1.02); --turn: rotateY(22deg) rotateX(6deg) rotateZ(-3deg); }
+  .dev--front { left: calc(50% - var(--pw) * .02); top: calc(var(--pw) * .16); --turn: rotateY(-22deg) rotateX(6deg) rotateZ(3deg); }
+  /* The word's forms and its topic: yellow tags in the title's manner, black
+     edge and a hard shadow, each at its own slant. They fly out of the
+     phones when the stage comes into view and then hover. */
+  .chip { position: absolute; z-index: 3; transform: rotate(var(--r));
+          transition: transform .9s cubic-bezier(.3, 1.45, .55, 1) var(--d), opacity .3s linear var(--d); }
+  .js .stage:not(.go) .chip { transform: translate(var(--fx), var(--fy)) rotate(0deg) scale(.2); opacity: 0; }
+  .chip span { display: block; padding: 9px 18px 10px; border-radius: 999px; background: #F8D01D; color: #000;
+               border: 2px solid #000; box-shadow: 3px 4px 0 #000; white-space: nowrap;
+               font-size: clamp(14px, 1.35vw, 19px); font-weight: 700; letter-spacing: -0.02em;
+               animation: hover var(--t) ease-in-out calc(var(--d) + .9s) infinite alternate; }
+  .stage.paused .chip span { animation-play-state: paused; }
+  /* A dashed yellow thread ties the tags to each other and to the phones,
+     under the tags and behind the phones; the script draws it once they land. */
+  .thread { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+            opacity: 0; transition: opacity .7s ease 1.2s; }
+  .stage.go .thread.ready { opacity: 1; }
+  .thread path { fill: none; stroke: #F8D01D; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 10;
+                animation: march 1s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -20; } }
+  /* The dashes run only while the stage is on screen and not paused. */
+  .stage.paused .thread path, .stage:not(.seen) .thread path { animation-play-state: paused; }
+  @keyframes hover { from { transform: translateY(-5px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+  .chip--a { left: 3%; top: 60%; --r: 7deg; --fx: 150px; --fy: -80px; --d: .3s; --t: 2.6s; }
+  .chip--b { left: 1%; top: 30%; --r: -9deg; --fx: 170px; --fy: -60px; --d: .1s; --t: 3.1s; }
+  .chip--c { right: 2%; top: 16%; --r: 8deg; --fx: -160px; --fy: 90px; --d: .45s; --t: 2.8s; }
+  .chip--d { right: -2%; top: 66%; --r: -5deg; --fx: -20px; --fy: -130px; --d: .6s; --t: 3.4s; }
+  .stage > button { position: absolute; z-index: 4; right: 0; bottom: 0; width: 40px; height: 40px; border: 0; border-radius: 50%;
+                    display: grid; place-items: center; cursor: pointer; color: var(--text); background: var(--surface); }
+  .stage > button svg { width: 14px; height: 14px; }
+  .stage > button .play { display: none; }
+  .stage.paused > button .play { display: block; }
+  .stage.paused > button .pause { display: none; }
+
+  /* Medals: ten of them circle Larry as the page scrolls, larger as they
+     come round to the front, behind him at the back. */
+  .orbit { position: relative; --pw: clamp(150px, 21vw, 250px); height: calc(var(--pw) * 2.5); margin-top: 48px;
+           overflow-x: clip; }
+  /* Medals, tags and phones stack among themselves only, never over the bar on top. */
+  .orbit, .stage, .panel { isolation: isolate; }
+  /* Larry, standing still: a frame of the app's own duck. */
+  .duck { position: absolute; left: 50%; top: 50%; z-index: 5; --dw: calc(var(--pw) * 1.5); width: var(--dw); aspect-ratio: 1;
+          transform: translate(-50%, -56%); }
+  .duck picture, .duck img { display: block; width: 100%; height: 100%; }
+  .medal { position: absolute; left: 50%; top: 50%; --ms: clamp(64px, 8.4vw, 112px); width: var(--ms); height: var(--ms);
+           margin: calc(var(--ms) / -2) 0 0 calc(var(--ms) / -2); background-repeat: no-repeat; background-size: 1300% 100%;
+           will-change: transform; pointer-events: none; }
+  .no-js .medal { display: none; }
+
+  /* A wide panel with the screens standing up from its bottom edge; the
+     middle one is bigger and rises over the panel's top edge (--rise). The
+     grey panel is drawn by ::before, so the element itself reaches up to the
+     middle phone's top and still clips the phones at the rounded bottom. */
+  .panel { --pw: 30vw; --pad: 32px; --lap: -6vw; --rise: calc(var(--pw) * .16);
+           position: relative; margin-top: 40px; border-radius: clamp(14px, 1.8vw, 24px);
+           overflow: hidden; display: flex; justify-content: center; align-items: flex-start;
+           height: calc(var(--rise) + var(--pad) + var(--pw) * .9); }
+  .panel::before { content: ""; position: absolute; inset: var(--rise) 0 0; z-index: -1; border-radius: inherit;
+                  /* The app's farm on a clear day, with no duck, blurred. */
+                  background: #88C41B url(../img/farm-bg.jpg) 50% 60% / cover;
+                  background-image: image-set("../img/farm-bg.avif" type("image/avif"), "../img/farm-bg.jpg" type("image/jpeg")); }
+  .phone { --w: var(--pw); width: var(--w); flex: none; padding: calc(var(--w) * .028) calc(var(--w) * .028) 0;
+           background: var(--bezel); border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0;
+           box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 24px 48px -20px var(--shade); }
+  .phone img { width: 100%; border-radius: calc(var(--w) * .137) calc(var(--w) * .137) 0 0; }
+  /* Every phone reaches the panel's bottom edge, whatever its screenshot's
+     height: the picture fills the phone and is cut at the bottom. */
+  .panel .phone { margin-top: calc(var(--rise) + var(--pad)); align-self: stretch; display: flex; flex-direction: column; }
+  .panel .phone picture { display: block; flex: 1; min-height: 0; }
+  .panel .phone img { height: 100%; object-fit: cover; object-position: 50% 0; }
+  .panel .phone + .phone { margin-left: var(--lap); }
+  .panel .phone:nth-child(2) { --w: calc(var(--pw) * 1.16); margin-top: 0; position: relative; z-index: 1; }
+
+  /* The Mac: a heading with its way in beside it, and one screen. */
+  /* A laptop seen from the front and a little above, rendered in 36 frames
+     from shut (00) to open (35). The script draws the frame that fits the
+     scroll on a canvas over the open one; without it, or for less motion,
+     the open frame stays. */
+  .mac-section { overflow-x: clip; }
+  .laptop { position: relative; --lw: min(120%, 1248px); width: var(--lw); margin: 32px 0 8px calc(50% - var(--lw) / 2); aspect-ratio: 1600 / 1100; }
+  .laptop picture, .laptop img, .laptop canvas { display: block; width: 100%; height: 100%; }
+  .laptop canvas { position: absolute; inset: 0; }
+  /* The floor shadow fades out before the frame ends, so no edge shows. */
+  .laptop picture, .laptop canvas {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 3%, #000 91%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 3%, #000 91%, transparent);
+    mask-composite: intersect; }
+  .laptop.live picture { opacity: 0; }
+  .laptop + .ways { margin-top: 0; }
+
+  /* The end: one line, the key, the small print. */
+  .end { text-align: center; padding-top: clamp(104px, 14vw, 200px); padding-bottom: clamp(96px, 12vw, 168px); }
+  .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
+  .end .lede { margin: 20px auto 0; max-width: 30em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
+  .end .ways { margin-top: 32px; }
+  .langs { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  /* The footer is black in both themes, with the dark theme's colours. */
+  footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
+           background: #000; color: var(--text); border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
+  .foot { display: grid; gap: 32px; }
+  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .foot-col { display: flex; flex-direction: column; gap: 8px; }
+  .foot-col span { color: var(--muted); font-size: 14px; }
+  .foot-col a { text-decoration: none; padding: 5px 0; margin: -5px 0; }
+  .foot-col a:hover { color: var(--pink); }
+  .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  @media (max-width: 559px) {
+    .s { display: inline; }
+    .stage { --pw: min(40vw, 200px); }
+    .chip span { font-size: 13px; padding: 6px 12px 7px; border-width: 1.5px; box-shadow: 2px 3px 0 #000; }
+    .chip--a { left: -2%; top: 50%; --fx: 70px; --fy: -40px; }
+    .chip--b { left: -3%; top: 10%; --fx: 80px; --fy: -30px; }
+    .chip--c { right: -2%; top: 30%; --fx: -70px; --fy: 40px; }
+    .chip--d { right: -3%; top: 74%; --fx: -10px; --fy: -60px; }
+    .laptop { --lw: 154%; }
+    .orbit { --pw: 42vw; }
+    .ways .key { padding-left: 18px; padding-right: 18px; }
+    .ways { gap: 14px; }
+    .foot-col--wide { grid-column: 1 / -1; }
+  }
+  @media (min-width: 720px) {
+    .panel { --pw: min(22vw, 292px); --pad: clamp(36px, 4.6vw, 64px); --lap: clamp(16px, 3.2vw, 44px); }
+    .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+    .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+    .small { grid-column: 1 / -1; }
+  }
+  @media (min-width: 960px) {
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .key, .key:active { transition: none; transform: none; }
+    .chip, .js .stage:not(.go) .chip { transition: none; transform: rotate(var(--r)); opacity: 1; }
+    .chip span { animation: none; }
+    .thread { transition: none; }
+    .thread path { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<nav class="nav" aria-label="DuckLarry">
+  <div class="nav-bar">
+    <a class="home" href="../uk/"><img src="../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="../mac/uk/">Mac App <span class="soon">Скоро</span></a><a class="link" href="../partners/uk/">Викладачам</a></div>
+    <details class="lang"><summary aria-label="Мова: Українська"><span>Укр</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../uk/" hreflang="uk" lang="uk" aria-current="true">Українська<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="../#en" hreflang="en" lang="en">English</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li></ul></details>
+    <a class="key" href="https://apps.apple.com/app/id6824313956">Завантажити</a>
+  </div>
+</nav>
+<nav class="under-nav" aria-label="Сторінки"><a class="link" href="../mac/uk/">Mac App <span class="soon">Скоро</span></a><a class="link" href="../partners/uk/">Викладачам</a></nav>
+<script src="../header.js?v=91daa97b" defer></script>
+<!-- /header -->
+
+<header class="wrap hero">
+  <h1><img src="../img/ducklarry.svg" width="555" height="110" alt="DuckLarry"></h1>
+  <p class="display">Словник, який створюєш ти.</p>
+  <p class="sub">Скажи нове слово, і DuckLarry додасть значення, усі форми й тему. А потім вчи свої слова в коротких спринтах.</p>
+  <div class="ways">
+    <a class="badge" href="https://apps.apple.com/app/id6824313956"><img class="on-light" src="../badges/download-on-the-app-store.svg" width="156" height="52" alt="Завантажити з App Store"><img class="on-dark" src="../badges/download-on-the-app-store-white.svg" width="156" height="52" alt="Завантажити з App Store"></a>
+    <a class="key key--light" href="../mac/uk/">DuckLarry для Mac</a>
+  </div>
+  <p class="note">Почати можна безкоштовно · Для iPhone</p>
+<!-- film -->
+<div class="film">
+  <video muted loop playsinline preload="auto" poster="../video/film-poster.jpg" aria-label="Короткий ролик про DuckLarry: сказати слово, побачити всі форми, розкласти слова за темами, вчити у спринтах і не підпустити лиса">
+    <source src="../video/film-1280.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="../video/film-1920.mp4" type="video/mp4">
+  </video>
+  <div class="film-keys">
+    <button class="sound" type="button" aria-label="Увімкнути звук" data-off="Увімкнути звук" data-on="Вимкнути звук">
+      <svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.2 6.6 8.8H3.5a.9.9 0 0 0-.9.9v4.6c0 .5.4.9.9.9h3.1l4.4 3.6c.5.4 1.2 0 1.2-.6V5.8c0-.6-.7-1-1.2-.6Z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.2 6.6 8.8H3.5a.9.9 0 0 0-.9.9v4.6c0 .5.4.9.9.9h3.1l4.4 3.6c.5.4 1.2 0 1.2-.6V5.8c0-.6-.7-1-1.2-.6Z" fill="currentColor"/><path d="M15.8 9.2a4 4 0 0 1 0 5.6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="run" type="button" aria-label="Зупинити відео" data-off="Увімкнути відео" data-on="Зупинити відео">
+      <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg>
+      <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</div>
+<script src="../film.js?v=b1b5b194" defer></script>
+<!-- /film -->
+</header>
+
+<main>
+<section class="wrap section centred" aria-labelledby="say">
+  <h2 id="say"><span class="s">Скажи слово.</span> <span class="s">DuckLarry зробить решту.</span></h2>
+  <p class="lede">Нові слова трапляються всюди: на уроці з викладачем, у книжці, у розмові. Скажи слово вголос або введи його, у будь-якій формі.</p>
+  <div class="stage">
+    <svg class="thread" aria-hidden="true"><path/></svg>
+    <div class="dev dev--back">
+      <div class="dev-body">
+        <i style="--k:14"></i><i style="--k:13"></i><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i>
+        <div class="dev-face"><video muted loop playsinline preload="none" poster="../video/uk/say-home-poster.jpg" width="600" height="1304"
+          aria-label="Головний екран DuckLarry: мікрофон утримують, звучать три англійські слова, і DuckLarry показує їх списком зі значеннями, формами й темами">
+          <source src="../video/uk/say-home.mp4" type="video/mp4">
+        </video></div>
+      </div>
+    </div>
+    <div class="dev dev--front">
+      <div class="dev-body">
+        <i style="--k:14"></i><i style="--k:13"></i><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i>
+        <div class="dev-face"><picture>
+          <source srcset="../img/uk/word.avif" type="image/avif">
+          <img src="../img/uk/word.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="Слово в DuckLarry: forget, забувати, з трьома реченнями-прикладами й темами">
+        </picture></div>
+      </div>
+    </div>
+    <span class="chip chip--a" aria-hidden="true"><span>forgot</span></span>
+    <span class="chip chip--b" aria-hidden="true"><span>forgotten</span></span>
+    <span class="chip chip--c" aria-hidden="true"><span>forgetting</span></span>
+    <span class="chip chip--d" aria-hidden="true"><span>Памʼять</span></span>
+    <button type="button" aria-label="Зупинити анімацію">
+      <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg>
+      <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <ul class="cols">
+    <li><span class="ico ico--pink" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M250.73,210.63l-56-112a12,12,0,0,0-21.46,0l-20.52,41A84.2,84.2,0,0,1,114,126.22,107.48,107.48,0,0,0,139.33,68H160a12,12,0,0,0,0-24H108V32a12,12,0,0,0-24,0V44H32a12,12,0,0,0,0,24h83.13A83.69,83.69,0,0,1,96,110.35,84,84,0,0,1,83.6,91a12,12,0,1,0-21.81,10A107.55,107.55,0,0,0,78,126.24,83.54,83.54,0,0,1,32,140a12,12,0,0,0,0,24,107.47,107.47,0,0,0,64-21.07,108.4,108.4,0,0,0,45.39,19.44l-24.13,48.26a12,12,0,1,0,21.46,10.73L151.41,196h65.17l12.68,25.36a12,12,0,1,0,21.47-10.73ZM163.41,172,184,130.83,204.58,172Z"/></svg></span><h3>Дізнайся значення</h3><p>DuckLarry знаходить слово й показує, що воно означає.</p></li>
+    <li><span class="ico ico--yellow" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M234.36,170A12,12,0,0,1,230,186.37l-96,56a12,12,0,0,1-12.1,0l-96-56a12,12,0,0,1,12.09-20.74l90,52.48L218,165.63A12,12,0,0,1,234.36,170ZM218,117.63,128,170.11,38.05,117.63A12,12,0,0,0,26,138.37l96,56a12,12,0,0,0,12.1,0l96-56A12,12,0,0,0,218,117.63ZM20,80a12,12,0,0,1,6-10.37l96-56a12.06,12.06,0,0,1,12.1,0l96,56a12,12,0,0,1,0,20.74l-96,56a12,12,0,0,1-12.1,0l-96-56A12,12,0,0,1,20,80Zm35.82,0L128,122.11,200.18,80,128,37.89Z"/></svg></span><h3>Усі форми</h3><p>До кожного слова є список усіх його форм.</p></li>
+    <li><span class="ico ico--green" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M228,56H160L133.33,36a20.12,20.12,0,0,0-12-4H76A20,20,0,0,0,56,52V72H36A20,20,0,0,0,16,92V204a20,20,0,0,0,20,20H188.89A19.13,19.13,0,0,0,208,204.89V184h20.89A19.13,19.13,0,0,0,248,164.89V76A20,20,0,0,0,228,56ZM184,200H40V96H80l28.8,21.6A12,12,0,0,0,116,120h68Zm40-40H208V116a20,20,0,0,0-20-20H120L93.33,76a20.12,20.12,0,0,0-12-4H80V56h40l28.8,21.6A12,12,0,0,0,156,80h68Z"/></svg></span><h3>За темами</h3><p>Кожне слово потрапляє у свою тему, урок за уроком.</p></li>
+  </ul>
+</section>
+
+<section class="wrap section" aria-labelledby="keep">
+  <h2 id="keep">Бережи DuckLarry.</h2>
+  <p class="lede">Він живе на фермі в застосунку, і йому потрібні твої тренування.</p>
+  <ul class="cols">
+    <li><span class="ico ico--pink ico--num" aria-hidden="true">01</span><h3>Короткі спринти</h3><p>5, 10 або 20 питань. Кожне слово повертається якраз перед тим, як забудеться.</p></li>
+    <li><span class="ico ico--yellow ico--num" aria-hidden="true">02</span><h3>Коли тебе немає</h3><p>Тренуйся щодня, і DuckLarry буде щасливий. Зникни на кілька днів, і по нього прийде лис.</p></li>
+    <li><span class="ico ico--green ico--num" aria-hidden="true">03</span><h3>Монети та вбрання</h3><p>Заробляй монети у спринтах і витрачай їх у магазині на вбрання для DuckLarry.</p></li>
+  </ul>
+  <div class="panel">
+    <div class="phone"><picture>
+      <source srcset="../img/uk/practice.avif" type="image/avif">
+      <img src="../img/uk/practice.jpg" width="660" height="694" loading="lazy" decoding="async" alt="Екран «Практика»: твої слова, слова до повторення й спринт на 5, 10 або 20 питань">
+    </picture></div>
+    <div class="phone"><picture>
+      <source srcset="../img/uk/fox-farm.avif" type="image/avif">
+      <img src="../img/uk/fox-farm.jpg" width="660" height="1100" loading="lazy" decoding="async" alt="Головний екран після кількох днів без занять: на фермі дощ, DuckLarry забруднений і наляканий, а лис зовсім поруч">
+    </picture></div>
+    <div class="phone"><picture>
+      <source srcset="../img/uk/shop.avif" type="image/avif">
+      <img src="../img/uk/shop.jpg" width="660" height="694" loading="lazy" decoding="async" alt="Медалі та магазин із вбранням для DuckLarry">
+    </picture></div>
+  </div>
+</section>
+
+<section class="wrap section centred" aria-labelledby="medals">
+  <h2 id="medals"><span class="s">Медаль</span> <span class="s">за кожен крок.</span></h2>
+  <p class="lede">Три дні тренувань поспіль, перші 50 слів, порятунок DuckLarry в останню мить: за все це є медалі. Їх чотирнадцять. Торкнись медалі, щоб вона закрутилася, і поділися нею.</p>
+  <div class="orbit">
+    <div class="duck"><picture>
+      <img src="../img/larry/d/still.png" srcset="../img/larry/p/still.png 384w, ../img/larry/d/still.png 768w" sizes="(max-width: 559px) 63vw, min(31.5vw, 375px)" width="768" height="768" loading="lazy" decoding="async" alt="DuckLarry, а навколо нього кружляють його медалі">
+    </picture></div>
+    <div class="medal" data-file="first-steps" aria-hidden="true"></div>
+    <div class="medal" data-file="week-marathon" aria-hidden="true"></div>
+    <div class="medal" data-file="medal-secret" aria-hidden="true"></div>
+    <div class="medal" data-file="medal-first-words" aria-hidden="true"></div>
+    <div class="medal" data-file="vocabulary-magnate" aria-hidden="true"></div>
+    <div class="medal" data-file="vocabulary-magnate-1000" aria-hidden="true"></div>
+    <div class="medal" data-file="medal-pawn" aria-hidden="true"></div>
+    <div class="medal" data-file="poly" aria-hidden="true"></div>
+    <div class="medal" data-file="baywatch" aria-hidden="true"></div>
+    <div class="medal" data-file="model-keeper" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="wrap section centred mac-section" aria-labelledby="mac">
+  <h2 id="mac"><span class="s">Вчишся з викладачем?</span> <span class="s">DuckLarry скоро буде на Mac.</span></h2>
+  <p class="lede">Кожен урок стає словами у твоєму словнику. Запишись у список очікування й отримай місяць Pro безкоштовно.</p>
+  <div class="laptop"><picture>
+    <source type="image/avif" srcset="../img/laptop/uk/p/35.avif 800w, ../img/laptop/uk/d/35.avif 1600w" sizes="(max-width: 559px) 154vw, min(120vw, 1248px)">
+    <source type="image/webp" srcset="../img/laptop/uk/p/35.webp 800w, ../img/laptop/uk/d/35.webp 1600w" sizes="(max-width: 559px) 154vw, min(120vw, 1248px)">
+    <img src="../img/laptop/uk/d/35.webp" width="1600" height="1100" loading="lazy" decoding="async" alt="DuckLarry для Mac: коли починається дзвінок, панель у рядку меню питає, чи слухати урок">
+  </picture></div>
+  <div class="ways">
+    <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Записатися в список</a>
+    <a class="key key--light" href="../mac/uk/">Більше про версію для Mac</a>
+  </div>
+</section>
+
+<section class="wrap end" aria-labelledby="start">
+  <h2 id="start"><span class="s">Почни свій</span> <span class="s">словник сьогодні.</span></h2>
+  <p class="lede">Почати можна безкоштовно. DuckLarry Pro знімає обмеження й дає більше способів вчитися.</p>
+  <div class="ways">
+    <a class="key" href="https://apps.apple.com/app/id6824313956">Завантажити DuckLarry</a>
+  </div>
+  <p class="langs">Зараз можна вчити англійську та іспанську, скоро буде більше мов.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <!-- name -->
+<a class="home" href="../uk/"><img src="../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
+<!-- /name -->
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/id6824313956">Для iPhone</a>
+        <a href="../mac/uk/">Для Mac</a>
+        <a href="../partners/uk/">Для викладачів і шкіл</a>
+      </div>
+      <div class="foot-col">
+        <span>Приватність</span>
+        <a href="../privacy/#політика-конфіденційності-ducklarry">Політика конфіденційності</a>
+      </div>
+      <div class="foot-col foot-col--wide">
+        <span>Підтримка</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The stage: the screen plays and the tags fly out once it is in view; it
+  // rests while off the screen; its button stops and starts both.
+  (function () {
+    var stage = document.querySelector('.stage'), screen = stage.querySelector('video'), button = stage.querySelector('button');
+    var wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+    function show() {
+      stage.classList.toggle('paused', !wanted);
+      button.setAttribute('aria-label', wanted ? 'Зупинити анімацію' : 'Увімкнути анімацію');
+    }
+    function run() { if (wanted && seen) { var p = screen.play(); if (p) p.catch(function () {}); } else screen.pause(); }
+    button.addEventListener('click', function () { wanted = !wanted; show(); run(); });
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      if (seen) stage.classList.add('go');
+      stage.classList.toggle('seen', seen);
+      run();
+    }, { threshold: .25 }).observe(stage);
+    show();
+
+    // The thread: out of the left phone, through quiero and quisiera with a
+    // loop between them, back in; across the gap at the top; out of the
+    // right phone through querido and the topic, with a loop, and back in.
+    // Worked out from where the phones and tags sit, so it fits every width.
+    var svg = stage.querySelector('.thread'), path = svg.querySelector('path');
+    function spot(el, fx, fy) { return [el.offsetLeft + el.offsetWidth * fx, el.offsetTop + el.offsetHeight * fy]; }
+    function loop(p, q, r, side) {
+      var dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), d = [dx / l, dy / l], n = [-d[1] * side, d[0] * side];
+      var m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      function at(u, v) { return [m[0] + d[0] * u * r + n[0] * v * r, m[1] + d[1] * u * r + n[1] * v * r]; }
+      return [at(-1.3, -0.3), at(0.2, 0.2), at(0.9, 1.1), at(0, 1.9), at(-0.9, 1.1), at(-0.1, 0.1), at(1.4, -0.3)];
+    }
+    function smooth(pts) {
+      var s = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] || c;
+        s += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ' ' + (b[1] + (c[1] - a[1]) / 6).toFixed(1) +
+             ' ' + (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ' ' + (c[1] - (e[1] - b[1]) / 6).toFixed(1) +
+             ' ' + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+      }
+      return s;
+    }
+    function thread() {
+      var L = stage.querySelector('.dev--back'), R = stage.querySelector('.dev--front');
+      var a = spot(stage.querySelector('.chip--a'), .5, .5), b = spot(stage.querySelector('.chip--b'), .5, .5);
+      var c = spot(stage.querySelector('.chip--c'), .5, .5), d = spot(stage.querySelector('.chip--d'), .5, .5);
+      var r = Math.max(14, Math.min(28, stage.offsetWidth * .025));
+      var pts = [spot(L, .35, .82), a].concat(loop(a, b, r, 1), [b, spot(L, .4, .1), spot(L, .9, .05), spot(R, .15, .06), c],
+                                               loop(c, d, r, 1), [d, spot(R, .6, .86)]);
+      svg.setAttribute('viewBox', '0 0 ' + stage.offsetWidth + ' ' + stage.offsetHeight);
+      path.setAttribute('d', smooth(pts));
+      svg.classList.add('ready');
+    }
+    thread();
+    new ResizeObserver(thread).observe(stage);
+  })();
+
+  // The medals' orbit: one turn as the section crosses the screen. A medal's
+  // picture is a strip of 13 turns, -60 to 60 degrees; at the sides of the
+  // orbit it shows its edge, at the front and back it faces you.
+  (function () {
+    var orbit = document.querySelector('.orbit'), medals = orbit.querySelectorAll('.medal');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, queued = false, n = medals.length;
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting) return;
+      medals.forEach(function (m) {
+        var f = '../img/medals/' + m.dataset.file;
+        m.style.backgroundImage = 'url(' + f + '.png)';
+        m.style.backgroundImage = 'image-set(url(' + f + '.avif) type("image/avif"), url(' + f + '.png) type("image/png"))';
+      });
+      o.disconnect();
+    }, { rootMargin: '600px 0px' }).observe(orbit);
+    function place() {
+      queued = false;
+      var r = orbit.getBoundingClientRect(), vh = innerHeight;
+      var p = still ? .32 : Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      var rx = Math.min(r.width * .44, 540), ry = r.height * .2;
+      for (var i = 0; i < n; i++) {
+        var a = (i / n + p) * 2 * Math.PI, x = Math.cos(a), z = Math.sin(a);
+        var scale = 2 / (2 - z * 1.1), turn = Math.round(6 - x * 6);
+        medals[i].style.transform = 'translate3d(' + (x * rx).toFixed(1) + 'px,' + (z * ry - x * ry * .35).toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+        medals[i].style.zIndex = z > 0 ? 6 + Math.round(z * 4) : 1 + Math.round((z + 1) * 3);
+        medals[i].style.backgroundPosition = (turn * 100 / 12).toFixed(3) + '% 0';
+      }
+    }
+    function ask() { if (!queued) { queued = true; requestAnimationFrame(place); } }
+    if (!still) addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    place();
+  })();
+
+  // The laptop opens while it rises from the bottom of the screen to the
+  // middle: shut as it comes in, open by the time it is all in view. Its
+  // frames load once it is near, the shut and the open one first; until a
+  // frame has come, the nearest one that has stands in.
+  (function () {
+    var box = document.querySelector('.laptop');
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var N = 36, frames = [], canvas, ctx, shown = -1, queued = false, ext = 'avif', set;
+    function wanted() {
+      var r = box.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.min(1, Math.max(0, (vh - (r.top + r.height / 2)) / (vh * .5)));
+      return Math.round((1 - (1 - p) * (1 - p)) * (N - 1));
+    }
+    function draw() {
+      queued = false;
+      var i = wanted(), j = -1;
+      for (var d = 0; d < N && j < 0; d++) {
+        if (frames[i - d]) j = i - d; else if (frames[i + d]) j = i + d;
+      }
+      if (j < 0 || j === shown) return;
+      shown = j;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(frames[j], 0, 0, canvas.width, canvas.height);
+      box.classList.add('live');
+    }
+    function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+    function load(n) {
+      var img = new Image();
+      img.src = '../img/laptop/uk/' + set + '/' + (n < 10 ? '0' : '') + n + '.' + ext;
+      return img.decode().then(function () { frames[n] = img; ask(); });
+    }
+    function start() {
+      set = box.clientWidth * (devicePixelRatio || 1) > 900 ? 'd' : 'p';
+      canvas = document.createElement('canvas');
+      canvas.width = set === 'd' ? 1600 : 800; canvas.height = set === 'd' ? 1100 : 550;
+      canvas.setAttribute('aria-hidden', 'true');
+      box.appendChild(canvas); ctx = canvas.getContext('2d');
+      // AVIF where the browser reads it, WebP where it does not.
+      load(0).catch(function () { ext = 'webp'; return load(0); }).then(function () {
+        var rest = [N - 1]; for (var k = 1; k < N - 1; k++) rest.push(k);
+        function next() { var n = rest.shift(); if (n !== undefined) return load(n).catch(function () {}).then(next); }
+        next(); next(); next();
+      }, function () {});
+      addEventListener('scroll', ask, { passive: true });
+      addEventListener('resize', ask);
+    }
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { o.disconnect(); start(); }
+    }, { rootMargin: '900px 0px' }).observe(box);
+  })();
+</script>
+</body>
+</html>

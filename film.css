@@ -1,0 +1,19 @@
+/* The film, the same player on every page: parts.py writes it, film.js runs
+   it. A page only says how far under its text the film stands. */
+.film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Its two keys, one over the other: the sound, and under it the pause. */
+.film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
+.film button { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #000;
+               background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.film button:focus-visible { outline: 2px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 50%; }
+.film .run svg { width: 14px; height: 14px; }
+.film .sound svg { width: 20px; height: 20px; }
+.film .play, .film.paused .pause, .film .loud, .film.sounding .mute { display: none; }
+.film.paused .play, .film.sounding .loud { display: block; }
+@media (max-width: 559px) { .film { margin-left: calc(10px - var(--nav-edge)); margin-right: calc(10px - var(--nav-edge)); }
+  .film-keys { right: 10px; bottom: 10px; gap: 8px; }
+  .film button { width: 34px; height: 34px; }
+  .film .run svg { width: 12px; height: 12px; } .film .sound svg { width: 18px; height: 18px; }
+}
+@media print { .film-keys { display: none; } }

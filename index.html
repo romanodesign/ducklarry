@@ -3,21 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<script>
+  (function () {
+    if (location.hash || document.referrer.indexOf(location.origin + '/') === 0) return;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'en') return;
+      if (code === 'uk' || code === 'es') { location.replace(code + '/' + location.search); return; }
+    }
+  })();
+</script>
+<link rel="canonical" href="https://ducklarry.com/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/">
+<meta property="og:url" content="https://ducklarry.com/">
+<!-- /language -->
 <title>DuckLarry: a vocabulary app with your own dictionary</title>
 <meta name="description" content="Build your own dictionary: say a new word and DuckLarry the duck adds its meaning, forms and topic. Then learn your words in short sprints and keep DuckLarry safe.">
-<link rel="canonical" href="https://ducklarry.com/">
 <meta name="apple-itunes-app" content="app-id=6824313956">
 <meta property="og:site_name" content="DuckLarry">
 <meta property="og:title" content="DuckLarry: Best Vocabulary">
 <meta property="og:description" content="Build your own dictionary: say a new word and DuckLarry the duck adds its meaning, forms and topic.">
 <meta property="og:image" content="https://ducklarry.com/img/icon-512.png">
-<meta property="og:url" content="https://ducklarry.com/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="header.css?v=273e44a2">
+<link rel="stylesheet" href="film.css?v=4b11a806">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite", "name": "DuckLarry", "url": "https://ducklarry.com/" }
 </script>
@@ -29,13 +47,13 @@
   /* A white page (black in the dark). Colour comes from the film, the
      screens, the yellow name and the pink key: the app's own. */
   :root { color-scheme: light dark;
-          --pink: #FF57D5; --pink-band: #D2009D; --pink-ink: #DC00A5;
+          --pink: #FF57D5; --pink-band: #D2009D;
           --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea;
           --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7;
           --bezel: #1d1d1f; --chip: #ffffff; --shade: rgba(0, 0, 0, .18);
           --gutter: clamp(20px, 6.4vw, 92px); }
   @media (prefers-color-scheme: dark) {
-    :root { --pink-ink: #FF57D5;
+    :root {
             --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e;
             --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e;
             --bezel: #0b0b0c; --chip: #2c2c2e; --shade: rgba(0, 0, 0, .6); }
@@ -53,7 +71,7 @@
   h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   .s { display: inline-block; }
-  :focus-visible { outline: 2px solid var(--pink-ink); outline-offset: 3px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
   .wrap { max-width: calc(1256px + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
   /* The app's key (RaisedButton): pink, a darker band blurred along its
@@ -73,9 +91,7 @@
   .badge .on-dark { display: none; }
   @media screen and (prefers-color-scheme: dark) { .badge .on-light { display: none; } .badge .on-dark { display: block; } }
 
-  /* The bar along the top is header.css. */
-  .home { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-  .home img { width: 30px; height: 30px; border-radius: 7px; }
+  /* The bar along the top, and the name in it, are header.css. */
 
   /* The first screen: the name, what it is, the two ways in, the film. */
   .hero { text-align: center; padding-top: clamp(40px, 4.6vw, 64px); }
@@ -86,17 +102,7 @@
   .sub { margin: 20px auto 0; max-width: 35em; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; text-wrap: balance; }
   .ways { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
   .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
-  .film { position: relative; margin-top: clamp(36px, 4vw, 56px); border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden;
-          aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
-  .film video { width: 100%; height: 100%; object-fit: cover; }
-  .film button { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%;
-                 display: grid; place-items: center; cursor: pointer; color: #000;
-                 background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .film button svg { width: 14px; height: 14px; }
-  .film button:focus-visible { outline: 2px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 50%; }
-  .film button .play { display: none; }
-  .film.paused button .play { display: block; }
-  .film.paused button .pause { display: none; }
+  .film { margin-top: clamp(36px, 4vw, 56px); }    /* the player is film.css */
 
   /* A section: its heading, its picture, its three short columns. */
   .section { padding-top: clamp(88px, 12vw, 168px); }
@@ -113,7 +119,7 @@
          color: #000; background: var(--c); box-shadow: inset 0 -4px 3px -1px var(--b); }
   .centred .ico { margin-left: auto; margin-right: auto; }
   .ico svg { width: 24px; height: 24px; margin-top: -2px; }
-  .ico--num { display: block; width: auto; height: auto; margin-bottom: 14px; border-radius: 0; background: none; box-shadow: none; color: var(--pink-ink);
+  .ico--num { display: block; width: auto; height: auto; margin-bottom: 14px; border-radius: 0; background: none; box-shadow: none; color: var(--pink);
               font-size: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
   .ico--pink { --c: #FF57D5; --b: #D2009D; }
   .ico--yellow { --c: #F8D01D; --b: #CFA700; }
@@ -236,15 +242,14 @@
   .langs { margin-top: 22px; color: var(--muted); font-size: 15px; }
 
   /* The footer is black in both themes, with the dark theme's colours. */
-  footer { color-scheme: dark; --pink-ink: #FF57D5; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
+  footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
            background: #000; color: var(--text); border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
   .foot { display: grid; gap: 32px; }
-  .foot .home { font-size: 17px; }
   .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
   .foot-col { display: flex; flex-direction: column; gap: 8px; }
   .foot-col span { color: var(--muted); font-size: 14px; }
   .foot-col a { text-decoration: none; padding: 5px 0; margin: -5px 0; }
-  .foot-col a:hover { color: var(--pink-ink); }
+  .foot-col a:hover { color: var(--pink); }
   .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
   @media (max-width: 559px) {
@@ -257,7 +262,6 @@
     .chip--d { right: -3%; top: 74%; --fx: -10px; --fy: -60px; }
     .laptop { --lw: 154%; }
     .orbit { --pw: 42vw; }
-    .film { margin-left: calc(10px - var(--gutter)); margin-right: calc(10px - var(--gutter)); }
     .ways .key { padding-left: 18px; padding-right: 18px; }
     .ways { gap: 14px; }
     .foot-col--wide { grid-column: 1 / -1; }
@@ -284,20 +288,18 @@
 </head>
 <body>
 
+<!-- header -->
 <nav class="nav" aria-label="DuckLarry">
   <div class="nav-bar">
-    <a class="home" href="./"><img src="img/icon.png" width="30" height="30" alt="">DuckLarry</a>
-    <div class="nav-links">
-      <a class="link" href="mac/">Mac App <span class="soon">Soon</span></a>
-      <a class="link" href="partners/">For schools and teachers</a>
-    </div>
+    <a class="home" href="./"><img src="./img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="./img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="./mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="./partners/">For teachers</a></div>
+    <details class="lang"><summary aria-label="Language: English"><span>Eng</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="./uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="./#en" hreflang="en" lang="en" aria-current="true">English<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="./es/" hreflang="es" lang="es">Español</a></li></ul></details>
     <a class="key" href="https://apps.apple.com/app/id6824313956">Get the app</a>
   </div>
 </nav>
-<nav class="under-nav" aria-label="Pages">
-  <a class="link" href="mac/">Mac App <span class="soon">Soon</span></a>
-  <a class="link" href="partners/">For schools and teachers</a>
-</nav>
+<nav class="under-nav" aria-label="Pages"><a class="link" href="./mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="./partners/">For teachers</a></nav>
+<script src="./header.js?v=91daa97b" defer></script>
+<!-- /header -->
 
 <header class="wrap hero">
   <h1><img src="img/ducklarry.svg" width="555" height="110" alt="DuckLarry"></h1>
@@ -308,16 +310,25 @@
     <a class="key key--light" href="mac/">DuckLarry for Mac</a>
   </div>
   <p class="note">Free to start · For iPhone</p>
-  <div class="film">
-    <video muted loop playsinline preload="auto" poster="video/film-poster.jpg" aria-label="A short film about DuckLarry: say a word, see every form, sort words into topics, practise in sprints, and keep the fox away">
-      <source src="video/film-1280.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="video/film-1920.mp4" type="video/mp4">
-    </video>
-    <button type="button" aria-label="Pause the film">
+<!-- film -->
+<div class="film">
+  <video muted loop playsinline preload="auto" poster="video/film-poster.jpg" aria-label="A short film about DuckLarry: say a word, see every form, sort words into topics, practice in sprints, and keep the fox away">
+    <source src="video/film-1280.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="video/film-1920.mp4" type="video/mp4">
+  </video>
+  <div class="film-keys">
+    <button class="sound" type="button" aria-label="Turn the sound on" data-off="Turn the sound on" data-on="Turn the sound off">
+      <svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.2 6.6 8.8H3.5a.9.9 0 0 0-.9.9v4.6c0 .5.4.9.9.9h3.1l4.4 3.6c.5.4 1.2 0 1.2-.6V5.8c0-.6-.7-1-1.2-.6Z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.2 6.6 8.8H3.5a.9.9 0 0 0-.9.9v4.6c0 .5.4.9.9.9h3.1l4.4 3.6c.5.4 1.2 0 1.2-.6V5.8c0-.6-.7-1-1.2-.6Z" fill="currentColor"/><path d="M15.8 9.2a4 4 0 0 1 0 5.6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="run" type="button" aria-label="Pause the film" data-off="Play the film" data-on="Pause the film">
       <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg>
       <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6Z" fill="currentColor"/></svg>
     </button>
   </div>
+</div>
+<script src="film.js?v=b1b5b194" defer></script>
+<!-- /film -->
 </header>
 
 <main>
@@ -430,7 +441,9 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="home" href="./"><img src="img/icon.png" width="30" height="30" alt="">DuckLarry</a>
+    <!-- name -->
+<a class="home" href="./"><img src="./img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="./img/ducklarry.svg#l"/></svg></a>
+<!-- /name -->
     <div class="foot-cols">
       <div class="foot-col">
         <span>DuckLarry</span>
@@ -441,7 +454,6 @@
       <div class="foot-col">
         <span>Privacy</span>
         <a href="privacy/">Privacy Policy</a>
-        <a href="privacy/#політика-конфіденційності-ducklarry" lang="uk">Політика конфіденційності</a>
       </div>
       <div class="foot-col foot-col--wide">
         <span>Support</span>
@@ -456,24 +468,6 @@
 </footer>
 
 <script>
-  // The film plays on its own, without sound, unless the reader asks for
-  // less motion; it rests while it is off the screen, and its button stops it.
-  (function () {
-    var box = document.querySelector('.film'), film = box.querySelector('video'), button = box.querySelector('button');
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, wanted = !still;
-    function show() {
-      box.classList.toggle('paused', film.paused);
-      button.setAttribute('aria-label', film.paused ? 'Play the film' : 'Pause the film');
-    }
-    film.addEventListener('play', show); film.addEventListener('pause', show);
-    button.addEventListener('click', function () { wanted = film.paused; wanted ? film.play() : film.pause(); });
-    new IntersectionObserver(function (seen) {
-      if (seen[0].isIntersecting && wanted) { var p = film.play(); if (p) p.catch(show); }
-      else if (!seen[0].isIntersecting) film.pause();
-    }, { threshold: .1 }).observe(box);
-    show();
-  })();
-
   // The stage: the screen plays and the tags fly out once it is in view; it
   // rests while off the screen; its button stops and starts both.
   (function () {

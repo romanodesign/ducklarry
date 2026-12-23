@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<link rel="canonical" href="https://ducklarry.com/mac/es/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/mac/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/mac/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/mac/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/mac/">
+<meta property="og:url" content="https://ducklarry.com/mac/es/">
+<!-- /language -->
+<title>DuckLarry para Mac</title>
+<meta name="description" content="DuckLarry para Mac convierte cada clase con tu profe en palabras de tu propio diccionario. Apúntate a la lista de espera y consigue un mes gratis de Pro cuando la app esté lista.">
+<meta property="og:title" content="DuckLarry para Mac">
+<meta property="og:description" content="Cada clase con tu profe se convierte en palabras de tu propio diccionario. Apúntate a la lista de espera y consigue un mes gratis de Pro.">
+<meta property="og:image" content="https://ducklarry.com/img/mac2/es/1-words-full.jpg">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../header.css?v=273e44a2">
+<script>document.documentElement.className = 'js';</script>
+<style>
+  @font-face { font-family: "Rubik"; src: url("../../fonts/Rubik.woff2") format("woff2");
+               font-weight: 400 900; font-style: normal; font-display: swap; }
+
+  :root { color-scheme: light dark;
+          --pink: #FF57D5; --pink-band: #D2009D;
+          --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea;
+          --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --glass: rgba(255, 255, 255, .8);
+          --shade: rgba(0, 0, 0, .18); --gutter: clamp(20px, 6.4vw, 92px); }
+  @media (prefers-color-scheme: dark) {
+    :root {
+            --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e;
+            --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e; --glass: rgba(28, 28, 30, .8);
+            --shade: rgba(0, 0, 0, .6); }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  picture { display: block; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .s { display: inline-block; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: calc(1256px + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+  /* The app's key, as on the start page. */
+  .key { display: inline-flex; align-items: center; justify-content: center; height: 52px;
+         padding: 0 26px 3px; border-radius: 14px; background: var(--pink); color: #000; text-decoration: none;
+         font-size: 17px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap;
+         box-shadow: inset 0 -4px 3px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+
+
+  .hero { text-align: center; padding-top: clamp(44px, 7vw, 96px); }
+  .label { display: inline-block; padding: 6px 14px 7px; border-radius: 999px; background: var(--surface);
+           font-size: 14px; font-weight: 500; color: var(--muted); }
+  .label b { color: var(--text); font-weight: 600; }
+  h1 { margin: 20px auto 0; max-width: 12em; font-size: clamp(36px, 6vw, 72px); line-height: 1.02;
+       font-weight: 700; letter-spacing: -0.03em; }
+  .sub { margin: 20px auto 0; max-width: 35em; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); text-wrap: balance; }
+  .ways { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+  .shot { border-radius: clamp(12px, 1.6vw, 22px); overflow: hidden; background: var(--surface);
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, .04); }
+  .shot img { width: 100%; }
+  .lead-shot { margin-top: clamp(40px, 6vw, 72px); }
+
+  .section { padding-top: clamp(88px, 12vw, 168px); }
+  .section h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+  .lede { margin-top: 16px; max-width: 36em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
+  /* The lesson step by step: each shot of the app on its own, its words
+     beside it, not on it; the shots take turns left and right. */
+  .steps { list-style: none; display: grid; gap: clamp(64px, 9vw, 128px); margin-top: clamp(48px, 6vw, 80px); }
+  .step { display: grid; gap: 28px; align-items: center; }
+  .step-n { display: block; margin-bottom: 14px; color: var(--pink); font-size: 40px; font-weight: 700;
+            letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .step h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; }
+  .step p { margin-top: 14px; max-width: 22em; color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; }
+  .step .shot { width: 100%; max-width: 480px; justify-self: center; }
+
+  .end { text-align: center; padding-top: clamp(104px, 14vw, 200px); padding-bottom: clamp(120px, 14vw, 200px); }
+  .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
+  .end .lede { margin: 20px auto 0; max-width: 30em; }
+  .end .ways { margin-top: 32px; }
+  .small-print { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  /* The waitlist stays at hand: a bar at the foot of the screen, shown
+     while neither of the page's own keys is in sight. */
+  .dock { position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+          transform: translateX(-50%); display: flex; align-items: center; gap: 16px;
+          padding: 8px 8px 8px 20px; border-radius: 22px; background: var(--glass);
+          -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px);
+          box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px var(--shade);
+          transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+  .dock p { font-size: 15px; line-height: 1.3; white-space: nowrap; }
+  .dock p span { display: block; color: var(--muted); color: color-mix(in srgb, var(--muted) 70%, var(--text)); font-size: 13px; }
+  .js .dock.away { transform: translate(-50%, 160%); opacity: 0; pointer-events: none; }
+
+  /* The footer is black in both themes, with the dark theme's colours. */
+  footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
+           background: #000; color: var(--text); border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
+  .foot { display: grid; gap: 32px; }
+  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .foot-col { display: flex; flex-direction: column; gap: 8px; }
+  .foot-col span { color: var(--muted); font-size: 14px; }
+  .foot-col a { text-decoration: none; padding: 5px 0; margin: -5px 0; }
+  .foot-col a:hover { color: var(--pink); }
+  .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  @media (max-width: 559px) {
+    h1 { font-size: 33px; text-wrap: pretty; }
+    .s { display: inline; }
+    .lead-shot { margin-left: calc(10px - var(--gutter)); margin-right: calc(10px - var(--gutter)); }
+    .dock { left: 12px; right: 12px; transform: none; padding-left: 16px; }
+    .dock { gap: 12px; } .dock .key { flex: 1; padding-left: 12px; padding-right: 12px; }
+    .js .dock.away { transform: translateY(160%); }
+    .foot-col--wide { grid-column: 1 / -1; }
+  }
+  /* The Ukrainian words are the longest of the three languages. */
+  @media (max-width: 409px) {
+    .dock:lang(uk) { padding-left: 14px; gap: 8px; } .dock:lang(uk) .key { padding-left: 10px; padding-right: 10px; } .dock:lang(uk) p span { font-size: 12px; }
+  }
+  @media (max-width: 389px) {
+    .dock p { display: none; }
+    .dock { padding-left: 8px; }
+  }
+  @media (min-width: 720px) {
+    .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
+    .step:nth-child(even) .step-text { order: 2; }
+    .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+    .small { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .key, .key:active { transition: none; transform: none; }
+    .dock { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<nav class="nav" aria-label="DuckLarry">
+  <div class="nav-bar">
+    <a class="home" href="../../es/"><img src="../../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="../../mac/es/" aria-current="page">Mac App <span class="soon">Pronto</span></a><a class="link" href="../../partners/es/">Para profesores</a></div>
+    <details class="lang"><summary aria-label="Idioma: Español"><span>Esp</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../../mac/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../mac/#en" hreflang="en" lang="en">English</a></li><li><a href="../../mac/es/" hreflang="es" lang="es" aria-current="true">Español<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li></ul></details>
+    <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme</a>
+  </div>
+</nav>
+<nav class="under-nav" aria-label="Páginas"><a class="link" href="../../mac/es/" aria-current="page">Mac App <span class="soon">Pronto</span></a><a class="link" href="../../partners/es/">Para profesores</a></nav>
+<script src="../../header.js?v=91daa97b" defer></script>
+<!-- /header -->
+
+<header class="wrap hero">
+  <p class="label"><b>DuckLarry para Mac</b> · Pronto</p>
+  <h1>Cada clase se convierte en palabras de tu propio diccionario.</h1>
+  <p class="sub">Cuando empieza la llamada con tu profe, DuckLarry se ofrece a escuchar. Él elige las palabras nuevas, tú las revisas en el Mac y llegan a tu iPhone, agrupadas por clase.</p>
+  <div class="ways" id="top-key">
+    <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
+  </div>
+  <p class="note">Un mes gratis de Pro cuando la app esté lista.</p>
+  <div class="shot lead-shot">
+    <picture>
+      <source srcset="../../img/mac2/es/1-words-full.avif" type="image/avif">
+      <img src="../../img/mac2/es/1-words-full.jpg" width="1600" height="1000" fetchpriority="high" alt="DuckLarry para Mac en el escritorio: las palabras nuevas de una clase, cada una con su significado, marcadas y listas para enviar al teléfono.">
+    </picture>
+  </div>
+</header>
+
+<main>
+<section class="wrap section" aria-labelledby="how">
+  <h2 id="how">De la llamada a tu teléfono.</h2>
+  <ol class="steps">
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">01</span><h3>¿Hora de clase?</h3><p>Cuando empieza una llamada, DuckLarry se ofrece a escuchar. Basta un clic.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../../img/mac2/es/2-call.avif" type="image/avif">
+        <img src="../../img/mac2/es/2-call.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="El panel de DuckLarry bajo la barra de menús: ha empezado una llamada, ¿es una clase? La clase es en inglés, las explicaciones en español, y hay un botón rosa, Empezar la clase.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">02</span><h3>Tú solo habla</h3><p>La voz se convierte en texto en tu Mac. El sonido no se graba.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../../img/mac2/es/3-listening.avif" type="image/avif">
+        <img src="../../img/mac2/es/3-listening.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="El panel de DuckLarry durante la clase: lleva 43 minutos escuchando tu voz y la llamada, con un botón Terminar la clase. Termina sola cuando termina la llamada.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">03</span><h3>¿Ya la conoces?</h3><p>Las palabras que ya tienes en tu diccionario esperan en su propia pestaña.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../../img/mac2/es/4-known.avif" type="image/avif">
+        <img src="../../img/mac2/es/4-known.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="Las palabras de la clase en el Mac, en la pestaña Ya en tu diccionario: nueve palabras que ya tienes, como week, semana, y work, trabajar.">
+      </picture></div>
+    </li>
+    <li class="step">
+      <div class="step-text"><span class="step-n" aria-hidden="true">04</span><h3>Y al teléfono</h3><p>Tus palabras llegan a DuckLarry, agrupadas por clase.</p></div>
+      <div class="shot"><picture>
+        <source srcset="../../img/mac2/es/5-sent.avif" type="image/avif">
+        <img src="../../img/mac2/es/5-sent.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="La ventana de la clase después de enviar: 13 palabras van camino de tu teléfono, con sus significados, y una queda sin incluir.">
+      </picture></div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap end" aria-labelledby="wait">
+  <h2 id="wait"><span class="s">Pruébalo</span> <span class="s">antes que nadie.</span></h2>
+  <p class="lede">Déjanos tu correo y te escribiremos cuando DuckLarry para Mac esté listo, con un código para un mes gratis de Pro.</p>
+  <div class="ways" id="end-key">
+    <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
+  </div>
+  <p class="small-print">Funciona con DuckLarry en tu iPhone.</p>
+</section>
+</main>
+
+<div class="dock away" id="dock">
+  <p>DuckLarry para Mac<span>Un mes gratis de Pro</span></p>
+  <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <!-- name -->
+<a class="home" href="../../es/"><img src="../../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+<!-- /name -->
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/id6824313956">Para iPhone</a>
+        <a href="../../mac/es/">Para Mac</a>
+        <a href="../../partners/es/">Para profesores y escuelas</a>
+      </div>
+      <div class="foot-col">
+        <span>Privacidad</span>
+        <a href="../../privacy/#política-de-privacidad-de-ducklarry">Política de privacidad</a>
+      </div>
+      <div class="foot-col foot-col--wide">
+        <span>Ayuda</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The bar shows only while neither key of the page nor the footer is on
+  // the screen, so it never covers them. Put away, it takes no focus and is
+  // not read out.
+  (function () {
+    var dock = document.getElementById('dock');
+    var seen = new Set();
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      var away = seen.size > 0;
+      dock.classList.toggle('away', away);
+      dock.inert = away;
+      if (away) dock.setAttribute('aria-hidden', 'true'); else dock.removeAttribute('aria-hidden');
+    });
+    ['top-key', 'end-key'].forEach(function (id) { watch.observe(document.getElementById(id)); });
+    watch.observe(document.querySelector('footer'));
+  })();
+</script>
+</body>
+</html>
