@@ -57,6 +57,8 @@ https://ducklarry.com/.
   address and its other languages for search engines, and the few lines by
   which an English address sends a reader whose browser is in Ukrainian or
   Spanish to that language; a language chosen in the header is kept.
+- `google05fa48f86ac2607f.html` — proves to Google Search Console that the site is
+  ours. Search Console stops working for the site if it goes.
 - `sitemap.xml` — the pages search engines should find. Add a new page here;
   leave out the ones marked "not indexed".
 - `fonts/` — the app's face, as every page is set: Rubik for all the words.
