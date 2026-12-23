@@ -165,6 +165,9 @@
   .hero { text-align: center; padding-top: clamp(40px, 4.6vw, 64px); }
   .hero h1 { display: flex; justify-content: center; }
   .hero h1 .logo { width: clamp(124px, 16vw, 216px); height: auto; aspect-ratio: 555 / 110; }
+  /* Its black outline and shadow are lost on the black page: white there, on screen,
+     and the yellow two steps darker, so the letters stand out from the white. */
+  @media screen and (prefers-color-scheme: dark) { .hero h1 .logo g { fill: #fff; stroke: #fff; } .hero h1 .logo > use { fill: #FFC400; } }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .display { margin: 20px auto 0; max-width: 12em; font-size: clamp(36px, 6vw, 72px); line-height: 1.02;
              font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
