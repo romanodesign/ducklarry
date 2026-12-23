@@ -78,9 +78,13 @@ PAGES = (
 
 # The plain address speaks the reader's language: the first of the browser's languages the site has. A reader who
 # came from another page of the site, or chose English in the list (#en), is where they want to be and stays.
+# The #en then leaves the address: the English page is ducklarry.com and no more; the choice is kept with the page's place in the history.
 SEND = """<script>
   (function () {
-    if (location.hash || document.referrer.indexOf(location.origin + '/') === 0) return;
+    function plain() { if (location.hash === '#en') history.replaceState({ en: true }, '', location.pathname + location.search); }
+    addEventListener('hashchange', plain);
+    plain();
+    if (location.hash || history.state && history.state.en || document.referrer.indexOf(location.origin + '/') === 0) return;
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
     for (var i = 0; i < list.length; i++) {
       var code = String(list[i]).slice(0, 2).toLowerCase();
