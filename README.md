@@ -41,6 +41,8 @@ https://ducklarry.com/.
   page is left. Supabase's own link, with the session in the fragment, works
   too. When the link was no good, it says so and how to get a new one. Not
   indexed by search engines.
+- `sitemap.xml` — the pages search engines should find. Add a new page here;
+  leave out the ones marked "not indexed".
 - `fonts/` — the app's face, as every page is set: Rubik for all the words.
   Made by `tools/web-fonts.py` in the app's own repository from the font the
   app ships, never by hand: Rubik as it is, packed as woff2. It also checks
