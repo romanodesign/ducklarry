@@ -29,7 +29,7 @@ spec = importlib.util.spec_from_file_location("languages", SITE / "languages.py"
 languages = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(languages)
 SECTIONS = languages.SECTIONS
-STORE = "https://apps.apple.com/app/id6824313956"
+STORE = "https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=site&amp;mt=8"  # the campaign mark for the site, for App Store Connect
 WAITLIST = "https://forms.gle/NN7zHrxRvxzzborJ6"
 
 # The words of the bar: "Mac", its pill, schools, the name of the list of pages, "Language".
