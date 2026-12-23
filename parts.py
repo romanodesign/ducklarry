@@ -15,7 +15,7 @@ languages, for search engines; the English pages, whose addresses are the plain
 ones, also send a reader whose browser is in Ukrainian or Spanish there.
 
 A page keeps the marks <!-- header --> and <!-- /header -->, and so for look,
-film, name and language; what stands between them is made here, never by hand.
+film, name, language and counter; what stands between them is made here, never by hand.
 """
 import hashlib
 import html
@@ -171,6 +171,16 @@ def look(section):
     return "<style>\n%s</style>" % "".join(re.sub(r"/\*.*?\*/\s*", "", (SITE / n).read_text(encoding="utf-8"), flags=re.S) for n in names)
 
 
+# The visit counter: Cloudflare Web Analytics, no cookies. The site's token from Cloudflare's own snippet; empty, no
+# page carries the counter. It stands on the pages made here and never on privacy/, reset/ or confirmed/, as the
+# privacy policy says.
+COUNTER = "12afee303ff149fbafb9ac85e7de1a55"
+
+
+def counter():
+    return """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "%s"}'></script>""" % COUNTER if COUNTER else ""
+
+
 def stamp(path):
     """A mark that changes with the file: a browser never sets a new page in an old style from its cache."""
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
@@ -182,7 +192,7 @@ def write():
         page = SECTIONS[section][lang]
         file, root = SITE / page / "index.html", "../" * page.count("/") or "./"
         text = file.read_text(encoding="utf-8")
-        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang))):
+        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang)), ("counter", counter())):
             text, n = re.subn(r"<!-- %s -->.*?<!-- /%s -->" % (name, name), lambda m: "<!-- %s -->\n%s\n<!-- /%s -->" % (name, made, name), text, flags=re.S)
             assert n == 1 or (name == "film" and n == 0), "%s: the marks of the %s stand %d times" % (file, name, n)
         text = re.sub(r'((?:href|src)="([^":?]*?)(header|film|partners)\.(css|js))(?:\?v=\w+)?"', lambda m: '%s?v=%s"' % (m[1], stamp((file.parent / (m[2] + m[3] + "." + m[4])))), text)

@@ -57,7 +57,10 @@ https://ducklarry.com/.
   is `header.js` and `film.js`. It also writes each page's
   address and its other languages for search engines, and the few lines by
   which an English address sends a reader whose browser is in Ukrainian or
-  Spanish to that language; a language chosen in the header is kept.
+  Spanish to that language; a language chosen in the header is kept. Its
+  `COUNTER` is the site's code from Cloudflare Web Analytics, which counts
+  visits without cookies; empty, no page has the counter. It is never on
+  `privacy/`, `reset/` or `confirmed/`, as the privacy policy says.
 - `google05fa48f86ac2607f.html` — proves to Google Search Console that the site is
   ours. Search Console stops working for the site if it goes.
 - `sitemap.xml` — the pages search engines should find. Add a new page here;
