@@ -53,7 +53,8 @@ https://ducklarry.com/.
   them there and run `python3 -I parts.py`, which makes the pages of
   `languages.py`, writes the parts between their marks in each page and
   stamps the styles' addresses. Their look is `header.css` and `film.css`,
-  their behaviour `header.js` and `film.js`. It also writes each page's
+  written into each page so that it waits for no style file; their behaviour
+  is `header.js` and `film.js`. It also writes each page's
   address and its other languages for search engines, and the few lines by
   which an English address sends a reader whose browser is in Ukrainian or
   Spanish to that language; a language chosen in the header is kept.

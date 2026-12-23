@@ -7,14 +7,15 @@ the English ones (languages.py). Then, on every page:
 
 The header is the same bar everywhere: the name, the pages, the language, the
 keys. Only the keys are each page's own. Its look is header.css; header.js closes
-the list of languages. The film is one player: film.css, film.js.
+the list of languages. The film is one player: film.css, film.js. The two styles
+are written into each page ("look"), so that a page waits for no style file.
 
 In the head, "language" names the page's address and the same page in the other
 languages, for search engines; the English pages, whose addresses are the plain
 ones, also send a reader whose browser is in Ukrainian or Spanish there.
 
-A page keeps the marks <!-- header --> and <!-- /header -->, and so for film,
-name and language; what stands between them is made here, never by hand.
+A page keeps the marks <!-- header --> and <!-- /header -->, and so for look,
+film, name and language; what stands between them is made here, never by hand.
 """
 import hashlib
 import html
@@ -45,7 +46,7 @@ PRESENT = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width=
 
 def home(root, to):
     """The way home: the icon and the name, its letters black here and white in the dark, the outlines of img/ducklarry.svg."""
-    return ('<a class="home" href="%s"><img src="%simg/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry">'
+    return ('<a class="home" href="%s"><img src="%simg/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry">'
             '<use href="%simg/ducklarry.svg#l"/></svg></a>' % (to, root, root))
 
 
@@ -160,6 +161,12 @@ def film(section, lang):
                                               pause, play, pause, root)
 
 
+def look(section):
+    """The styles of the header and the film, written into the page: nothing to wait for before it can be drawn."""
+    names = ["header.css"] if section == "mac/" else ["header.css", "film.css"]
+    return "<style>\n%s</style>" % "".join(re.sub(r"/\*.*?\*/\s*", "", (SITE / n).read_text(encoding="utf-8"), flags=re.S) for n in names)
+
+
 def stamp(path):
     """A mark that changes with the file: a browser never sets a new page in an old style from its cache."""
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
@@ -171,7 +178,7 @@ def write():
         page = SECTIONS[section][lang]
         file, root = SITE / page / "index.html", "../" * page.count("/") or "./"
         text = file.read_text(encoding="utf-8")
-        for name, made in (("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang))):
+        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang))):
             text, n = re.subn(r"<!-- %s -->.*?<!-- /%s -->" % (name, name), lambda m: "<!-- %s -->\n%s\n<!-- /%s -->" % (name, made, name), text, flags=re.S)
             assert n == 1 or (name == "film" and n == 0), "%s: the marks of the %s stand %d times" % (file, name, n)
         text = re.sub(r'((?:href|src)="([^":?]*?)(header|film|partners)\.(css|js))(?:\?v=\w+)?"', lambda m: '%s?v=%s"' % (m[1], stamp((file.parent / (m[2] + m[3] + "." + m[4])))), text)

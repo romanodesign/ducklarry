@@ -238,7 +238,7 @@ def page(source, lang):
     target, at = SECTIONS[source][lang], LANGS.index(lang)
     words, used = WORDS[source], set()
     text = (SITE / source / "index.html").read_text(encoding="utf-8")
-    text = re.sub(r"<!-- (header|film|name|language) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
+    text = re.sub(r"<!-- (look|header|film|name|language) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
     text = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", text, flags=re.S)    # the site's name for search engines: the start page's alone
 
     def said(w):

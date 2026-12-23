@@ -21,8 +21,89 @@
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../header.css?v=273e44a2">
-<link rel="stylesheet" href="../../film.css?v=4b11a806">
+<!-- look -->
+<style>
+:root { --nav-edge: clamp(20px, 6.4vw, 92px); }
+
+.nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 86%, transparent);
+       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+       border-bottom: 1px solid var(--line); }
+.nav, .under-nav { color: var(--text); font: 500 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.nav-bar { display: flex; align-items: center; gap: 10px; height: 64px;
+           max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.nav svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.home { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
+.home .name { flex: none; width: 102px; height: 18px; fill: currentColor; stroke: none; }
+.nav-bar .home { flex: none; min-height: 44px; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; margin: 0 auto 0 22px; }
+.nav-links .link, .under-nav .link { color: inherit; text-decoration: none; white-space: nowrap; }
+.nav-links .link { padding: 10px 0; }
+.nav-links .link:hover, .under-nav .link:hover, .nav .link[aria-current], .under-nav .link[aria-current] { color: var(--pink); }
+.under-nav { display: none; gap: 22px; padding: 0 var(--nav-edge); border-bottom: 1px solid var(--line); }
+.under-nav .link { padding: 11px 0; }
+.soon { display: inline-block; margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: #A6E630; color: #000;
+        font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; vertical-align: 1px; }
+
+.lang { position: relative; flex: none; }
+.lang summary { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border-radius: 11px; cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { background: var(--surface); }
+.lang .down { width: 12px; height: 12px; transition: transform .15s; }
+.lang[open] .down { transform: rotate(180deg); }
+.lang ul { position: absolute; top: calc(100% + 8px); right: 0; width: 190px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--bg);
+           box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
+.lang li a { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; border-radius: 11px; color: inherit; font-size: 16px; text-decoration: none; }
+.lang li a:hover { background: var(--surface); }
+.lang .tick { color: var(--pink); }
+
+.nav-bar .key { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px; height: 38px; min-height: 38px; margin: 0; padding: 0 16px 2px;
+                border: 0; border-radius: 11px; background: var(--pink); color: #000; font: 500 15px/1.2 "Rubik", sans-serif; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer;
+                box-shadow: inset 0 -3px 2px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.nav-bar .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+.nav-bar .key.light { background: var(--key); color: var(--text); box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -3px 2px -1px var(--key-band); }
+.nav-bar .key.light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
+
+@media (max-width: 1079px) { .nav-bar .key svg { display: none; } }
+@media (max-width: 959px) { .nav-bar .key.light { display: none; } }    @media (max-width: 879px) {
+  .nav-links { display: none; }
+  .under-nav { display: flex; }
+  .nav-bar .home { margin-right: auto; }
+}
+@media (max-width: 479px) {
+  .nav-bar { gap: 8px; }
+  .lang summary { gap: 4px; padding: 0 6px; }
+  .nav-bar .key { padding: 0 12px 2px; }
+}
+@media (max-width: 404px) { .nav-bar { gap: 6px; } .lang summary { padding: 0 4px; } .nav-bar .home { gap: 8px; } .nav-bar .home .name { width: 91px; height: 16px; } .nav-bar .key { padding: 0 10px 2px; font-size: 14px; } }
+@media (max-width: 359px) {
+  .under-nav { gap: 14px; }
+  .under-nav .link { font-size: 14px; }
+  .nav-bar .home .name { display: none; }
+}
+@media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
+@media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+.film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
+.film button { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #000;
+               background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.film button:focus-visible { outline: 2px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 50%; }
+.film .run svg { width: 14px; height: 14px; }
+.film .sound svg { width: 20px; height: 20px; }
+.film .play, .film.paused .pause, .film .loud, .film.sounding .mute { display: none; }
+.film.paused .play, .film.sounding .loud { display: block; }
+@media (max-width: 559px) { .film { margin-left: calc(10px - var(--nav-edge)); margin-right: calc(10px - var(--nav-edge)); }
+  .film-keys { right: 10px; bottom: 10px; gap: 8px; }
+  .film button { width: 34px; height: 34px; }
+  .film .run svg { width: 12px; height: 12px; } .film .sound svg { width: 18px; height: 18px; }
+}
+@media print { .film-keys { display: none; } }
+</style>
+<!-- /look -->
 <link rel="stylesheet" href="../partners.css?v=5382fe37">
 </head>
 <body>
@@ -30,7 +111,7 @@
 <!-- header -->
 <nav class="nav" aria-label="DuckLarry">
   <div class="nav-bar">
-    <a class="home" href="../../uk/"><img src="../../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <a class="home" href="../../uk/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
     <div class="nav-links"><a class="link" href="../../mac/uk/">Mac App <span class="soon">Скоро</span></a><a class="link" href="../../partners/uk/" aria-current="page">Викладачам</a></div>
     <details class="lang"><summary aria-label="Мова: Українська"><span>Укр</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../../partners/uk/" hreflang="uk" lang="uk" aria-current="true">Українська<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../partners/#en" hreflang="en" lang="en">English</a></li><li><a href="../../partners/es/" hreflang="es" lang="es">Español</a></li></ul></details>
     <a class="key light" href="#bird">Бути першими</a>
@@ -149,7 +230,7 @@
         <h3>Рання пташка отримує більше</h3>
         <p>Почніть співпрацю до виходу DuckLarry для Mac, і все це ваше.</p>
       </div>
-      <img src="../../img/larry/p/still.png" width="384" height="384" loading="lazy" decoding="async" alt="">
+      <img src="../../img/larry/p/still.webp" width="384" height="384" loading="lazy" decoding="async" alt="">
     </div>
     <ul class="bento"><!-- Icons: Feather, MIT License, Copyright (c) 2013-2023 Cole Bemis --><li><b><span lang="en">Free</span>1</b><h4>Місяць Pro вже зараз</h4><p>Вашим учням, щойно отримаєте код.</p></li><li><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></b><h4>Велика знижка з виходом Mac-версії</h4><p>Тим самим учням, на DuckLarry Pro.</p></li><li><b><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path d="M29 1v6M26 4h6"/></svg></b><h4>А далі багато переваг для шкіл</h4><p>Рання пташка отримає їх першою.</p></li><li><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></b><h4>Разом зробимо ще вигідніше для шкіл</h4><p>Готуємо більше цікавих можливостей, щоб група працювала саме з темою, яку ви проходите на уроках. Якими вони будуть, допоможуть вирішити ранні пташки.</p></li></ul>
     <div data-key><a class="key" href="https://forms.gle/Q7WXNGMNnwi2TLgDA" target="_blank" rel="noopener">Стати ранньою пташкою</a></div>
@@ -196,7 +277,7 @@
 <footer>
   <div class="col">
     <!-- name -->
-<a class="home" href="../../uk/"><img src="../../img/icon.png" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+<a class="home" href="../../uk/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
 <!-- /name -->
     <div class="links"><a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&ct=tutors&mt=8">DuckLarry для iPhone</a><a href="../../mac/uk/">DuckLarry для Mac</a><a href="../../privacy/#політика-конфіденційності-ducklarry">Політика конфіденційності</a></div>
     <p class="small">© 2026 Roman Shpylovyi<br>Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.</p>
