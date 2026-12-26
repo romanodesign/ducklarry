@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://ducklarry.com/uk/">
 <!-- /language -->
 <title>DuckLarry: застосунок для вивчення слів із власним словником</title>
-<meta name="description" content="Збирай власний словник: скажи нове слово, і DuckLarry додасть значення, форми й тему. Потім вчи свої слова в коротких спринтах і бережи DuckLarry від лиса.">
+<meta name="description" content="Додаток для вивчення англійських та іспанських слів. Скажи слово, і DuckLarry додасть значення, усі форми й тему. Почати можна безкоштовно, на iPhone.">
 <meta name="apple-itunes-app" content="app-id=6824313956, affiliate-data=pt=129625617&amp;ct=site">
 <meta property="og:site_name" content="DuckLarry">
 <meta property="og:title" content="DuckLarry: застосунок для вивчення слів із власним словником">
@@ -105,8 +105,136 @@
   .film .run svg { width: 12px; height: 12px; } .film .sound svg { width: 18px; height: 18px; }
 }
 @media print { .film-keys { display: none; } }
+:root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23343436' stroke-width='1.6'/%3E%3C/svg%3E"); } }
+main details { padding-bottom: 8px; background: var(--wave-soft) 0 100% / 14px 8px round no-repeat; }
+main details:first-of-type { margin-top: 8px; }
+main summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 14px; align-items: center; min-height: 52px; padding: 11px 0;
+          color: var(--text); font-size: 17px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+main summary::-webkit-details-marker { display: none; }
+main summary::after { content: ""; justify-self: center; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0;
+                 transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
 </style>
 <!-- /look -->
+<!-- facts -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MobileApplication",
+   "@id": "https://ducklarry.com/#app",
+   "name": "DuckLarry",
+   "alternateName": "DuckLarry: Best Vocabulary",
+   "description": "Додаток для вивчення англійських та іспанських слів. Скажи слово, і DuckLarry додасть значення, усі форми й тему. Почати можна безкоштовно, на iPhone.",
+   "url": "https://ducklarry.com/uk/",
+   "image": "https://ducklarry.com/img/icon-512.png",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "iOS 26.0 or later",
+   "availableOnDevice": "iPhone 11 or later",
+   "countriesSupported": "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE GB NO CH UA US CA AU",
+   "installUrl": "https://apps.apple.com/app/id6824313956",
+   "author": {
+    "@type": "Person",
+    "name": "Roman Shpylovyi"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "DuckLarry",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "DuckLarry Pro, monthly",
+     "price": "3.99",
+     "priceCurrency": "USD",
+     "eligibleRegion": "UA",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "3.99",
+      "priceCurrency": "USD",
+      "billingDuration": "P1M"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "DuckLarry Pro, yearly",
+     "price": "29.99",
+     "priceCurrency": "USD",
+     "eligibleRegion": "UA",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "billingDuration": "P1Y"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://ducklarry.com/uk/#questions",
+   "inLanguage": "uk",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Як зберегти нові слова з уроків із викладачем?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Скажи слово вголос або введи його, на уроці чи одразу після, у будь-якій формі. DuckLarry додасть значення, усі форми й тему, тож виписувати нічого не треба. Скоро буде DuckLarry для Mac: він сам вибиратиме нові слова з онлайн-уроку, не записуючи звук."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чим DuckLarry відрізняється від Anki та Quizlet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "В Anki та Quizlet усе починається з карток: їх робиш вручну, береш готовий набір або, у Quizlet, доручаєш ШІ скласти їх із нотаток. У DuckLarry досить сказати слово, а значення, усі форми й тема зʼявляться самі. Потім DuckLarry повертає кожне слово якраз перед тим, як воно забудеться."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Які мови можна вчити?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Зараз англійську та іспанську, зі значеннями українською. Далі будуть німецька, французька, італійська, португальська та нідерландська."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Скільки коштує DuckLarry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Користуватися можна безкоштовно, до 10 нових слів на день. DuckLarry Pro знімає це обмеження. В Україні він коштує $3,99 на місяць або $29,99 на рік. Для нових підписників перший тиждень річної підписки безкоштовний. Ціну для своєї країни видно в App Store."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Де можна завантажити DuckLarry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "В App Store у 34 країнах: в Україні, країнах ЄС, Великій Британії, Норвегії, Швейцарії, США, Канаді та Австралії. Потрібен iPhone 11 або новіший з iOS 26 або новішою."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Я викладаю. Чи можна подарувати DuckLarry учням?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так. Напишіть нам, і ми підготуємо код: перший місяць DuckLarry Pro для ваших учнів буде безкоштовним. Далі підписка продовжується за звичайним тарифом. Якщо її скасувати, DuckLarry й далі працюватиме безкоштовно. Якщо вашим учням сподобається (а їм точно сподобається), команда DuckLarry може запропонувати вам нові вигідні умови. Для нас насамперед важливо, щоб учні мали змогу й далі вчитися з комфортом. Докладніше для викладачів і шкіл"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /facts -->
 <script>document.documentElement.className = 'js';</script>
 <style>
   @font-face { font-family: "Rubik"; src: url("../fonts/Rubik.woff2") format("woff2");
@@ -306,6 +434,11 @@
   .laptop.live picture { opacity: 0; }
   .laptop + .ways { margin-top: 0; }
 
+  /* The questions: the list itself is questions.css. */
+  .questions { max-width: 782px; margin: 32px auto 0; text-align: left; }
+  .questions a { color: var(--text); text-underline-offset: 3px; }
+  .questions a:hover { color: var(--pink); }
+
   /* The end: one line, the key, the small print. */
   .end { text-align: center; padding-top: clamp(104px, 14vw, 200px); padding-bottom: clamp(96px, 12vw, 168px); }
   .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
@@ -498,6 +631,18 @@
   <div class="ways">
     <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Записатися в список</a>
     <a class="key key--light" href="../mac/uk/">Більше про версію для Mac</a>
+  </div>
+</section>
+
+<section class="wrap section centred" aria-labelledby="questions">
+  <h2 id="questions">Питання й відповіді.</h2>
+  <div class="questions">
+    <details><summary>Як зберегти нові слова з уроків із викладачем?</summary><p>Скажи слово вголос або введи його, на уроці чи одразу після, у будь-якій формі. DuckLarry додасть значення, усі форми й тему, тож виписувати нічого не треба. Скоро буде DuckLarry для Mac: він сам вибиратиме нові слова з онлайн-уроку, не записуючи звук.</p></details>
+    <details><summary>Чим DuckLarry відрізняється від Anki та Quizlet?</summary><p>В Anki та Quizlet усе починається з карток: їх робиш вручну, береш готовий набір або, у Quizlet, доручаєш ШІ скласти їх із нотаток. У DuckLarry досить сказати слово, а значення, усі форми й тема зʼявляться самі. Потім DuckLarry повертає кожне слово якраз перед тим, як воно забудеться.</p></details>
+    <details><summary>Які мови можна вчити?</summary><p>Зараз англійську та іспанську, зі значеннями українською. Далі будуть німецька, французька, італійська, португальська та нідерландська.</p></details>
+    <details><summary>Скільки коштує DuckLarry?</summary><p>Користуватися можна безкоштовно, до 10 нових слів на день. DuckLarry Pro знімає це обмеження. В Україні він коштує $3,99 на місяць або $29,99 на рік. Для нових підписників перший тиждень річної підписки безкоштовний. Ціну для своєї країни видно в App Store.</p></details>
+    <details><summary>Де можна завантажити DuckLarry?</summary><p>В App Store у 34 країнах: в Україні, країнах ЄС, Великій Британії, Норвегії, Швейцарії, США, Канаді та Австралії. Потрібен iPhone 11 або новіший з iOS 26 або новішою.</p></details>
+    <details><summary>Я викладаю. Чи можна подарувати DuckLarry учням?</summary><p>Так. Напишіть нам, і ми підготуємо код: перший місяць DuckLarry Pro для ваших учнів буде безкоштовним. Далі підписка продовжується за звичайним тарифом. Якщо її скасувати, DuckLarry й далі працюватиме безкоштовно. Якщо вашим учням сподобається (а їм точно сподобається), команда DuckLarry може запропонувати вам нові вигідні умови. Для нас насамперед важливо, щоб учні мали змогу й далі вчитися з комфортом. <a href="../partners/uk/">Докладніше для викладачів і шкіл</a></p></details>
   </div>
 </section>
 

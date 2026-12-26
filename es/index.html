@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://ducklarry.com/es/">
 <!-- /language -->
 <title>DuckLarry: una app de vocabulario con tu propio diccionario</title>
-<meta name="description" content="Crea tu propio diccionario: di una palabra nueva y DuckLarry añade su significado, sus formas y su tema. Después, aprende tus palabras en sprints cortos y protege a DuckLarry del zorro.">
+<meta name="description" content="App para guardar y aprender palabras en inglés: di la palabra y DuckLarry añade su significado, todas sus formas y su tema. Empieza gratis en tu iPhone.">
 <meta name="apple-itunes-app" content="app-id=6824313956, affiliate-data=pt=129625617&amp;ct=site">
 <meta property="og:site_name" content="DuckLarry">
 <meta property="og:title" content="DuckLarry: una app de vocabulario con tu propio diccionario">
@@ -105,8 +105,136 @@
   .film .run svg { width: 12px; height: 12px; } .film .sound svg { width: 18px; height: 18px; }
 }
 @media print { .film-keys { display: none; } }
+:root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23343436' stroke-width='1.6'/%3E%3C/svg%3E"); } }
+main details { padding-bottom: 8px; background: var(--wave-soft) 0 100% / 14px 8px round no-repeat; }
+main details:first-of-type { margin-top: 8px; }
+main summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 14px; align-items: center; min-height: 52px; padding: 11px 0;
+          color: var(--text); font-size: 17px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+main summary::-webkit-details-marker { display: none; }
+main summary::after { content: ""; justify-self: center; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0;
+                 transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
 </style>
 <!-- /look -->
+<!-- facts -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MobileApplication",
+   "@id": "https://ducklarry.com/#app",
+   "name": "DuckLarry",
+   "alternateName": "DuckLarry: Best Vocabulary",
+   "description": "App para guardar y aprender palabras en inglés: di la palabra y DuckLarry añade su significado, todas sus formas y su tema. Empieza gratis en tu iPhone.",
+   "url": "https://ducklarry.com/es/",
+   "image": "https://ducklarry.com/img/icon-512.png",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "iOS 26.0 or later",
+   "availableOnDevice": "iPhone 11 or later",
+   "countriesSupported": "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE GB NO CH UA US CA AU",
+   "installUrl": "https://apps.apple.com/app/id6824313956",
+   "author": {
+    "@type": "Person",
+    "name": "Roman Shpylovyi"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "DuckLarry",
+     "price": "0",
+     "priceCurrency": "EUR"
+    },
+    {
+     "@type": "Offer",
+     "name": "DuckLarry Pro, monthly",
+     "price": "5.99",
+     "priceCurrency": "EUR",
+     "eligibleRegion": "ES",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "5.99",
+      "priceCurrency": "EUR",
+      "billingDuration": "P1M"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "DuckLarry Pro, yearly",
+     "price": "39.99",
+     "priceCurrency": "EUR",
+     "eligibleRegion": "ES",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39.99",
+      "priceCurrency": "EUR",
+      "billingDuration": "P1Y"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://ducklarry.com/es/#questions",
+   "inLanguage": "es",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cómo guardo las palabras nuevas de una clase con mi profe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Di cada palabra o escríbela, durante la clase o justo después, en cualquiera de sus formas. DuckLarry añade su significado, todas sus formas y su tema, así que no tienes que copiar nada. Pronto llegará DuckLarry para Mac: elegirá por ti las palabras nuevas de una clase en línea, sin grabar el sonido."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿En qué se diferencia DuckLarry de Anki o Quizlet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En Anki y Quizlet todo empieza con las tarjetas: las creas tú, usas un conjunto ya hecho o, en Quizlet, dejas que la IA las prepare a partir de tus apuntes. En DuckLarry basta con decir la palabra: el significado, todas las formas y el tema aparecen solos. Después, DuckLarry te trae de vuelta cada palabra justo antes de que se te olvide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué idiomas puedo aprender?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inglés, con los significados en español o en ucraniano, y español, con los significados en inglés o en ucraniano. Después llegarán el alemán, el francés, el italiano, el portugués y el neerlandés."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta DuckLarry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Se puede usar gratis, con hasta 10 palabras nuevas al día. DuckLarry Pro quita ese límite. En España cuesta 5,99 € al mes o 39,99 € al año, y los nuevos suscriptores tienen gratis la primera semana del plan anual. El App Store muestra el precio de tu país."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Dónde puedo descargar DuckLarry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En el App Store de 34 países: los de la Unión Europea, el Reino Unido, Noruega, Suiza, Ucrania, Estados Unidos, Canadá y Australia. Necesitas un iPhone 11 o posterior con iOS 26 o posterior."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Doy clases. ¿Puedo regalar DuckLarry a mis alumnos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Escríbenos y te preparamos un código: tus alumnos tendrán gratis el primer mes de DuckLarry Pro. Después, la suscripción se renueva al precio habitual. Si la cancelan, pueden seguir usando DuckLarry gratis. Si a tus alumnos les gusta (y seguro que les gustará), el equipo de DuckLarry puede ofrecerte nuevas condiciones ventajosas. Para nosotros, lo más importante es que puedan seguir aprendiendo con comodidad. Más para profesores y escuelas"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /facts -->
 <script>document.documentElement.className = 'js';</script>
 <style>
   @font-face { font-family: "Rubik"; src: url("../fonts/Rubik.woff2") format("woff2");
@@ -306,6 +434,11 @@
   .laptop.live picture { opacity: 0; }
   .laptop + .ways { margin-top: 0; }
 
+  /* The questions: the list itself is questions.css. */
+  .questions { max-width: 782px; margin: 32px auto 0; text-align: left; }
+  .questions a { color: var(--text); text-underline-offset: 3px; }
+  .questions a:hover { color: var(--pink); }
+
   /* The end: one line, the key, the small print. */
   .end { text-align: center; padding-top: clamp(104px, 14vw, 200px); padding-bottom: clamp(96px, 12vw, 168px); }
   .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
@@ -498,6 +631,18 @@
   <div class="ways">
     <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
     <a class="key key--light" href="../mac/es/">Más sobre la app para Mac</a>
+  </div>
+</section>
+
+<section class="wrap section centred" aria-labelledby="questions">
+  <h2 id="questions">Preguntas y respuestas.</h2>
+  <div class="questions">
+    <details><summary>¿Cómo guardo las palabras nuevas de una clase con mi profe?</summary><p>Di cada palabra o escríbela, durante la clase o justo después, en cualquiera de sus formas. DuckLarry añade su significado, todas sus formas y su tema, así que no tienes que copiar nada. Pronto llegará DuckLarry para Mac: elegirá por ti las palabras nuevas de una clase en línea, sin grabar el sonido.</p></details>
+    <details><summary>¿En qué se diferencia DuckLarry de Anki o Quizlet?</summary><p>En Anki y Quizlet todo empieza con las tarjetas: las creas tú, usas un conjunto ya hecho o, en Quizlet, dejas que la IA las prepare a partir de tus apuntes. En DuckLarry basta con decir la palabra: el significado, todas las formas y el tema aparecen solos. Después, DuckLarry te trae de vuelta cada palabra justo antes de que se te olvide.</p></details>
+    <details><summary>¿Qué idiomas puedo aprender?</summary><p>Inglés, con los significados en español o en ucraniano, y español, con los significados en inglés o en ucraniano. Después llegarán el alemán, el francés, el italiano, el portugués y el neerlandés.</p></details>
+    <details><summary>¿Cuánto cuesta DuckLarry?</summary><p>Se puede usar gratis, con hasta 10 palabras nuevas al día. DuckLarry Pro quita ese límite. En España cuesta 5,99 € al mes o 39,99 € al año, y los nuevos suscriptores tienen gratis la primera semana del plan anual. El App Store muestra el precio de tu país.</p></details>
+    <details><summary>¿Dónde puedo descargar DuckLarry?</summary><p>En el App Store de 34 países: los de la Unión Europea, el Reino Unido, Noruega, Suiza, Ucrania, Estados Unidos, Canadá y Australia. Necesitas un iPhone 11 o posterior con iOS 26 o posterior.</p></details>
+    <details><summary>Doy clases. ¿Puedo regalar DuckLarry a mis alumnos?</summary><p>Sí. Escríbenos y te preparamos un código: tus alumnos tendrán gratis el primer mes de DuckLarry Pro. Después, la suscripción se renueva al precio habitual. Si la cancelan, pueden seguir usando DuckLarry gratis. Si a tus alumnos les gusta (y seguro que les gustará), el equipo de DuckLarry puede ofrecerte nuevas condiciones ventajosas. Para nosotros, lo más importante es que puedan seguir aprendiendo con comodidad. <a href="../partners/es/">Más para profesores y escuelas</a></p></details>
   </div>
 </section>
 

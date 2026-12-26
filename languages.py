@@ -53,9 +53,9 @@ START = {
         ("DuckLarry: застосунок для вивчення слів із власним словником", "DuckLarry: una app de vocabulario con tu propio diccionario"),
     "DuckLarry: Best Vocabulary":
         ("DuckLarry: застосунок для вивчення слів із власним словником", "DuckLarry: una app de vocabulario con tu propio diccionario"),
-    "Build your own dictionary: say a new word and DuckLarry the duck adds its meaning, forms and topic. Then learn your words in short sprints and keep DuckLarry safe.":
-        ("Збирай власний словник: скажи нове слово, і DuckLarry додасть значення, форми й тему. Потім вчи свої слова в коротких спринтах і бережи DuckLarry від лиса.",
-         "Crea tu propio diccionario: di una palabra nueva y DuckLarry añade su significado, sus formas y su tema. Después, aprende tus palabras en sprints cortos y protege a DuckLarry del zorro."),
+    "Say a new word in Spanish or English, and DuckLarry adds its meaning, every form and its topic. Learn your own words in short sprints. Free to start, on iPhone.":
+        ("Додаток для вивчення англійських та іспанських слів. Скажи слово, і DuckLarry додасть значення, усі форми й тему. Почати можна безкоштовно, на iPhone.",
+         "App para guardar y aprender palabras en inglés: di la palabra y DuckLarry añade su significado, todas sus formas y su tema. Empieza gratis en tu iPhone."),
     "Build your own dictionary: say a new word and DuckLarry the duck adds its meaning, forms and topic.":
         ("Збирай власний словник: скажи нове слово, і DuckLarry додасть значення, форми й тему.",
          "Crea tu propio diccionario: di una palabra nueva y DuckLarry añade su significado, sus formas y su tema."),
@@ -95,13 +95,13 @@ START = {
         ("Кожне слово потрапляє у свою тему, урок за уроком.", "Cada palabra va al tema que le toca, clase tras clase."),
 
     "Keep DuckLarry safe.": ("Бережи DuckLarry.", "Cuida de DuckLarry."),
-    "He lives on a farm in the app, and he needs you to practise.":
+    "He lives on a farm in the app, and he needs you to practice.":
         ("Він живе на фермі в застосунку, і йому потрібні твої тренування.", "Vive en una granja dentro de la app y necesita que practiques."),
     "Short sprints": ("Короткі спринти", "Sprints cortos"),
     "5, 10 or 20 questions. Each word comes back just before you’d forget it.":
         ("5, 10 або 20 питань. Кожне слово повертається якраз перед тим, як забудеться.", "5, 10 o 20 preguntas. Cada palabra vuelve justo antes de que se te olvide."),
     "When you stay away": ("Коли тебе немає", "Cuando no estás"),
-    "Practise every day and DuckLarry stays happy. Stay away for a few days and the fox comes for him.":
+    "Practice every day and DuckLarry stays happy. Stay away for a few days and the fox comes for him.":
         ("Тренуйся щодня, і DuckLarry буде щасливий. Зникни на кілька днів, і по нього прийде лис.",
          "Practica cada día y DuckLarry estará contento. Si faltas unos días, el zorro vendrá a por él."),
     "Coins and outfits": ("Монети та вбрання", "Monedas y trajes"),
@@ -118,10 +118,10 @@ START = {
 
     "A medal": ("Медаль", "Una medalla"),
     "for every step.": ("за кожен крок.", "por cada paso."),
-    "Practise three days in a row, learn your first 50 words, save DuckLarry at the last minute: each earns a medal. Fourteen to collect. Tap one to spin it, then share it.":
+    "Practice three days in a row, learn your first 50 words, save DuckLarry at the last minute: each earns a medal. Fourteen to collect. Tap one to spin it, then share it.":
         ("Три дні тренувань поспіль, перші 50 слів, порятунок DuckLarry в останню мить: за все це є медалі. Їх чотирнадцять. Торкнись медалі, щоб вона закрутилася, і поділися нею.",
          "Practica tres días seguidos, aprende tus primeras 50 palabras, salva a DuckLarry en el último momento: todo tiene su medalla. Hay catorce. Toca una para que gire y compártela."),
-    "Larry, the DuckLarry duck, with his medals going round him":
+    "DuckLarry, with his medals going around him":
         ("DuckLarry, а навколо нього кружляють його медалі", "DuckLarry, con sus medallas girando a su alrededor"),
 
     "Learning with a tutor?": ("Вчишся з викладачем?", "¿Aprendes con un profe?"),
@@ -134,6 +134,36 @@ START = {
          "DuckLarry para Mac: cuando empieza una llamada, DuckLarry se ofrece a escuchar la clase desde un panel en la barra de menús"),
     "More about the Mac app": ("Більше про версію для Mac", "Más sobre la app para Mac"),
 
+    "Questions and answers.": ("Питання й відповіді.", "Preguntas y respuestas."),
+    "How do I keep the new words from a lesson with a tutor?":
+        ("Як зберегти нові слова з уроків із викладачем?", "¿Cómo guardo las palabras nuevas de una clase con mi profe?"),
+    "Say each word or type it, during the lesson or right after, in whatever form you heard it. DuckLarry adds its meaning, every form and its topic, so there is nothing to write out. DuckLarry for Mac is coming soon: it will pick out the new words from an online lesson for you, without recording any audio.":
+        ("Скажи слово вголос або введи його, на уроці чи одразу після, у будь-якій формі. DuckLarry додасть значення, усі форми й тему, тож виписувати нічого не треба. Скоро буде DuckLarry для Mac: він сам вибиратиме нові слова з онлайн-уроку, не записуючи звук.",
+         "Di cada palabra o escríbela, durante la clase o justo después, en cualquiera de sus formas. DuckLarry añade su significado, todas sus formas y su tema, así que no tienes que copiar nada. Pronto llegará DuckLarry para Mac: elegirá por ti las palabras nuevas de una clase en línea, sin grabar el sonido."),
+    "How is DuckLarry different from Anki or Quizlet?":
+        ("Чим DuckLarry відрізняється від Anki та Quizlet?", "¿En qué se diferencia DuckLarry de Anki o Quizlet?"),
+    "Anki and Quizlet start with cards: you make them yourself, take a ready-made set or, in Quizlet, let AI draft them from your notes. DuckLarry starts with a word you say: its meaning, every form and its topic are filled in for you. Then DuckLarry brings each word back just before you’d forget it.":
+        ("В Anki та Quizlet усе починається з карток: їх робиш вручну, береш готовий набір або, у Quizlet, доручаєш ШІ скласти їх із нотаток. У DuckLarry досить сказати слово, а значення, усі форми й тема зʼявляться самі. Потім DuckLarry повертає кожне слово якраз перед тим, як воно забудеться.",
+         "En Anki y Quizlet todo empieza con las tarjetas: las creas tú, usas un conjunto ya hecho o, en Quizlet, dejas que la IA las prepare a partir de tus apuntes. En DuckLarry basta con decir la palabra: el significado, todas las formas y el tema aparecen solos. Después, DuckLarry te trae de vuelta cada palabra justo antes de que se te olvide."),
+    "Which languages can I learn?": ("Які мови можна вчити?", "¿Qué idiomas puedo aprender?"),
+    "Spanish, with meanings in English or Ukrainian, and English, with meanings in Spanish or Ukrainian. German, French, Italian, Portuguese and Dutch are coming.":
+        ("Зараз англійську та іспанську, зі значеннями українською. Далі будуть німецька, французька, італійська, португальська та нідерландська.",
+         "Inglés, con los significados en español o en ucraniano, y español, con los significados en inglés o en ucraniano. Después llegarán el alemán, el francés, el italiano, el portugués y el neerlandés."),
+    "How much does DuckLarry cost?": ("Скільки коштує DuckLarry?", "¿Cuánto cuesta DuckLarry?"),
+    "It’s free to use, with up to 10 new words a day. DuckLarry Pro takes that limit away. In the US it costs $5.99 a month or $39.99 a year, and new subscribers get the first week of the yearly plan free. The App Store shows the price for your country.":
+        ("Користуватися можна безкоштовно, до 10 нових слів на день. DuckLarry Pro знімає це обмеження. В Україні він коштує $3,99 на місяць або $29,99 на рік. Для нових підписників перший тиждень річної підписки безкоштовний. Ціну для своєї країни видно в App Store.",
+         "Se puede usar gratis, con hasta 10 palabras nuevas al día. DuckLarry Pro quita ese límite. En España cuesta 5,99 € al mes o 39,99 € al año, y los nuevos suscriptores tienen gratis la primera semana del plan anual. El App Store muestra el precio de tu país."),
+    "Where can I get DuckLarry?": ("Де можна завантажити DuckLarry?", "¿Dónde puedo descargar DuckLarry?"),
+    "In the App Store in 34 countries: the EU, the UK, Norway, Switzerland, Ukraine, the US, Canada and Australia. You need an iPhone 11 or later with iOS 26 or later.":
+        ("В App Store у 34 країнах: в Україні, країнах ЄС, Великій Британії, Норвегії, Швейцарії, США, Канаді та Австралії. Потрібен iPhone 11 або новіший з iOS 26 або новішою.",
+         "En el App Store de 34 países: los de la Unión Europea, el Reino Unido, Noruega, Suiza, Ucrania, Estados Unidos, Canadá y Australia. Necesitas un iPhone 11 o posterior con iOS 26 o posterior."),
+    "I’m a teacher. Can I give DuckLarry to my students?":
+        ("Я викладаю. Чи можна подарувати DuckLarry учням?", "Doy clases. ¿Puedo regalar DuckLarry a mis alumnos?"),
+    "Yes. Write to us for a code, and your students get their first month of DuckLarry Pro free. After that the subscription renews at the regular price. If they cancel it, they can keep using DuckLarry for free. If your students like it (and they will), the DuckLarry team may have more good offers for you. What matters most to us is that they can keep learning comfortably.":
+        ("Так. Напишіть нам, і ми підготуємо код: перший місяць DuckLarry Pro для ваших учнів буде безкоштовним. Далі підписка продовжується за звичайним тарифом. Якщо її скасувати, DuckLarry й далі працюватиме безкоштовно. Якщо вашим учням сподобається (а їм точно сподобається), команда DuckLarry може запропонувати вам нові вигідні умови. Для нас насамперед важливо, щоб учні мали змогу й далі вчитися з комфортом.",
+         "Sí. Escríbenos y te preparamos un código: tus alumnos tendrán gratis el primer mes de DuckLarry Pro. Después, la suscripción se renueva al precio habitual. Si la cancelan, pueden seguir usando DuckLarry gratis. Si a tus alumnos les gusta (y seguro que les gustará), el equipo de DuckLarry puede ofrecerte nuevas condiciones ventajosas. Para nosotros, lo más importante es que puedan seguir aprendiendo con comodidad."),
+    "More for teachers and schools": ("Докладніше для викладачів і шкіл", "Más para profesores y escuelas"),
+
     "Start your": ("Почни свій", "Empieza hoy"),
     "dictionary today.": ("словник сьогодні.", "tu diccionario."),
     "Free to start. DuckLarry Pro takes the limits away and gives you more ways to learn.":
@@ -144,6 +174,8 @@ START = {
 }
 
 MAC = {
+    "DuckLarry for Mac: the words from your language lessons":
+        ("DuckLarry для Mac: слова з уроків із викладачем", "DuckLarry para Mac: las palabras de tus clases de idiomas"),
     "DuckLarry for Mac turns every lesson with your tutor into words in your own dictionary. Join the waitlist and get a free month of Pro when it is ready.":
         ("DuckLarry для Mac перетворює кожен урок із викладачем на слова у твоєму словнику. Запишись у список очікування й отримай місяць Pro безкоштовно, коли застосунок буде готовий.",
          "DuckLarry para Mac convierte cada clase con tu profe en palabras de tu propio diccionario. Apúntate a la lista de espera y consigue un mes gratis de Pro cuando la app esté lista."),
@@ -238,7 +270,7 @@ def page(source, lang):
     target, at = SECTIONS[source][lang], LANGS.index(lang)
     words, used = WORDS[source], set()
     text = (SITE / source / "index.html").read_text(encoding="utf-8")
-    text = re.sub(r"<!-- (look|header|film|name|language|counter) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
+    text = re.sub(r"<!-- (look|header|film|name|language|facts|counter) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
     text = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", text, flags=re.S)    # the site's name for search engines: the start page's alone
 
     def said(w):

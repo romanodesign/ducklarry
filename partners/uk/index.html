@@ -102,9 +102,21 @@
   .film .run svg { width: 12px; height: 12px; } .film .sound svg { width: 18px; height: 18px; }
 }
 @media print { .film-keys { display: none; } }
+:root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root { --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23343436' stroke-width='1.6'/%3E%3C/svg%3E"); } }
+main details { padding-bottom: 8px; background: var(--wave-soft) 0 100% / 14px 8px round no-repeat; }
+main details:first-of-type { margin-top: 8px; }
+main summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 14px; align-items: center; min-height: 52px; padding: 11px 0;
+          color: var(--text); font-size: 17px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+main summary::-webkit-details-marker { display: none; }
+main summary::after { content: ""; justify-self: center; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0;
+                 transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
 </style>
 <!-- /look -->
-<link rel="stylesheet" href="../partners.css?v=5382fe37">
+<link rel="stylesheet" href="../partners.css?v=e5b9cd83">
 </head>
 <body>
 
@@ -260,7 +272,7 @@
 
 <section class="col" aria-labelledby="faq">
   <h2 id="faq">Коротко про важливе</h2>
-  <details><summary>Чи підійде DuckLarry до моєї програми?</summary><p>Так. Власного курсу він не має: учень додає слова саме з ваших уроків, за яким би підручником ви не працювали.</p></details><details><summary>Які мови можна вчити?</summary><p>Зараз англійську та іспанську, зі значеннями українською. Далі будуть інші мови.</p></details><details><summary>Скільки це коштує школі?</summary><p>Нічого. Код для ваших учнів безкоштовний.</p></details><details><summary>Чи побачу я слова учнів?</summary><p>Ні. Це особистий словник учня, кабінету викладача в DuckLarry немає.</p></details><details><summary>Чи підходить це підліткам?</summary><p>Так. Якщо учневі ще немає 18, код і підписку варто оформлювати разом із батьками.</p></details>
+  <details><summary>Чи підійде DuckLarry до моєї програми?</summary><p>Так. Власного курсу він не має: учень додає слова саме з ваших уроків, за яким би підручником ви не працювали.</p></details><details><summary>Які мови можна вчити?</summary><p>Зараз англійську та іспанську, зі значеннями українською. Далі будуть німецька, французька, італійська, португальська та нідерландська.</p></details><details><summary>Скільки це коштує школі?</summary><p>Нічого. Код для ваших учнів безкоштовний.</p></details><details><summary>Чи побачу я слова учнів?</summary><p>Ні. Це особистий словник учня, кабінету викладача в DuckLarry немає.</p></details><details><summary>Чи підходить це підліткам?</summary><p>Так. Якщо учневі ще немає 18, код і підписку варто оформлювати разом із батьками.</p></details>
   <div class="sheet"><b>Покажіть пропозицію колегам</b><a class="key light" href="ducklarry-uk.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Завантажити PDF</a></div>
 </section>
 

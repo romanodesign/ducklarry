@@ -10,16 +10,22 @@ keys. Only the keys are each page's own. Its look is header.css; header.js close
 the list of languages. The film is one player: film.css, film.js. The two styles
 are written into each page ("look"), so that a page waits for no style file.
 
-In the head, "language" names the page's address and the same page in the other
+The list of questions on the start page and the partners pages is one, too:
+questions.css.
+
+In the head, "facts" tells search engines and AI in their own form what the start
+page says in words: the app, its prices, the questions and answers. It is read off
+the page, so the two never differ. "language" names the page's address and the same page in the other
 languages, for search engines; the English pages, whose addresses are the plain
 ones, also send a reader whose browser is in Ukrainian or Spanish there.
 
 A page keeps the marks <!-- header --> and <!-- /header -->, and so for look,
-film, name, language and counter; what stands between them is made here, never by hand.
+film, name, language, facts and counter; what stands between them is made here, never by hand.
 """
 import hashlib
 import html
 import importlib.util
+import json
 import pathlib
 import re
 
@@ -166,9 +172,49 @@ def film(section, lang):
 
 
 def look(section):
-    """The styles of the header and the film, written into the page: nothing to wait for before it can be drawn."""
-    names = ["header.css"] if section == "mac/" else ["header.css", "film.css"]
+    """The styles of the header, the film and the questions, written into the page: nothing to wait for before it can be drawn."""
+    names = ["header.css"] if section == "mac/" else ["header.css", "film.css", "questions.css"]
     return "<style>\n%s</style>" % "".join(re.sub(r"/\*.*?\*/\s*", "", (SITE / n).read_text(encoding="utf-8"), flags=re.S) for n in names)
+
+
+# DuckLarry Pro by the page's language: the country the page names, its currency, a month, a year, and how the page
+# writes the two. They are App Store Connect's prices; a change there is a change here and in the answer on the page.
+PRICES = {
+    "en": ("US", "USD", "5.99", "39.99", "$5.99", "$39.99"),
+    "uk": ("UA", "USD", "3.99", "29.99", "$3,99", "$29,99"),
+    "es": ("ES", "EUR", "5.99", "39.99", "5,99 €", "39,99 €"),
+}
+COUNTRIES = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE GB NO CH UA US CA AU"
+
+
+def facts(lang, text):
+    """The app and the questions of the start page `text`, in schema.org's words."""
+    def plain(t):
+        return html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\u00a0", " ").strip()
+
+    asked = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", text, flags=re.S)
+    assert asked, "the start page (%s) has no questions" % lang
+    country, currency, month, year, month_said, year_said = PRICES[lang]
+    answers = " ".join(plain(a) for q, a in asked)
+    assert month_said in answers and year_said in answers, "the start page (%s) names another price than PRICES" % lang
+    assert "34" in answers and len(COUNTRIES.split()) == 34
+    here = BASE + SECTIONS[""][lang]
+    about = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text)[1]).replace("\u00a0", " ")
+
+    def pro(name, price, every):
+        return {"@type": "Offer", "name": name, "price": price, "priceCurrency": currency, "eligibleRegion": country,
+                "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": currency, "billingDuration": every}}
+
+    app = {"@type": "MobileApplication", "@id": BASE + "#app", "name": "DuckLarry", "alternateName": "DuckLarry: Best Vocabulary",
+           "description": about, "url": here, "image": BASE + "img/icon-512.png", "applicationCategory": "EducationalApplication",
+           "operatingSystem": "iOS 26.0 or later", "availableOnDevice": "iPhone 11 or later", "countriesSupported": COUNTRIES,
+           "installUrl": "https://apps.apple.com/app/id6824313956", "author": {"@type": "Person", "name": "Roman Shpylovyi"},
+           "offers": [{"@type": "Offer", "name": "DuckLarry", "price": "0", "priceCurrency": currency},
+                      pro("DuckLarry Pro, monthly", month, "P1M"), pro("DuckLarry Pro, yearly", year, "P1Y")]}
+    page = {"@type": "FAQPage", "@id": here + "#questions", "inLanguage": lang,
+            "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in asked]}
+    made = json.dumps({"@context": "https://schema.org", "@graph": [app, page]}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n%s\n</script>' % made.replace("<", "\\u003c")
 
 
 # The visit counter: Cloudflare Web Analytics, no cookies. The site's token from Cloudflare's own snippet; empty, no
@@ -192,9 +238,9 @@ def write():
         page = SECTIONS[section][lang]
         file, root = SITE / page / "index.html", "../" * page.count("/") or "./"
         text = file.read_text(encoding="utf-8")
-        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang)), ("counter", counter())):
+        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang)), ("facts", facts(lang, text) if section == "" else ""), ("counter", counter())):
             text, n = re.subn(r"<!-- %s -->.*?<!-- /%s -->" % (name, name), lambda m: "<!-- %s -->\n%s\n<!-- /%s -->" % (name, made, name), text, flags=re.S)
-            assert n == 1 or (name == "film" and n == 0), "%s: the marks of the %s stand %d times" % (file, name, n)
+            assert n == 1 or (name == "film" and n == 0) or (name == "facts" and section and n == 0), "%s: the marks of the %s stand %d times" % (file, name, n)
         text = re.sub(r'((?:href|src)="([^":?]*?)(header|film|partners)\.(css|js))(?:\?v=\w+)?"', lambda m: '%s?v=%s"' % (m[1], stamp((file.parent / (m[2] + m[3] + "." + m[4])))), text)
         file.write_text(text, encoding="utf-8")
 
