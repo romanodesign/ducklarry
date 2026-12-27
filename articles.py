@@ -77,7 +77,8 @@ END = {"uk": ("Зараз можна вчити англійську та ісп
 
 
 # Where the author can be found, under the name in every article.
-LINKS = (("Instagram", "https://www.instagram.com/roman.shpyl/"), ("Threads", "https://www.threads.com/@roman.shpyl"))
+LINKS = (("Instagram", "https://www.instagram.com/roman.shpyl/"), ("Threads", "https://www.threads.com/@roman.shpyl"),
+         ("LinkedIn", "https://www.linkedin.com/in/roman-shpylovyi-677533176/"))
 
 
 def size(file):
