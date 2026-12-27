@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<script>
+  (function () {
+    function plain() { if (location.hash === '#en') history.replaceState({ en: true }, '', location.pathname + location.search); }
+    addEventListener('hashchange', plain);
+    plain();
+    if (location.hash || history.state && history.state.en || document.referrer.indexOf(location.origin + '/') === 0) return;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'en') return;
+      if (code === 'uk' || code === 'es') { location.replace(code + '/' + location.search); return; }
+    }
+  })();
+</script>
+<link rel="canonical" href="https://ducklarry.com/articles/german-verb-forms/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/articles/german-verb-forms/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/articles/german-verb-forms/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/articles/german-verb-forms/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/articles/german-verb-forms/">
+<meta property="og:url" content="https://ducklarry.com/articles/german-verb-forms/">
+<!-- /language -->
+<title>The most common German verb forms: 30 to learn first</title>
+<meta name="description" content="Which German verb forms to learn first: nine verbs that make up 44% of all the verb forms, the 30 most common forms, the past tense and würde. Counted from subtitles.">
+<meta name="apple-itunes-app" content="app-id=6824313956, affiliate-data=pt=129625617&amp;ct=articles">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DuckLarry">
+<meta property="og:title" content="The most common German verb forms">
+<meta property="og:description" content="Which German verb forms to learn first: nine verbs that make up 44% of all the verb forms, the 30 most common forms, the past tense and würde. Counted from subtitles.">
+<meta property="og:image" content="https://ducklarry.com/img/icon-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<!-- look -->
+<style>
+:root { --nav-edge: clamp(20px, 6.4vw, 92px); }
+
+.nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 86%, transparent);
+       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+       border-bottom: 1px solid var(--line); }
+.nav, .under-nav { color: var(--text); font: 500 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.nav-bar { display: flex; align-items: center; gap: 10px; height: 64px;
+           max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.nav svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.home { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
+.home .name { flex: none; width: 102px; height: 18px; fill: currentColor; stroke: none; }
+.nav-bar .home { flex: none; min-height: 44px; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; margin: 0 auto 0 22px; }
+.nav-links .link, .under-nav .link { color: inherit; text-decoration: none; white-space: nowrap; }
+.nav-links .link { padding: 10px 0; }
+.nav-links .link:hover, .under-nav .link:hover, .nav .link[aria-current], .under-nav .link[aria-current] { color: var(--pink); }
+.under-nav { display: none; gap: 22px; padding: 0 var(--nav-edge); border-bottom: 1px solid var(--line); }
+.under-nav .link { padding: 11px 0; }
+.soon { display: inline-block; margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: #A6E630; color: #000;
+        font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; vertical-align: 1px; }
+
+.lang { position: relative; flex: none; }
+.lang summary { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border-radius: 11px; cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { background: var(--surface); }
+.lang .down { width: 12px; height: 12px; transition: transform .15s; }
+.lang[open] .down { transform: rotate(180deg); }
+.lang ul { position: absolute; top: calc(100% + 8px); right: 0; width: 190px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--bg);
+           box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
+.lang li a { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; border-radius: 11px; color: inherit; font-size: 16px; text-decoration: none; }
+.lang li a:hover { background: var(--surface); }
+.lang .tick { color: var(--pink); }
+
+.nav-bar .key { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px; height: 38px; min-height: 38px; margin: 0; padding: 0 16px 2px;
+                border: 0; border-radius: 11px; background: var(--pink); color: #000; font: 500 15px/1.2 "Rubik", sans-serif; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer;
+                box-shadow: inset 0 -3px 2px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.nav-bar .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+.nav-bar .key.light { background: var(--key); color: var(--text); box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -3px 2px -1px var(--key-band); }
+.nav-bar .key.light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
+
+@media (max-width: 1079px) { .nav-bar .key svg { display: none; } }
+@media (max-width: 959px) { .nav-bar .key.light { display: none; } }    @media (max-width: 879px) {
+  .nav-links { display: none; }
+  .under-nav { display: flex; }
+  .nav-bar .home { margin-right: auto; }
+}
+@media (max-width: 479px) {
+  .nav-bar { gap: 8px; }
+  .lang summary { gap: 4px; padding: 0 6px; }
+  .nav-bar .key { padding: 0 12px 2px; }
+}
+@media (max-width: 404px) { .nav-bar { gap: 6px; } .lang summary { padding: 0 4px; } .nav-bar .home { gap: 8px; } .nav-bar .home .name { width: 91px; height: 16px; } .nav-bar .key { padding: 0 10px 2px; font-size: 14px; } }
+@media (max-width: 359px) {
+  .under-nav { gap: 14px; }
+  .under-nav .link { font-size: 14px; }
+  .nav-bar .home .name { display: none; }
+}
+@media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
+@media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../../img/grain.png), url(../../img/glow.jpg);
+  background-image: url(../../img/grain.png), image-set("../../img/glow.avif" type("image/avif"), "../../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
+</style>
+<!-- /look -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "The most common German verb forms",
+ "description": "Which German verb forms to learn first: nine verbs that make up 44% of all the verb forms, the 30 most common forms, the past tense and würde. Counted from subtitles.",
+ "inLanguage": "en",
+ "image": "https://ducklarry.com/img/icon-512.png",
+ "mainEntityOfPage": "https://ducklarry.com/articles/german-verb-forms/",
+ "author": {
+  "@type": "Person",
+  "name": "Roman Shpylovyi",
+  "jobTitle": "founder of DuckLarry",
+  "sameAs": [
+   "https://www.instagram.com/roman.shpyl/",
+   "https://www.threads.com/@roman.shpyl"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "DuckLarry",
+  "url": "https://ducklarry.com/",
+  "logo": "https://ducklarry.com/img/icon-512.png"
+ }
+}
+</script>
+<style>
+@font-face { font-family: "Rubik"; src: url("../../fonts/Rubik.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+:root { color-scheme: light dark; --pink: #FF57D5; --pink-band: #D2009D;
+        --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea; --bar: #d2d2d7; --step: #ececf0;
+        --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --bezel: #1d1d1f; --shade: rgba(0, 0, 0, .18); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e; --bar: #48484a; --step: #2c2c2e;
+          --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e; --bezel: #0b0b0c; --shade: rgba(0, 0, 0, .6); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--muted); font: 18px/1.6 "Rubik", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+
+main { max-width: calc(720px + 2 * var(--nav-edge)); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--nav-edge) clamp(88px, 11vw, 136px); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2 { color: var(--text); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; }
+p { text-wrap: pretty; }
+main p a { color: var(--text); text-underline-offset: 3px; }
+main p a:hover { color: var(--pink); }
+.by { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 20px; font-size: 15px; }
+.by span { display: flex; gap: 16px; }
+.short { margin-top: 28px; color: var(--text); font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; }
+main section { margin-top: clamp(48px, 6.4vw, 72px); }
+main section h2 + * { margin-top: 14px; }
+main section p + p { margin-top: 14px; }
+.n { display: block; margin-bottom: 8px; color: var(--pink); font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+
+
+.bars { display: grid; gap: 18px; margin-top: 24px; }
+.bars dt { display: flex; justify-content: space-between; gap: 16px; color: var(--text); font-size: 16px; line-height: 1.4; }
+.bars dt b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars dd { height: 14px; margin-top: 8px; border-radius: 7px; background: var(--surface); overflow: hidden; }
+.bars dd i { display: block; width: var(--w); height: 100%; border-radius: 7px; background: var(--bar); }
+.bars div:first-child dd i { background: var(--pink); }
+
+.dots, .app ul { display: grid; gap: 12px; margin-top: 20px; list-style: none; }
+.dots li, .app li { position: relative; padding-left: 24px; }
+.dots li::before, .app li::before { content: ""; position: absolute; left: 2px; top: .56em; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); }
+.dots + p { margin-top: 20px; }
+.steps { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 32px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+main p b { color: var(--text); font-weight: 600; }
+
+
+.forms { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.forms li { padding: 7px 14px; border-radius: 12px; background: var(--surface); color: var(--text); font-size: 17px; line-height: 1.4; }
+.forms + p, .list + p, .bars + p { margin-top: 24px; }
+
+.list, .vs { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.list th, .list td, .vs th, .vs td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.list th:last-child, .list td:last-child, .vs td:last-child { padding-right: 0; }
+.list thead th { font-size: 14px; }
+.list tbody th, .vs th { color: var(--text); font-weight: 600; }
+
+.vs td:last-child { color: var(--text); }
+@media (min-width: 720px) { .vs { table-layout: fixed; font-size: 15px; } .vs tr > :first-child { width: 20%; } }
+@media (max-width: 719px) {
+  .vs, .vs tbody, .vs tr, .vs tbody th { display: block; }
+  .vs thead { display: none; }
+  .vs tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .vs tbody th { padding: 0 0 8px; border: 0; font-size: 18px; }
+  .vs td { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 5px 0; border: 0; }
+  .vs td::before { content: attr(data-app); color: var(--text); font-weight: 500; }
+}
+
+
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+figcaption a { color: var(--text); text-underline-offset: 3px; }
+.lanes { margin-top: 28px; }
+.who { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.who span { display: flex; align-items: center; gap: 8px; }
+.who span::before { content: ""; width: 14px; height: 14px; border-radius: 5px; background: var(--step); }
+.who .it::before { background: var(--pink); }
+.lanes > div { display: grid; gap: 32px 20px; margin-top: 20px; }
+.lanes h3 { margin: 0; color: var(--text); font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.lanes ol { display: grid; gap: 14px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lanes li { position: relative; padding: 11px 14px; border-radius: 14px; background: var(--step); color: var(--text); font-size: 15px; line-height: 1.35; }
+.lanes li.it { background: var(--pink); color: #000; font-weight: 500; }
+.lanes li + li::before { content: ""; position: absolute; left: 24px; bottom: 100%; width: 2px; height: 14px; background: var(--bar); }
+@media (min-width: 720px) { .lanes > div { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; } }
+
+
+.theirs { margin-top: 28px; }
+.theirs > img, .theirs picture { display: block; margin: 0 auto; border-radius: 16px; }
+.theirs picture { overflow: hidden; }
+.theirs > img { border: 1px solid var(--line); }
+main section .theirs + p, main section .lanes + p, main section .pair + p { margin-top: 28px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.pair figure { display: grid; justify-items: center; align-content: start; }
+
+.pair .phone { --w: min(264px, 50vw - var(--nav-edge) - 14px); width: auto; }
+.pair .phone img { width: auto; max-width: none; height: calc(var(--w) * 2.02); }
+
+.small { font-size: 15px; }
+.small h2 { font-size: 20px; letter-spacing: -0.02em; }
+
+.app { display: grid; gap: 32px; }
+.app ul + p { margin-top: 20px; }
+.phone { --w: 224px; justify-self: center; width: var(--w); padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .16); background: var(--bezel); box-shadow: 0 24px 48px -24px var(--shade); }
+.phone img { width: 100%; border-radius: calc(var(--w) * .133); }
+
+.shot { display: flex; justify-content: center; margin-top: 28px; padding: 32px 24px 0; border-radius: 24px; overflow: hidden; }
+main section .shot + p { margin-top: 28px; }
+.phone.cut { --w: min(320px, 100vw - 2 * var(--nav-edge) - 48px); margin-bottom: -1px; padding-bottom: 0; border-radius: calc(var(--w) * .16) calc(var(--w) * .16) 0 0; box-shadow: none; }
+.phone.cut img { border-radius: calc(var(--w) * .133) calc(var(--w) * .133) 0 0; }
+.mac { display: block; }
+
+.mac img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 92% 50%; border-radius: 24px; }
+@media (min-width: 720px) { .app { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; } .mac { grid-column: 1 / -1; } .mac img { aspect-ratio: 6 / 5; object-position: 85% 50%; } }
+
+.end { text-align: center; }
+main section.end { margin-top: clamp(72px, 9vw, 112px); }
+.end .key { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 28px; padding: 0 26px 3px; border-radius: 14px; background: var(--pink); color: #000;
+            font-size: 17px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; box-shadow: inset 0 -4px 3px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.end .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+@media (prefers-reduced-motion: reduce) { .end .key, .end .key:active { transition: none; transform: none; } }
+@media print { .end { display: none; } body { font-size: 12.5px; } }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<nav class="nav" aria-label="DuckLarry">
+  <div class="nav-bar">
+    <a class="home" href="../../"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="../../mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="../../partners/">For teachers</a></div>
+    <details class="lang"><summary aria-label="Language: English"><span>Eng</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../../articles/german-verb-forms/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../articles/german-verb-forms/#en" hreflang="en" lang="en" aria-current="true">English<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../articles/german-verb-forms/es/" hreflang="es" lang="es">Español</a></li></ul></details>
+    <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Get the app</a>
+  </div>
+</nav>
+<nav class="under-nav" aria-label="Pages"><a class="link" href="../../mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="../../partners/">For teachers</a></nav>
+<script src="../../header.js?v=91daa97b" defer></script>
+<!-- /header -->
+
+<main>
+<article>
+<h1>The most common German verb forms</h1>
+<p class="by">Roman Shpylovyi, founder of DuckLarry<span><a href="https://www.instagram.com/roman.shpyl/" rel="me">Instagram</a> <a href="https://www.threads.com/@roman.shpyl" rel="me">Threads</a></span></p>
+<p class="short">In short: in German subtitles for movies and TV, nine verbs (sein, haben, werden and the six modals) make up 44% of all the verb forms. Start with those, and let the big conjugation table wait.</p>
+<section>
+  <h2>Why count forms</h2>
+  <p>Words often don’t show up in their dictionary form. In conversation, French être turns into suis, and Spanish querer into quisiera. German has its own tricks: it changes the vowel in the middle (sehen, sieht, sah), adds ge- (gesehen), or splits a verb in two, so that anrufen comes out as ich rufe an.</p>
+  <p>A conjugation table prints all of these in the same font, as if they mattered equally. To see which ones you’ll really hear, we took the 50,000 most common words from movie and TV subtitles and matched them with the German dictionary we’re preparing for DuckLarry.</p>
+</section>
+<section>
+  <h2><span class="n">01</span> Nine verbs, almost half of all the verb forms</h2>
+  <p>You need sein, haben, werden and the six modals (können, müssen, wollen, sollen, dürfen, mögen) in nearly every sentence. The past, the future, requests and wishes all lean on them. This is their share of all the verb forms:</p>
+  <dl class="bars">
+    <div><dt>Sein alone <b>18%</b></dt><dd><i style="--w: 18%"></i></dd></div>
+    <div><dt>With haben and werden <b>34%</b></dt><dd><i style="--w: 34%"></i></dd></div>
+    <div><dt>Plus the six modals <b>44%</b></dt><dd><i style="--w: 44%"></i></dd></div>
+    <div><dt>The 50 most common verbs <b>75%</b></dt><dd><i style="--w: 75%"></i></dd></div>
+  </dl>
+  <p>Ten verbs are enough to reach half: sein, haben, werden, können, wollen, wissen, sagen, gehen, kommen and machen.</p>
+</section>
+<section>
+  <h2><span class="n">02</span> The present tense and the -en form</h2>
+  <p>Here’s how the verb forms in the subtitles break down. The example is machen in every line but the last:</p>
+  <dl class="bars">
+    <div><dt>Present, ich mache <b>about 48%</b></dt><dd><i style="--w: 48%"></i></dd></div>
+    <div><dt>The -en form, machen <b>25%</b></dt><dd><i style="--w: 25%"></i></dd></div>
+    <div><dt>Präteritum, machte <b>9%</b></dt><dd><i style="--w: 9%"></i></dd></div>
+    <div><dt>Partizip II, gemacht <b>9%</b></dt><dd><i style="--w: 9%"></i></dd></div>
+    <div><dt>Commands, mach <b>4%</b></dt><dd><i style="--w: 4%"></i></dd></div>
+    <div><dt>Konjunktiv II, würde <b>4%</b></dt><dd><i style="--w: 4%"></i></dd></div>
+  </dl>
+  <p>The -en form has its own line because the spelling doesn’t tell you whether it’s the infinitive, “we,” “they” or the polite “you.” For a learner that’s a gift: machen alone covers four jobs.</p>
+</section>
+<section>
+  <h2><span class="n">03</span> The 30 forms you’ll hear most</h2>
+  <p>The most common one comes first:</p>
+  <ol class="forms"><li>ist</li><li>hat</li><li>haben</li><li>sind</li><li>war</li><li>habe</li><li>bin</li><li>hast</li><li>kann</li><li>wird</li><li>bist</li><li>weiß</li><li>muss</li><li>werden</li><li>will</li><li>geht</li><li>hab</li><li>können</li><li>sagen</li><li>machen</li><li>tun</li><li>gehen</li><li>sehen</li><li>komm</li><li>gibt</li><li>wissen</li><li>müssen</li><li>soll</li><li>werde</li><li>würde</li></ol>
+  <p>These 30 forms make up about 40% of all the verbs you’ll hear in the subtitles. Fifty forms get you to half, two hundred to about 70%, and five hundred to more than 80%.</p>
+</section>
+<section>
+  <h2><span class="n">04</span> Talking about the past: war, but gesagt</h2>
+  <p>German has two ways to talk about the past, ich machte and ich habe gemacht, and textbooks tend to present them as equals. In the subtitles, they split the work. More than half of all the Präteritum forms come from the same nine verbs, and one in four of them is the word war.</p>
+  <p>The other verbs turn up as a Partizip II about twice as often as in the Präteritum, so that’s the form to learn: gesagt, gesehen, gemacht, passiert, gehört, getan, gefunden, verstanden, verloren.</p>
+</section>
+<section>
+  <h2><span class="n">05</span> Six words for being polite</h2>
+  <p>Konjunktiv II looks scary in a textbook. In real life it’s almost always the same six words: würde, hätte, wäre, könnte, sollte and möchte. With their endings, they make up more than 90% of these forms. That’s enough to order something, ask for help or give advice: “Ich hätte gern einen Kaffee,” “Könnten Sie mir helfen?”</p>
+</section>
+<section>
+  <h2><span class="n">06</span> When a verb doesn’t look like itself</h2>
+  <p>Du siehst comes from sehen, er nimmt from nehmen, ging from gehen. And a verb with a separable prefix splits, too: in “Ich rufe dich morgen an,” the verb is anrufen, and you only find out at the very last word.</p>
+  <p>You don’t have to learn all of these in advance. It’s enough to recognize the verb when a form turns up. Here are the 20 most common verbs in the forms you’ll hear most:</p>
+  <table class="list" aria-label="German verbs and their most common forms">
+    <thead><tr><th scope="col">Verb</th><th scope="col">Most common forms</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">sein</th><td>ist, sind, war</td><td>to be</td></tr>
+      <tr><th scope="row">haben</th><td>hat, haben, habe</td><td>to have</td></tr>
+      <tr><th scope="row">werden</th><td>wird, werden, werde</td><td>to become; helper for the future and the passive</td></tr>
+      <tr><th scope="row">können</th><td>kann, können, kannst</td><td>can, to be able to</td></tr>
+      <tr><th scope="row">wollen</th><td>will, willst, wollen</td><td>to want</td></tr>
+      <tr><th scope="row">wissen</th><td>weiß, wissen, weißt</td><td>to know</td></tr>
+      <tr><th scope="row">sagen</th><td>sagen, gesagt, sagte</td><td>to say</td></tr>
+      <tr><th scope="row">gehen</th><td>geht, gehen, geh</td><td>to go</td></tr>
+      <tr><th scope="row">kommen</th><td>komm, kommen, kommt</td><td>to come</td></tr>
+      <tr><th scope="row">machen</th><td>machen, macht, gemacht</td><td>to do, to make</td></tr>
+      <tr><th scope="row">müssen</th><td>muss, müssen, musst</td><td>must, to have to</td></tr>
+      <tr><th scope="row">sehen</th><td>sehen, gesehen, sieht</td><td>to see</td></tr>
+      <tr><th scope="row">tun</th><td>tun, tut, getan</td><td>to do</td></tr>
+      <tr><th scope="row">sollen</th><td>soll, sollte, sollten</td><td>to be supposed to, should</td></tr>
+      <tr><th scope="row">geben</th><td>gibt, geben, gib</td><td>to give; es gibt: there is</td></tr>
+      <tr><th scope="row">lassen</th><td>lassen, lass, lässt</td><td>to let, to leave</td></tr>
+      <tr><th scope="row">hören</th><td>hör, hören, hört</td><td>to hear, to listen</td></tr>
+      <tr><th scope="row">denken</th><td>dachte, denke, denken</td><td>to think</td></tr>
+      <tr><th scope="row">glauben</th><td>glaube, glauben, glaubst</td><td>to believe, to think</td></tr>
+      <tr><th scope="row">finden</th><td>finden, gefunden, finde</td><td>to find</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2><span class="n">07</span> Other languages work the same way</h2>
+  <p>We counted Spanish and German separately, and they came out surprisingly alike: in both, the ten most common verbs make up half of all the verb forms you’ll hear. And in both, as in English, first place goes to “to be,” a verb you usually won’t hear in its dictionary form:</p>
+  <table class="list" aria-label="The verb “to be” in seven languages">
+    <thead><tr><th scope="col">Language</th><th scope="col">“To be”</th><th scope="col">I</th><th scope="col">He, she</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">English</th><td>be</td><td>am</td><td>is</td></tr>
+      <tr><th scope="row">Spanish</th><td>ser</td><td>soy</td><td>es</td></tr>
+      <tr><th scope="row">German</th><td>sein</td><td>bin</td><td>ist</td></tr>
+      <tr><th scope="row">French</th><td>être</td><td>suis</td><td>est</td></tr>
+      <tr><th scope="row">Italian</th><td>essere</td><td>sono</td><td>è</td></tr>
+      <tr><th scope="row">Portuguese</th><td>ser</td><td>sou</td><td>é</td></tr>
+      <tr><th scope="row">Dutch</th><td>zijn</td><td>ben</td><td>is</td></tr>
+    </tbody>
+  </table>
+  <p>So whichever language comes next for you, you can start the same way: a few verbs and the present tense first, and the other forms when they turn up. We’ve also counted <a href="../../articles/spanish-verb-forms/">Spanish verb forms</a>.</p>
+</section>
+<section>
+  <h2>How to use this</h2>
+  <ol class="steps">
+    <li>Start with sein, haben, werden and the modals in the present tense.</li>
+    <li>For the past, war, hatte, wollte and konnte will take you far. Learn the other verbs as a Partizip II.</li>
+    <li>Add the rare forms when they turn up: in a lesson, in a movie, in a book.</li>
+  </ol>
+</section>
+<section class="app">
+  <div>
+    <h2>German and DuckLarry</h2>
+    <p>German isn’t in DuckLarry yet, but it’s next in line. Right now you can learn Spanish and English with him, and this is how it works:</p>
+    <ul>
+      <li>Say a word in any form, and DuckLarry finds the word it comes from.</li>
+      <li>Next to the meaning you’ll see every form, and examples that use them.</li>
+      <li>Short sprints bring the word back just before you’d forget it.</li>
+    </ul>
+  </div>
+  <picture class="phone"><source srcset="../../articles/lesson-words/img/en/word.avif" type="image/avif"><img src="../../articles/lesson-words/img/en/word.jpg" width="880" height="1912" loading="lazy" decoding="async" alt="A word in DuckLarry: olvidar, to forget, with example sentences where olvido, olvides and olvidó stand out"></picture>
+</section>
+<section class="small">
+  <h2>How we counted</h2>
+  <p>Word frequencies come from the <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> lists, made from OpenSubtitles; many of those subtitles are translations. The forms come from the German part of the English <a href="https://en.wiktionary.org/">Wiktionary</a>. Both sources are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  <p>The numbers are approximate. We mostly left out forms spelled like another word (sein, meine, bitte, leben). The lists break up verbs with a separable prefix, so rufe an is counted as rufen. Weiß can also be a color, and gehört can also come from gehören. We counted sollte as Konjunktiv II and wollte as Präteritum, though each can be either.</p>
+</section>
+<section class="end">
+  <h2>Start with a word you heard today</h2>
+  <p>Right now you can learn Spanish and English. It’s free for up to 10 new words a day.</p>
+  <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Get DuckLarry</a>
+</section>
+</article>
+</main>
+
+<!-- footer -->
+<footer>
+  <div class="foot">
+    <a class="home" href="../../"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">For iPhone</a>
+        <a href="../../mac/">For Mac</a>
+        <a href="../../partners/">For schools and teachers</a>
+      </div>
+      <div class="foot-col">
+        <span>Articles</span>
+        <a href="../../articles/lesson-words/">How to keep words from your lessons</a>
+        <a href="../../articles/spanish-verb-forms/">The most common Spanish verb forms</a>
+        <a href="../../articles/german-verb-forms/">The most common German verb forms</a>
+        <a href="../../articles/anki-quizlet/">DuckLarry vs. Anki vs. Quizlet</a>
+        <a href="../../articles/duolingo-babbel/">DuckLarry vs. Duolingo vs. Babbel</a>
+        <a href="../../articles/story/">Why I built DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Privacy</span>
+        <a href="../../privacy/">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <span>Support</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<!-- counter -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12afee303ff149fbafb9ac85e7de1a55"}'></script>
+<!-- /counter -->
+</body>
+</html>

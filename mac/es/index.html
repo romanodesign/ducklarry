@@ -86,6 +86,22 @@
 @media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
 @media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
 </style>
 <!-- /look -->
 <script>document.documentElement.className = 'js';</script>
@@ -160,7 +176,7 @@
   .end h2 { margin: 0 auto; max-width: 10em; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
   .end .lede { margin: 20px auto 0; max-width: 30em; }
   .end .ways { margin-top: 32px; }
-  .small-print { margin-top: 22px; color: var(--muted); font-size: 15px; }
+  .small-print { margin-top: 22px; color: var(--muted); font-size: 15px; } .small-print + .small-print { margin-top: 8px; }
 
   /* The waitlist stays at hand: a bar at the foot of the screen, shown
      while neither of the page's own keys is in sight. */
@@ -174,17 +190,6 @@
   .dock p span { display: block; color: var(--muted); color: color-mix(in srgb, var(--muted) 70%, var(--text)); font-size: 13px; }
   .js .dock.away { transform: translate(-50%, 160%); opacity: 0; pointer-events: none; }
 
-  /* The footer is black in both themes, with the dark theme's colours. */
-  footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
-           background: #000; color: var(--text); border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
-  .foot { display: grid; gap: 32px; }
-  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
-  .foot-col { display: flex; flex-direction: column; gap: 8px; }
-  .foot-col span { color: var(--muted); font-size: 14px; }
-  .foot-col a { text-decoration: none; padding: 5px 0; margin: -5px 0; }
-  .foot-col a:hover { color: var(--pink); }
-  .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-
   @media (max-width: 559px) {
     h1 { font-size: 33px; text-wrap: pretty; }
     .s { display: inline; }
@@ -192,7 +197,6 @@
     .dock { left: 12px; right: 12px; transform: none; padding-left: 16px; }
     .dock { gap: 12px; } .dock .key { flex: 1; padding-left: 12px; padding-right: 12px; }
     .js .dock.away { transform: translateY(160%); }
-    .foot-col--wide { grid-column: 1 / -1; }
   }
   /* The Ukrainian words are the longest of the three languages. */
   @media (max-width: 409px) {
@@ -205,11 +209,8 @@
   @media (min-width: 720px) {
     .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
     .step:nth-child(even) .step-text { order: 2; }
-    .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 1080px) {
-    .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-    .small { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .key, .key:active { transition: none; transform: none; }
@@ -290,6 +291,7 @@
     <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
   </div>
   <p class="small-print">Funciona con DuckLarry en tu iPhone.</p>
+  <p class="small-print"><a href="../../articles/lesson-words/es/">Cómo no perder las palabras de clase</a></p>
 </section>
 </main>
 
@@ -298,11 +300,10 @@
   <a class="key" href="https://forms.gle/NN7zHrxRvxzzborJ6" target="_blank" rel="noopener">Apuntarme a la lista</a>
 </div>
 
+<!-- footer -->
 <footer>
-  <div class="wrap foot">
-    <!-- name -->
-<a class="home" href="../../es/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
-<!-- /name -->
+  <div class="foot">
+    <a class="home" href="../../es/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
     <div class="foot-cols">
       <div class="foot-col">
         <span>DuckLarry</span>
@@ -311,20 +312,30 @@
         <a href="../../partners/es/">Para profesores y escuelas</a>
       </div>
       <div class="foot-col">
+        <span>Artículos</span>
+        <a href="../../articles/lesson-words/es/">Cómo no perder las palabras de clase</a>
+        <a href="../../articles/english-irregular-verbs/es/">Los verbos irregulares más usados en inglés</a>
+        <a href="../../articles/german-verb-forms/es/">Las formas verbales más usadas en alemán</a>
+        <a href="../../articles/anki-quizlet/es/">DuckLarry, Anki o Quizlet</a>
+        <a href="../../articles/duolingo-babbel/es/">DuckLarry, Duolingo o Babbel</a>
+        <a href="../../articles/story/es/">Por qué creé DuckLarry</a>
+      </div>
+      <div class="foot-col">
         <span>Privacidad</span>
         <a href="../../privacy/#política-de-privacidad-de-ducklarry">Política de privacidad</a>
       </div>
-      <div class="foot-col foot-col--wide">
+      <div class="foot-col">
         <span>Ayuda</span>
         <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
       </div>
     </div>
-    <div class="small">
+    <div class="foot-small">
       <p>© 2026 Roman Shpylovyi</p>
-      <p>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones.</p>
+      <p>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc.</p>
     </div>
   </div>
 </footer>
+<!-- /footer -->
 
 <script>
   // The bar shows only while neither key of the page nor the footer is on

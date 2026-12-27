@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<link rel="canonical" href="https://ducklarry.com/articles/anki-quizlet/uk/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/articles/anki-quizlet/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/articles/anki-quizlet/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/articles/anki-quizlet/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/articles/anki-quizlet/">
+<meta property="og:url" content="https://ducklarry.com/articles/anki-quizlet/uk/">
+<!-- /language -->
+<title>DuckLarry, Anki чи Quizlet: що обрати для слів</title>
+<meta name="description" content="Чесне порівняння DuckLarry з Anki та Quizlet: звідки береться картка, хто додає форми, як влаштоване повторення, скільки це коштує і чого DuckLarry не вміє.">
+<meta name="apple-itunes-app" content="app-id=6824313956, affiliate-data=pt=129625617&amp;ct=articles">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DuckLarry">
+<meta property="og:title" content="DuckLarry, Anki чи Quizlet: що обрати для слів">
+<meta property="og:description" content="Чесне порівняння DuckLarry з Anki та Quizlet: звідки береться картка, хто додає форми, як влаштоване повторення, скільки це коштує і чого DuckLarry не вміє.">
+<meta property="og:image" content="https://ducklarry.com/img/icon-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<!-- look -->
+<style>
+:root { --nav-edge: clamp(20px, 6.4vw, 92px); }
+
+.nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 86%, transparent);
+       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+       border-bottom: 1px solid var(--line); }
+.nav, .under-nav { color: var(--text); font: 500 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.nav-bar { display: flex; align-items: center; gap: 10px; height: 64px;
+           max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.nav svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.home { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
+.home .name { flex: none; width: 102px; height: 18px; fill: currentColor; stroke: none; }
+.nav-bar .home { flex: none; min-height: 44px; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; margin: 0 auto 0 22px; }
+.nav-links .link, .under-nav .link { color: inherit; text-decoration: none; white-space: nowrap; }
+.nav-links .link { padding: 10px 0; }
+.nav-links .link:hover, .under-nav .link:hover, .nav .link[aria-current], .under-nav .link[aria-current] { color: var(--pink); }
+.under-nav { display: none; gap: 22px; padding: 0 var(--nav-edge); border-bottom: 1px solid var(--line); }
+.under-nav .link { padding: 11px 0; }
+.soon { display: inline-block; margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: #A6E630; color: #000;
+        font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; vertical-align: 1px; }
+
+.lang { position: relative; flex: none; }
+.lang summary { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border-radius: 11px; cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { background: var(--surface); }
+.lang .down { width: 12px; height: 12px; transition: transform .15s; }
+.lang[open] .down { transform: rotate(180deg); }
+.lang ul { position: absolute; top: calc(100% + 8px); right: 0; width: 190px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--bg);
+           box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
+.lang li a { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; border-radius: 11px; color: inherit; font-size: 16px; text-decoration: none; }
+.lang li a:hover { background: var(--surface); }
+.lang .tick { color: var(--pink); }
+
+.nav-bar .key { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px; height: 38px; min-height: 38px; margin: 0; padding: 0 16px 2px;
+                border: 0; border-radius: 11px; background: var(--pink); color: #000; font: 500 15px/1.2 "Rubik", sans-serif; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer;
+                box-shadow: inset 0 -3px 2px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.nav-bar .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+.nav-bar .key.light { background: var(--key); color: var(--text); box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -3px 2px -1px var(--key-band); }
+.nav-bar .key.light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
+
+@media (max-width: 1079px) { .nav-bar .key svg { display: none; } }
+@media (max-width: 959px) { .nav-bar .key.light { display: none; } }    @media (max-width: 879px) {
+  .nav-links { display: none; }
+  .under-nav { display: flex; }
+  .nav-bar .home { margin-right: auto; }
+}
+@media (max-width: 479px) {
+  .nav-bar { gap: 8px; }
+  .lang summary { gap: 4px; padding: 0 6px; }
+  .nav-bar .key { padding: 0 12px 2px; }
+}
+@media (max-width: 404px) { .nav-bar { gap: 6px; } .lang summary { padding: 0 4px; } .nav-bar .home { gap: 8px; } .nav-bar .home .name { width: 91px; height: 16px; } .nav-bar .key { padding: 0 10px 2px; font-size: 14px; } }
+@media (max-width: 359px) {
+  .under-nav { gap: 14px; }
+  .under-nav .link { font-size: 14px; }
+  .nav-bar .home .name { display: none; }
+}
+@media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
+@media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../../../img/grain.png), url(../../../img/glow.jpg);
+  background-image: url(../../../img/grain.png), image-set("../../../img/glow.avif" type("image/avif"), "../../../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../../../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
+</style>
+<!-- /look -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "DuckLarry, Anki чи Quizlet: що обрати для слів",
+ "description": "Чесне порівняння DuckLarry з Anki та Quizlet: звідки береться картка, хто додає форми, як влаштоване повторення, скільки це коштує і чого DuckLarry не вміє.",
+ "inLanguage": "uk",
+ "image": "https://ducklarry.com/img/icon-512.png",
+ "mainEntityOfPage": "https://ducklarry.com/articles/anki-quizlet/uk/",
+ "author": {
+  "@type": "Person",
+  "name": "Roman Shpylovyi",
+  "jobTitle": "засновник DuckLarry",
+  "sameAs": [
+   "https://www.instagram.com/roman.shpyl/",
+   "https://www.threads.com/@roman.shpyl"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "DuckLarry",
+  "url": "https://ducklarry.com/",
+  "logo": "https://ducklarry.com/img/icon-512.png"
+ }
+}
+</script>
+<style>
+@font-face { font-family: "Rubik"; src: url("../../../fonts/Rubik.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+:root { color-scheme: light dark; --pink: #FF57D5; --pink-band: #D2009D;
+        --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea; --bar: #d2d2d7; --step: #ececf0;
+        --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --bezel: #1d1d1f; --shade: rgba(0, 0, 0, .18); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e; --bar: #48484a; --step: #2c2c2e;
+          --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e; --bezel: #0b0b0c; --shade: rgba(0, 0, 0, .6); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--muted); font: 18px/1.6 "Rubik", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+
+main { max-width: calc(720px + 2 * var(--nav-edge)); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--nav-edge) clamp(88px, 11vw, 136px); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2 { color: var(--text); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; }
+p { text-wrap: pretty; }
+main p a { color: var(--text); text-underline-offset: 3px; }
+main p a:hover { color: var(--pink); }
+.by { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 20px; font-size: 15px; }
+.by span { display: flex; gap: 16px; }
+.short { margin-top: 28px; color: var(--text); font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; }
+main section { margin-top: clamp(48px, 6.4vw, 72px); }
+main section h2 + * { margin-top: 14px; }
+main section p + p { margin-top: 14px; }
+.n { display: block; margin-bottom: 8px; color: var(--pink); font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+
+
+.bars { display: grid; gap: 18px; margin-top: 24px; }
+.bars dt { display: flex; justify-content: space-between; gap: 16px; color: var(--text); font-size: 16px; line-height: 1.4; }
+.bars dt b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars dd { height: 14px; margin-top: 8px; border-radius: 7px; background: var(--surface); overflow: hidden; }
+.bars dd i { display: block; width: var(--w); height: 100%; border-radius: 7px; background: var(--bar); }
+.bars div:first-child dd i { background: var(--pink); }
+
+.dots, .app ul { display: grid; gap: 12px; margin-top: 20px; list-style: none; }
+.dots li, .app li { position: relative; padding-left: 24px; }
+.dots li::before, .app li::before { content: ""; position: absolute; left: 2px; top: .56em; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); }
+.dots + p { margin-top: 20px; }
+.steps { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 32px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+main p b { color: var(--text); font-weight: 600; }
+
+
+.forms { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.forms li { padding: 7px 14px; border-radius: 12px; background: var(--surface); color: var(--text); font-size: 17px; line-height: 1.4; }
+.forms + p, .list + p, .bars + p { margin-top: 24px; }
+
+.list, .vs { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.list th, .list td, .vs th, .vs td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.list th:last-child, .list td:last-child, .vs td:last-child { padding-right: 0; }
+.list thead th { font-size: 14px; }
+.list tbody th, .vs th { color: var(--text); font-weight: 600; }
+
+.vs td:last-child { color: var(--text); }
+@media (min-width: 720px) { .vs { table-layout: fixed; font-size: 15px; } .vs tr > :first-child { width: 20%; } }
+@media (max-width: 719px) {
+  .vs, .vs tbody, .vs tr, .vs tbody th { display: block; }
+  .vs thead { display: none; }
+  .vs tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .vs tbody th { padding: 0 0 8px; border: 0; font-size: 18px; }
+  .vs td { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 5px 0; border: 0; }
+  .vs td::before { content: attr(data-app); color: var(--text); font-weight: 500; }
+}
+
+
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+figcaption a { color: var(--text); text-underline-offset: 3px; }
+.lanes { margin-top: 28px; }
+.who { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.who span { display: flex; align-items: center; gap: 8px; }
+.who span::before { content: ""; width: 14px; height: 14px; border-radius: 5px; background: var(--step); }
+.who .it::before { background: var(--pink); }
+.lanes > div { display: grid; gap: 32px 20px; margin-top: 20px; }
+.lanes h3 { margin: 0; color: var(--text); font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.lanes ol { display: grid; gap: 14px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lanes li { position: relative; padding: 11px 14px; border-radius: 14px; background: var(--step); color: var(--text); font-size: 15px; line-height: 1.35; }
+.lanes li.it { background: var(--pink); color: #000; font-weight: 500; }
+.lanes li + li::before { content: ""; position: absolute; left: 24px; bottom: 100%; width: 2px; height: 14px; background: var(--bar); }
+@media (min-width: 720px) { .lanes > div { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; } }
+
+
+.theirs { margin-top: 28px; }
+.theirs > img, .theirs picture { display: block; margin: 0 auto; border-radius: 16px; }
+.theirs picture { overflow: hidden; }
+.theirs > img { border: 1px solid var(--line); }
+main section .theirs + p, main section .lanes + p, main section .pair + p { margin-top: 28px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.pair figure { display: grid; justify-items: center; align-content: start; }
+
+.pair .phone { --w: min(264px, 50vw - var(--nav-edge) - 14px); width: auto; }
+.pair .phone img { width: auto; max-width: none; height: calc(var(--w) * 2.02); }
+
+.small { font-size: 15px; }
+.small h2 { font-size: 20px; letter-spacing: -0.02em; }
+
+.app { display: grid; gap: 32px; }
+.app ul + p { margin-top: 20px; }
+.phone { --w: 224px; justify-self: center; width: var(--w); padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .16); background: var(--bezel); box-shadow: 0 24px 48px -24px var(--shade); }
+.phone img { width: 100%; border-radius: calc(var(--w) * .133); }
+
+.shot { display: flex; justify-content: center; margin-top: 28px; padding: 32px 24px 0; border-radius: 24px; overflow: hidden; }
+main section .shot + p { margin-top: 28px; }
+.phone.cut { --w: min(320px, 100vw - 2 * var(--nav-edge) - 48px); margin-bottom: -1px; padding-bottom: 0; border-radius: calc(var(--w) * .16) calc(var(--w) * .16) 0 0; box-shadow: none; }
+.phone.cut img { border-radius: calc(var(--w) * .133) calc(var(--w) * .133) 0 0; }
+.mac { display: block; }
+
+.mac img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 92% 50%; border-radius: 24px; }
+@media (min-width: 720px) { .app { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; } .mac { grid-column: 1 / -1; } .mac img { aspect-ratio: 6 / 5; object-position: 85% 50%; } }
+
+.end { text-align: center; }
+main section.end { margin-top: clamp(72px, 9vw, 112px); }
+.end .key { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 28px; padding: 0 26px 3px; border-radius: 14px; background: var(--pink); color: #000;
+            font-size: 17px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; box-shadow: inset 0 -4px 3px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.end .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+@media (prefers-reduced-motion: reduce) { .end .key, .end .key:active { transition: none; transform: none; } }
+@media print { .end { display: none; } body { font-size: 12.5px; } }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<nav class="nav" aria-label="DuckLarry">
+  <div class="nav-bar">
+    <a class="home" href="../../../uk/"><img src="../../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../../img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="../../../mac/uk/">Mac App <span class="soon">Скоро</span></a><a class="link" href="../../../partners/uk/">Викладачам</a></div>
+    <details class="lang"><summary aria-label="Мова: Українська"><span>Укр</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../../../articles/anki-quizlet/uk/" hreflang="uk" lang="uk" aria-current="true">Українська<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../../articles/anki-quizlet/#en" hreflang="en" lang="en">English</a></li><li><a href="../../../articles/anki-quizlet/es/" hreflang="es" lang="es">Español</a></li></ul></details>
+    <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Завантажити</a>
+  </div>
+</nav>
+<nav class="under-nav" aria-label="Сторінки"><a class="link" href="../../../mac/uk/">Mac App <span class="soon">Скоро</span></a><a class="link" href="../../../partners/uk/">Викладачам</a></nav>
+<script src="../../../header.js?v=91daa97b" defer></script>
+<!-- /header -->
+
+<main>
+<article>
+<h1>DuckLarry, Anki чи Quizlet: що обрати для слів</h1>
+<p class="by">Roman Shpylovyi, засновник DuckLarry<span><a href="https://www.instagram.com/roman.shpyl/" rel="me">Instagram</a> <a href="https://www.threads.com/@roman.shpyl" rel="me">Threads</a></span></p>
+<p class="short">Коротко: Anki підійде, якщо хочеш учити що завгодно й налаштувати все під себе. Quizlet — якщо потрібні готові набори або ігри для групи. DuckLarry — якщо нові слова зʼявляються на уроках і в розмовах, а робити з них картки не хочеться.</p>
+<section>
+  <h2>Порівняння</h2>
+  <p>DuckLarry створив я, тож стороннім мене не назвеш. Тому факти про Anki та Quizlet узято з їхніх сторінок, а про DuckLarry сказано й те, чого він не вміє. А поради вже мої власні.</p>
+  <table class="vs" role="table" aria-label="Порівняння Anki, Quizlet і DuckLarry">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Anki</th><th role="columnheader" scope="col">Quizlet</th><th role="columnheader" scope="col">DuckLarry</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Що вчити</th><td role="cell" data-app="Anki">будь-що</td><td role="cell" data-app="Quizlet">будь-що</td><td role="cell" data-app="DuckLarry">слова: зараз англійські та іспанські</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Звідки картка</th><td role="cell" data-app="Anki">робиш її, імпортуєш список або береш готову колоду</td><td role="cell" data-app="Quizlet">робиш її, вставляєш список, береш готовий набір або просиш ШІ скласти чернетку</td><td role="cell" data-app="DuckLarry">кажеш або вводиш слово</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Значення й форми</th><td role="cell" data-app="Anki">додаєш, імпортуєш або береш зі спільної колоди, доповнення чи іншого застосунку</td><td role="cell" data-app="Quizlet">значення підказує; форми є, якщо їх додаєш ти, автор набору або ШІ</td><td role="cell" data-app="DuckLarry">зʼявляються самі</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Повторення</th><td role="cell" data-app="Anki">за твоїми відповідями, з точними налаштуваннями</td><td role="cell" data-app="Quizlet">кілька режимів; частина, як-от інтервальне повторення, за твоїми відповідями</td><td role="cell" data-app="DuckLarry">за твоїми відповідями, короткими спринтами</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Готові набори</th><td role="cell" data-app="Anki">багато спільних колод</td><td role="cell" data-app="Quizlet">дуже багато наборів від інших людей</td><td role="cell" data-app="DuckLarry">немає</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Озвучення</th><td role="cell" data-app="Anki">є</td><td role="cell" data-app="Quizlet">є</td><td role="cell" data-app="DuckLarry">немає</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Де працює</th><td role="cell" data-app="Anki">Windows, macOS, Linux, iPhone, iPad, Android, браузер</td><td role="cell" data-app="Quizlet">браузер, iPhone, iPad, Android</td><td role="cell" data-app="DuckLarry">iPhone, скоро Mac</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Ціна</th><td role="cell" data-app="Anki">безкоштовно, лише застосунок для iPhone та iPad платний: купуєш один раз</td><td role="cell" data-app="Quizlet">безкоштовно з рекламою й обмеженнями; платні плани їх зменшують або знімають</td><td role="cell" data-app="DuckLarry">безкоштовно до 10 нових слів на день, без обмежень — підписка</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Одне слово, три шляхи</h2>
+  <p>Уяви: викладач розповідає, як не міг потрапити додому, і каже «I forgot my keys». Фразу шкода загубити. Ось скільки кроків від неї до першого повторення.</p>
+  <figure class="lanes">
+    <p class="who"><span class="you">робиш ти</span> <span class="it">робить застосунок</span></p>
+    <div>
+      <div><h3>Anki</h3><ol><li class="you">обираєш або створюєш колоду</li><li class="you">вписуєш слово</li><li class="you">вписуєш значення</li><li class="you">вписуєш форми: forgot, forgotten</li><li class="it">планує повторення</li></ol></div>
+      <div><h3>Quizlet</h3><ol><li class="you">створюєш набір і даєш йому назву</li><li class="you">вписуєш слово</li><li class="it">підказує значення</li><li class="you">вписуєш форми: forgot, forgotten</li><li class="it">планує повторення в одному з режимів</li></ol></div>
+      <div><h3>DuckLarry</h3><ol><li class="you">кажеш фразу вголос</li><li class="it">знаходить слова та їхні значення</li><li class="it">додає всі форми</li><li class="it">добирає тему</li><li class="you">зберігаєш</li><li class="it">планує повторення</li></ol></div>
+    </div>
+    <figcaption>Так виглядає шлях, коли картку створюєш з нуля. Готова колода чи набір, а в Quizlet ще й ШІ, його скорочують.</figcaption>
+  </figure>
+  <p><b>В Anki</b> картка починається з порожнього вікна. Угорі обираєш колоду, далі заповнюєш два поля: що побачиш спершу і що згадуватимеш. З однієї нотатки можуть вийти картки в обидва боки. Це найгнучкіший спосіб із трьох: полів додаєш скільки хочеш, вигляд їм даєш який хочеш, але й заповнюєш їх ти.</p>
+  <figure class="theirs"><img src="../../../articles/anki-quizlet/img/anki-add.png" width="630" height="486" loading="lazy" decoding="async" alt="Вікно додавання картки в Anki: тип, колода, порожні поля Front і Back та рядок для міток"><figcaption>Вікно, у якому додають картку в Anki. Зображення: <a href="https://github.com/ankitects/anki-manual/blob/main/src/media/add_screen.png">Anki Manual</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+  <p><b>У Quizlet</b> картки живуть наборами: спершу назва, потім стовпчик слів і стовпчик значень. Поки пишеш, він підказує визначення, а ще може скласти чернетку набору з твоїх нотаток. Форми дієслова будуть там, якщо їх додаєш ти, автор набору або ШІ.</p>
+  <p><b>У DuckLarry</b> кажеш усю фразу так, як вона прозвучала. Він знаходить у ній forget і key, показує значення, усі форми й тему. Лишається зберегти й слухати далі.</p>
+  <div class="shot"><picture class="phone cut"><source srcset="../../../articles/lesson-words/img/uk/heard.avif" type="image/avif"><img src="../../../articles/lesson-words/img/uk/heard.jpg" width="880" height="987" loading="lazy" decoding="async" alt="DuckLarry почув «I forgot my keys» і знайшов у фразі два слова: forget і key"></picture></div>
+</section>
+<section>
+  <h2>Хто наводить лад</h2>
+  <p>Коли слів стає кілька сотень, виникає питання, якого спочатку ніхто не чекає: куди їх складати. В Anki це колоди, підколоди й мітки, у Quizlet набори й теки. Хтось любить таку роботу, і тоді порядок виходить саме той, що треба. А хтось створює теку «Різне», і за місяць у ній лежить усе.</p>
+  <figure class="theirs"><img src="../../../articles/anki-quizlet/img/anki-decks.png" width="578" height="465" loading="lazy" decoding="async" alt="Список колод в Anki: Geography, Languages з підколодами English, German і Spanish, My Deck та Other"><figcaption>Колоди в Anki: назви й порядок придумуєш ти. Зображення: <a href="https://github.com/ankitects/anki-manual/blob/main/src/media/decks_screen.png">Anki Manual</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+  <p>DuckLarry розкладає слова за темами сам. Молоко, кава й вода опиняються в «Напоях», навіть якщо між ними минув місяць, і тему можна взяти в спринт перед поїздкою чи зустріччю.</p>
+  <div class="shot"><picture class="phone cut"><source srcset="../../../articles/story/img/uk/topics.avif" type="image/avif"><img src="../../../articles/story/img/uk/topics.jpg" width="880" height="1400" loading="lazy" decoding="async" alt="Слова в DuckLarry за темами: у групі «Напої» milk, wine, coffee і water"></picture></div>
+</section>
+<section>
+  <h2>Обери Anki, якщо</h2>
+  <ul class="dots">
+    <li>хочеш самостійно вирішувати, який вигляд має картка і як часто вона повертається;</li>
+    <li>хочеш учитися безкоштовно й офлайн, на компʼютері чи Android;</li>
+    <li>не хочеш підписок: Anki безкоштовний, а застосунок для iPhone купують один раз.</li>
+  </ul>
+  <p>Найкорисніший Anki тоді, коли є час на картки й налаштування або знайшлася добра готова колода.</p>
+</section>
+<section>
+  <h2>Обери Quizlet, якщо</h2>
+  <ul class="dots">
+    <li>викладач уже зібрав набір для групи;</li>
+    <li>готуєшся до тесту, і потрібний набір хтось уже зробив;</li>
+    <li>хочеться ігор, у які можна грати цілим класом;</li>
+    <li>хочеш чути слова без жодних налаштувань.</li>
+  </ul>
+</section>
+<section>
+  <h2>Обери DuckLarry, якщо</h2>
+  <ul class="dots">
+    <li>нові слова зʼявляються на уроках із викладачем, у книжках і розмовах;</li>
+    <li>не хочеться робити картки після кожного уроку;</li>
+    <li>важливо впізнавати слово в будь-якій формі: go, went, gone чи quiero, quise, quisiera;</li>
+    <li>простіше займатися щодня, коли на тебе чекає качка.</li>
+  </ul>
+  <div class="shot"><picture class="phone cut"><source srcset="../../../articles/lesson-words/img/uk/ask.avif" type="image/avif"><img src="../../../articles/lesson-words/img/uk/ask.jpg" width="880" height="1600" loading="lazy" decoding="async" alt="Питання спринту в DuckLarry: яке слово означає «забувати»? Варіанти: forget, waiter, horse"></picture></div>
+</section>
+<section>
+  <h2>Чого DuckLarry не вміє</h2>
+  <ul class="dots">
+    <li>Працює лише на iPhone 11 і новіших, від iOS 26. Скоро буде версія для Mac, а для Android і браузера версій немає. Anki та Quizlet там працюють.</li>
+    <li>Зараз у ньому можна вчити лише англійські та іспанські слова. В Anki та Quizlet — будь-що.</li>
+    <li>Готових наборів немає: словник наповнюєш ти.</li>
+    <li>Слова не озвучує.</li>
+    <li>Безкоштовно можна додати до 10 нових слів на день.</li>
+  </ul>
+</section>
+<section>
+  <h2>Можна й разом</h2>
+  <p>Набір від викладача може лишатися в Quizlet, велика колода — в Anki, а слова з твоїх уроків — у DuckLarry. Хоч де лежать слова, згадувати їх усе одно доведеться: <a href="../../../articles/lesson-words/uk/">ось пʼять кроків, які працюють у будь-якому застосунку</a>.</p>
+  <p>А якщо обираєш між словником і курсом, ось <a href="../../../articles/duolingo-babbel/uk/">порівняння з Duolingo та Babbel</a>.</p>
+</section>
+<section class="small">
+  <h2>Звідки факти</h2>
+  <p>З <a href="https://docs.ankiweb.net/">довідки Anki</a>, <a href="https://help.quizlet.com/">довідки Quizlet</a> та їхніх сторінок в App Store. Застосунки змінюються, тож перед вибором перевір, чи все й досі так. Anki та Quizlet — торговельні марки їхніх власників, DuckLarry з ними не повʼязаний.</p>
+</section>
+<section class="end">
+  <h2>Спробуй на одному слові</h2>
+  <p>Зараз можна вчити англійську та іспанську. Безкоштовно можна додавати до 10 нових слів на день.</p>
+  <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Завантажити DuckLarry</a>
+</section>
+</article>
+</main>
+
+<!-- footer -->
+<footer>
+  <div class="foot">
+    <a class="home" href="../../../uk/"><img src="../../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Для iPhone</a>
+        <a href="../../../mac/uk/">Для Mac</a>
+        <a href="../../../partners/uk/">Для викладачів і шкіл</a>
+      </div>
+      <div class="foot-col">
+        <span>Статті</span>
+        <a href="../../../articles/lesson-words/uk/">Як не губити слова з уроку</a>
+        <a href="../../../articles/spanish-verb-forms/uk/">Найчастіші форми іспанських дієслів</a>
+        <a href="../../../articles/english-irregular-verbs/uk/">Найчастіші неправильні дієслова англійської</a>
+        <a href="../../../articles/german-verb-forms/uk/">Найчастіші форми німецьких дієслів</a>
+        <a href="../../../articles/anki-quizlet/uk/">DuckLarry, Anki чи Quizlet</a>
+        <a href="../../../articles/duolingo-babbel/uk/">DuckLarry, Duolingo чи Babbel</a>
+        <a href="../../../articles/story/uk/">Чому я створив DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Приватність</span>
+        <a href="../../../privacy/#політика-конфіденційності-ducklarry">Політика конфіденційності</a>
+      </div>
+      <div class="foot-col">
+        <span>Підтримка</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<!-- counter -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12afee303ff149fbafb9ac85e7de1a55"}'></script>
+<!-- /counter -->
+</body>
+</html>

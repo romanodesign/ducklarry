@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- language -->
+<script>
+  (function () {
+    function plain() { if (location.hash === '#en') history.replaceState({ en: true }, '', location.pathname + location.search); }
+    addEventListener('hashchange', plain);
+    plain();
+    if (location.hash || history.state && history.state.en || document.referrer.indexOf(location.origin + '/') === 0) return;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'en') return;
+      if (code === 'uk' || code === 'es') { location.replace(code + '/' + location.search); return; }
+    }
+  })();
+</script>
+<link rel="canonical" href="https://ducklarry.com/articles/anki-quizlet/">
+<link rel="alternate" hreflang="en" href="https://ducklarry.com/articles/anki-quizlet/">
+<link rel="alternate" hreflang="uk" href="https://ducklarry.com/articles/anki-quizlet/uk/">
+<link rel="alternate" hreflang="es" href="https://ducklarry.com/articles/anki-quizlet/es/">
+<link rel="alternate" hreflang="x-default" href="https://ducklarry.com/articles/anki-quizlet/">
+<meta property="og:url" content="https://ducklarry.com/articles/anki-quizlet/">
+<!-- /language -->
+<title>DuckLarry vs. Anki vs. Quizlet: which one for vocabulary?</title>
+<meta name="description" content="An honest comparison of DuckLarry, Anki and Quizlet for vocabulary: where a card comes from, who adds the forms, how review works, what it costs, and what DuckLarry can’t do.">
+<meta name="apple-itunes-app" content="app-id=6824313956, affiliate-data=pt=129625617&amp;ct=articles">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DuckLarry">
+<meta property="og:title" content="DuckLarry, Anki or Quizlet: which one for vocabulary?">
+<meta property="og:description" content="An honest comparison of DuckLarry, Anki and Quizlet for vocabulary: where a card comes from, who adds the forms, how review works, what it costs, and what DuckLarry can’t do.">
+<meta property="og:image" content="https://ducklarry.com/img/icon-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<!-- look -->
+<style>
+:root { --nav-edge: clamp(20px, 6.4vw, 92px); }
+
+.nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 86%, transparent);
+       -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+       border-bottom: 1px solid var(--line); }
+.nav, .under-nav { color: var(--text); font: 500 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.nav-bar { display: flex; align-items: center; gap: 10px; height: 64px;
+           max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.nav svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.home { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.home img { flex: none; width: 30px; height: 30px; border-radius: 7px; }
+.home .name { flex: none; width: 102px; height: 18px; fill: currentColor; stroke: none; }
+.nav-bar .home { flex: none; min-height: 44px; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; margin: 0 auto 0 22px; }
+.nav-links .link, .under-nav .link { color: inherit; text-decoration: none; white-space: nowrap; }
+.nav-links .link { padding: 10px 0; }
+.nav-links .link:hover, .under-nav .link:hover, .nav .link[aria-current], .under-nav .link[aria-current] { color: var(--pink); }
+.under-nav { display: none; gap: 22px; padding: 0 var(--nav-edge); border-bottom: 1px solid var(--line); }
+.under-nav .link { padding: 11px 0; }
+.soon { display: inline-block; margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: #A6E630; color: #000;
+        font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; vertical-align: 1px; }
+
+.lang { position: relative; flex: none; }
+.lang summary { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border-radius: 11px; cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { background: var(--surface); }
+.lang .down { width: 12px; height: 12px; transition: transform .15s; }
+.lang[open] .down { transform: rotate(180deg); }
+.lang ul { position: absolute; top: calc(100% + 8px); right: 0; width: 190px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--bg);
+           box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
+.lang li a { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; border-radius: 11px; color: inherit; font-size: 16px; text-decoration: none; }
+.lang li a:hover { background: var(--surface); }
+.lang .tick { color: var(--pink); }
+
+.nav-bar .key { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px; height: 38px; min-height: 38px; margin: 0; padding: 0 16px 2px;
+                border: 0; border-radius: 11px; background: var(--pink); color: #000; font: 500 15px/1.2 "Rubik", sans-serif; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer;
+                box-shadow: inset 0 -3px 2px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.nav-bar .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+.nav-bar .key.light { background: var(--key); color: var(--text); box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -3px 2px -1px var(--key-band); }
+.nav-bar .key.light:active { box-shadow: inset 0 0 0 1px var(--key-ring), inset 0 -1px 2px -1px var(--key-band); }
+
+@media (max-width: 1079px) { .nav-bar .key svg { display: none; } }
+@media (max-width: 959px) { .nav-bar .key.light { display: none; } }    @media (max-width: 879px) {
+  .nav-links { display: none; }
+  .under-nav { display: flex; }
+  .nav-bar .home { margin-right: auto; }
+}
+@media (max-width: 479px) {
+  .nav-bar { gap: 8px; }
+  .lang summary { gap: 4px; padding: 0 6px; }
+  .nav-bar .key { padding: 0 12px 2px; }
+}
+@media (max-width: 404px) { .nav-bar { gap: 6px; } .lang summary { padding: 0 4px; } .nav-bar .home { gap: 8px; } .nav-bar .home .name { width: 91px; height: 16px; } .nav-bar .key { padding: 0 10px 2px; font-size: 14px; } }
+@media (max-width: 359px) {
+  .under-nav { gap: 14px; }
+  .under-nav .link { font-size: 14px; }
+  .nav-bar .home .name { display: none; }
+}
+@media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
+@media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../../img/grain.png), url(../../img/glow.jpg);
+  background-image: url(../../img/grain.png), image-set("../../img/glow.avif" type("image/avif"), "../../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
+</style>
+<!-- /look -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "DuckLarry, Anki or Quizlet: which one for vocabulary?",
+ "description": "An honest comparison of DuckLarry, Anki and Quizlet for vocabulary: where a card comes from, who adds the forms, how review works, what it costs, and what DuckLarry can’t do.",
+ "inLanguage": "en",
+ "image": "https://ducklarry.com/img/icon-512.png",
+ "mainEntityOfPage": "https://ducklarry.com/articles/anki-quizlet/",
+ "author": {
+  "@type": "Person",
+  "name": "Roman Shpylovyi",
+  "jobTitle": "founder of DuckLarry",
+  "sameAs": [
+   "https://www.instagram.com/roman.shpyl/",
+   "https://www.threads.com/@roman.shpyl"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "DuckLarry",
+  "url": "https://ducklarry.com/",
+  "logo": "https://ducklarry.com/img/icon-512.png"
+ }
+}
+</script>
+<style>
+@font-face { font-family: "Rubik"; src: url("../../fonts/Rubik.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+:root { color-scheme: light dark; --pink: #FF57D5; --pink-band: #D2009D;
+        --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea; --bar: #d2d2d7; --step: #ececf0;
+        --key: #ffffff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --bezel: #1d1d1f; --shade: rgba(0, 0, 0, .18); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --surface: #1c1c1e; --line: #2c2c2e; --bar: #48484a; --step: #2c2c2e;
+          --key: #2c2c2e; --key-ring: #3a3a3c; --key-band: #1c1c1e; --bezel: #0b0b0c; --shade: rgba(0, 0, 0, .6); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--muted); font: 18px/1.6 "Rubik", sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+
+main { max-width: calc(720px + 2 * var(--nav-edge)); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--nav-edge) clamp(88px, 11vw, 136px); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2 { color: var(--text); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; }
+p { text-wrap: pretty; }
+main p a { color: var(--text); text-underline-offset: 3px; }
+main p a:hover { color: var(--pink); }
+.by { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 20px; font-size: 15px; }
+.by span { display: flex; gap: 16px; }
+.short { margin-top: 28px; color: var(--text); font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; }
+main section { margin-top: clamp(48px, 6.4vw, 72px); }
+main section h2 + * { margin-top: 14px; }
+main section p + p { margin-top: 14px; }
+.n { display: block; margin-bottom: 8px; color: var(--pink); font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+
+
+.bars { display: grid; gap: 18px; margin-top: 24px; }
+.bars dt { display: flex; justify-content: space-between; gap: 16px; color: var(--text); font-size: 16px; line-height: 1.4; }
+.bars dt b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bars dd { height: 14px; margin-top: 8px; border-radius: 7px; background: var(--surface); overflow: hidden; }
+.bars dd i { display: block; width: var(--w); height: 100%; border-radius: 7px; background: var(--bar); }
+.bars div:first-child dd i { background: var(--pink); }
+
+.dots, .app ul { display: grid; gap: 12px; margin-top: 20px; list-style: none; }
+.dots li, .app li { position: relative; padding-left: 24px; }
+.dots li::before, .app li::before { content: ""; position: absolute; left: 2px; top: .56em; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); }
+.dots + p { margin-top: 20px; }
+.steps { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 32px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+main p b { color: var(--text); font-weight: 600; }
+
+
+.forms { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.forms li { padding: 7px 14px; border-radius: 12px; background: var(--surface); color: var(--text); font-size: 17px; line-height: 1.4; }
+.forms + p, .list + p, .bars + p { margin-top: 24px; }
+
+.list, .vs { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.list th, .list td, .vs th, .vs td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.list th:last-child, .list td:last-child, .vs td:last-child { padding-right: 0; }
+.list thead th { font-size: 14px; }
+.list tbody th, .vs th { color: var(--text); font-weight: 600; }
+
+.vs td:last-child { color: var(--text); }
+@media (min-width: 720px) { .vs { table-layout: fixed; font-size: 15px; } .vs tr > :first-child { width: 20%; } }
+@media (max-width: 719px) {
+  .vs, .vs tbody, .vs tr, .vs tbody th { display: block; }
+  .vs thead { display: none; }
+  .vs tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .vs tbody th { padding: 0 0 8px; border: 0; font-size: 18px; }
+  .vs td { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 5px 0; border: 0; }
+  .vs td::before { content: attr(data-app); color: var(--text); font-weight: 500; }
+}
+
+
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+figcaption a { color: var(--text); text-underline-offset: 3px; }
+.lanes { margin-top: 28px; }
+.who { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.who span { display: flex; align-items: center; gap: 8px; }
+.who span::before { content: ""; width: 14px; height: 14px; border-radius: 5px; background: var(--step); }
+.who .it::before { background: var(--pink); }
+.lanes > div { display: grid; gap: 32px 20px; margin-top: 20px; }
+.lanes h3 { margin: 0; color: var(--text); font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.lanes ol { display: grid; gap: 14px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lanes li { position: relative; padding: 11px 14px; border-radius: 14px; background: var(--step); color: var(--text); font-size: 15px; line-height: 1.35; }
+.lanes li.it { background: var(--pink); color: #000; font-weight: 500; }
+.lanes li + li::before { content: ""; position: absolute; left: 24px; bottom: 100%; width: 2px; height: 14px; background: var(--bar); }
+@media (min-width: 720px) { .lanes > div { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; } }
+
+
+.theirs { margin-top: 28px; }
+.theirs > img, .theirs picture { display: block; margin: 0 auto; border-radius: 16px; }
+.theirs picture { overflow: hidden; }
+.theirs > img { border: 1px solid var(--line); }
+main section .theirs + p, main section .lanes + p, main section .pair + p { margin-top: 28px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.pair figure { display: grid; justify-items: center; align-content: start; }
+
+.pair .phone { --w: min(264px, 50vw - var(--nav-edge) - 14px); width: auto; }
+.pair .phone img { width: auto; max-width: none; height: calc(var(--w) * 2.02); }
+
+.small { font-size: 15px; }
+.small h2 { font-size: 20px; letter-spacing: -0.02em; }
+
+.app { display: grid; gap: 32px; }
+.app ul + p { margin-top: 20px; }
+.phone { --w: 224px; justify-self: center; width: var(--w); padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .16); background: var(--bezel); box-shadow: 0 24px 48px -24px var(--shade); }
+.phone img { width: 100%; border-radius: calc(var(--w) * .133); }
+
+.shot { display: flex; justify-content: center; margin-top: 28px; padding: 32px 24px 0; border-radius: 24px; overflow: hidden; }
+main section .shot + p { margin-top: 28px; }
+.phone.cut { --w: min(320px, 100vw - 2 * var(--nav-edge) - 48px); margin-bottom: -1px; padding-bottom: 0; border-radius: calc(var(--w) * .16) calc(var(--w) * .16) 0 0; box-shadow: none; }
+.phone.cut img { border-radius: calc(var(--w) * .133) calc(var(--w) * .133) 0 0; }
+.mac { display: block; }
+
+.mac img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 92% 50%; border-radius: 24px; }
+@media (min-width: 720px) { .app { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; } .mac { grid-column: 1 / -1; } .mac img { aspect-ratio: 6 / 5; object-position: 85% 50%; } }
+
+.end { text-align: center; }
+main section.end { margin-top: clamp(72px, 9vw, 112px); }
+.end .key { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 28px; padding: 0 26px 3px; border-radius: 14px; background: var(--pink); color: #000;
+            font-size: 17px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; box-shadow: inset 0 -4px 3px -1px var(--pink-band); transition: transform .08s, box-shadow .08s; }
+.end .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px -1px var(--pink-band); }
+@media (prefers-reduced-motion: reduce) { .end .key, .end .key:active { transition: none; transform: none; } }
+@media print { .end { display: none; } body { font-size: 12.5px; } }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<nav class="nav" aria-label="DuckLarry">
+  <div class="nav-bar">
+    <a class="home" href="../../"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="nav-links"><a class="link" href="../../mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="../../partners/">For teachers</a></div>
+    <details class="lang"><summary aria-label="Language: English"><span>Eng</span><svg class="down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><ul><li><a href="../../articles/anki-quizlet/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="../../articles/anki-quizlet/#en" hreflang="en" lang="en" aria-current="true">English<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../articles/anki-quizlet/es/" hreflang="es" lang="es">Español</a></li></ul></details>
+    <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Get the app</a>
+  </div>
+</nav>
+<nav class="under-nav" aria-label="Pages"><a class="link" href="../../mac/">Mac App <span class="soon">Soon</span></a><a class="link" href="../../partners/">For teachers</a></nav>
+<script src="../../header.js?v=91daa97b" defer></script>
+<!-- /header -->
+
+<main>
+<article>
+<h1>DuckLarry, Anki or Quizlet: which one for vocabulary?</h1>
+<p class="by">Roman Shpylovyi, founder of DuckLarry<span><a href="https://www.instagram.com/roman.shpyl/" rel="me">Instagram</a> <a href="https://www.threads.com/@roman.shpyl" rel="me">Threads</a></span></p>
+<p class="short">In short: pick Anki if you want to study any subject at all and set things up your way. Pick Quizlet if you need ready-made sets or games for a group. Pick DuckLarry if new words come from your lessons and conversations, and you don’t want to turn them into cards.</p>
+<section>
+  <h2>Side by side</h2>
+  <p>I built DuckLarry, so I’m not a neutral judge. That’s why the facts about Anki and Quizlet come from their own pages, and the part about DuckLarry includes what he can’t do. The advice is mine.</p>
+  <table class="vs" role="table" aria-label="Anki, Quizlet and DuckLarry compared">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Anki</th><th role="columnheader" scope="col">Quizlet</th><th role="columnheader" scope="col">DuckLarry</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">What you can learn</th><td role="cell" data-app="Anki">anything</td><td role="cell" data-app="Quizlet">anything</td><td role="cell" data-app="DuckLarry">words: Spanish and English for now</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Where a card comes from</th><td role="cell" data-app="Anki">you make it, import a list or take a shared deck</td><td role="cell" data-app="Quizlet">you make it, paste in a list, take a ready-made set or have AI draft one</td><td role="cell" data-app="DuckLarry">you say the word or type it</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Meaning and forms</th><td role="cell" data-app="Anki">you add or import them, or take them from a shared deck, an add-on or another app</td><td role="cell" data-app="Quizlet">it suggests meanings; the forms are there if you, the set’s author or AI added them</td><td role="cell" data-app="DuckLarry">filled in for you</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Review</th><td role="cell" data-app="Anki">follows your answers, with fine-grained settings</td><td role="cell" data-app="Quizlet">several modes; some, like spaced repetition, follow your answers</td><td role="cell" data-app="DuckLarry">follows your answers, in short sprints</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Ready-made sets</th><td role="cell" data-app="Anki">plenty of shared decks</td><td role="cell" data-app="Quizlet">a huge number of sets made by others</td><td role="cell" data-app="DuckLarry">none</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Audio</th><td role="cell" data-app="Anki">yes</td><td role="cell" data-app="Quizlet">yes</td><td role="cell" data-app="DuckLarry">no</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Where it works</th><td role="cell" data-app="Anki">Windows, macOS, Linux, iPhone, iPad, Android, web</td><td role="cell" data-app="Quizlet">web, iPhone, iPad, Android</td><td role="cell" data-app="DuckLarry">iPhone, Mac coming soon</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell" data-app="Anki">free, except the iPhone and iPad app, which you buy once</td><td role="cell" data-app="Quizlet">free with ads and limits; paid plans reduce or remove them</td><td role="cell" data-app="DuckLarry">free for up to 10 new words a day; a subscription removes the limit</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>One word, three ways</h2>
+  <p>Say you’re in a lesson, and your tutor plays a customer in a café: “Quisiera un café.” It’s a great word, and you’d hate to lose it. Here’s how many steps there are between that sentence and your first review.</p>
+  <figure class="lanes">
+    <p class="who"><span class="you">you do it</span> <span class="it">the app does it</span></p>
+    <div>
+      <div><h3>Anki</h3><ol><li class="you">pick or create a deck</li><li class="you">type the word</li><li class="you">type the meaning</li><li class="you">type the forms: quiero, quise, quisiera</li><li class="it">schedules the reviews</li></ol></div>
+      <div><h3>Quizlet</h3><ol><li class="you">create a set and name it</li><li class="you">type the word</li><li class="it">suggests a meaning</li><li class="you">type the forms: quiero, quise, quisiera</li><li class="it">schedules the reviews in one of its modes</li></ol></div>
+      <div><h3>DuckLarry</h3><ol><li class="you">say the phrase out loud</li><li class="it">finds the words and their meanings</li><li class="it">adds every form</li><li class="it">picks the topic</li><li class="you">save</li><li class="it">schedules the reviews</li></ol></div>
+    </div>
+    <figcaption>This is what it takes to make a card yourself. A shared deck, a ready-made set or Quizlet’s AI gets you there faster.</figcaption>
+  </figure>
+  <p><b>In Anki</b>, a card starts as an empty window. You pick a deck at the top, then fill in two fields: what you’ll see first and what you’ll have to recall. One note can give you cards in both directions. It’s the most flexible of the three, because you can have as many fields as you like and make them look however you want. But you’re the one who fills them in.</p>
+  <figure class="theirs"><img src="../../articles/anki-quizlet/img/anki-add.png" width="630" height="486" loading="lazy" decoding="async" alt="Anki’s window for adding a card: the type, the deck, empty Front and Back fields and a row for tags"><figcaption>The window where you add a card in Anki. Image: <a href="https://github.com/ankitects/anki-manual/blob/main/src/media/add_screen.png">Anki Manual</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+  <p><b>In Quizlet</b>, cards live in sets: first a title, then a column of terms and a column of definitions. It suggests definitions as you type, and it can draft a whole set from your notes. The forms of a verb are there if you, the set’s author or AI added them.</p>
+  <p><b>In DuckLarry</b>, you say the whole phrase the way you heard it. Say “quisiera cocinar” (“I’d like to cook”), and he finds querer and cocinar in it and shows you their meanings, all their forms and their topics. All that’s left is to save them and get back to the conversation.</p>
+  <div class="shot"><picture class="phone cut"><source srcset="../../articles/spanish-verb-forms/img/en/heard.avif" type="image/avif"><img src="../../articles/spanish-verb-forms/img/en/heard.jpg" width="880" height="906" loading="lazy" decoding="async" alt="DuckLarry heard “quisiera cocinar” and found querer and cocinar with their meanings, forms and topics"></picture></div>
+</section>
+<section>
+  <h2>Who keeps things tidy</h2>
+  <p>Once you have a few hundred words, you need somewhere to put them all. Anki has decks, subdecks and tags; Quizlet has sets and folders. Some people love this kind of work, and they end up with exactly the order they want. Others make a folder called “Misc,” and a month later everything is in it.</p>
+  <figure class="theirs"><img src="../../articles/anki-quizlet/img/anki-decks.png" width="578" height="465" loading="lazy" decoding="async" alt="Anki’s list of decks: Geography, Languages with English, German and Spanish inside, My Deck and Other"><figcaption>Decks in Anki: the names and the order are up to you. Image: <a href="https://github.com/ankitects/anki-manual/blob/main/src/media/decks_screen.png">Anki Manual</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+  <p>DuckLarry sorts words into topics on his own. A horse, a cat and a dog end up together under Animals, even if you added them a month apart, and you can do a sprint on just one topic before a trip or a meeting.</p>
+  <div class="shot"><picture class="phone cut"><source srcset="../../articles/story/img/en/topics.avif" type="image/avif"><img src="../../articles/story/img/en/topics.jpg" width="880" height="1258" loading="lazy" decoding="async" alt="Words by topic in DuckLarry: el caballo, el gato and el perro under Animals"></picture></div>
+</section>
+<section>
+  <h2>Pick Anki if</h2>
+  <ul class="dots">
+    <li>you want to decide what a card looks like and how often it comes back;</li>
+    <li>you want to study offline for free on a computer or Android;</li>
+    <li>you don’t want a subscription: Anki is free, and the iPhone app is a one-time purchase.</li>
+  </ul>
+  <p>It’s at its best when you have time for cards and settings, or when you find a good shared deck.</p>
+</section>
+<section>
+  <h2>Pick Quizlet if</h2>
+  <ul class="dots">
+    <li>your teacher already has a set for the group;</li>
+    <li>you’re studying for a test, and someone has already made the set you need;</li>
+    <li>you want games a whole class can play;</li>
+    <li>you want to hear the words without setting anything up.</li>
+  </ul>
+</section>
+<section>
+  <h2>Pick DuckLarry if</h2>
+  <ul class="dots">
+    <li>your new words come from lessons with a tutor, books and conversations;</li>
+    <li>you don’t want to make cards after every lesson;</li>
+    <li>you want to recognize a word in any form: quiero, quise, quisiera;</li>
+    <li>you find it easier to practice every day when a duck is waiting for you.</li>
+  </ul>
+  <div class="shot"><picture class="phone cut"><source srcset="../../articles/lesson-words/img/en/ask.avif" type="image/avif"><img src="../../articles/lesson-words/img/en/ask.jpg" width="880" height="1600" loading="lazy" decoding="async" alt="A sprint question in DuckLarry: which word means “to forget”? The choices are mesa, olvidar and amigo"></picture></div>
+</section>
+<section>
+  <h2>What DuckLarry can’t do</h2>
+  <ul class="dots">
+    <li>He only runs on an iPhone 11 or newer with iOS 26 or later. Mac is coming soon; there’s no Android or web version. Anki and Quizlet work on both.</li>
+    <li>For now he only teaches Spanish and English words. In Anki and Quizlet, you can study anything.</li>
+    <li>There are no ready-made sets: you fill the dictionary yourself.</li>
+    <li>He doesn’t read words out loud.</li>
+    <li>Without a subscription, you can add up to 10 new words a day.</li>
+  </ul>
+</section>
+<section>
+  <h2>You can use them together</h2>
+  <p>Your teacher’s set can stay in Quizlet, your big deck in Anki, and the words from your own lessons in DuckLarry. Wherever you keep them, you still have to recall them. <a href="../../articles/lesson-words/">Here are five steps that work in any app</a>.</p>
+  <p>And if you’re choosing between a dictionary and a course, here’s <a href="../../articles/duolingo-babbel/">how DuckLarry compares with Duolingo and Babbel</a>.</p>
+</section>
+<section class="small">
+  <h2>Where the facts come from</h2>
+  <p>From <a href="https://docs.ankiweb.net/">Anki’s manual</a>, <a href="https://help.quizlet.com/">Quizlet’s help center</a> and their App Store pages. Apps change, so check that it all still holds before you choose. Anki and Quizlet are trademarks of their owners; DuckLarry isn’t affiliated with them.</p>
+</section>
+<section class="end">
+  <h2>Try it with one word</h2>
+  <p>Right now you can learn Spanish and English. It’s free for up to 10 new words a day.</p>
+  <a class="key" href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">Get DuckLarry</a>
+</section>
+</article>
+</main>
+
+<!-- footer -->
+<footer>
+  <div class="foot">
+    <a class="home" href="../../"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=articles&amp;mt=8">For iPhone</a>
+        <a href="../../mac/">For Mac</a>
+        <a href="../../partners/">For schools and teachers</a>
+      </div>
+      <div class="foot-col">
+        <span>Articles</span>
+        <a href="../../articles/lesson-words/">How to keep words from your lessons</a>
+        <a href="../../articles/spanish-verb-forms/">The most common Spanish verb forms</a>
+        <a href="../../articles/german-verb-forms/">The most common German verb forms</a>
+        <a href="../../articles/anki-quizlet/">DuckLarry vs. Anki vs. Quizlet</a>
+        <a href="../../articles/duolingo-babbel/">DuckLarry vs. Duolingo vs. Babbel</a>
+        <a href="../../articles/story/">Why I built DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Privacy</span>
+        <a href="../../privacy/">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <span>Support</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<!-- counter -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12afee303ff149fbafb9ac85e7de1a55"}'></script>
+<!-- /counter -->
+</body>
+</html>

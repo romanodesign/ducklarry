@@ -1,0 +1,10 @@
+/* The colours behind the phones: the app's sky, sun, barn and meadow as one soft gradient with film grain over it.
+   One look for the start page, the partners pages and the articles. Drawn by ../glow; the grain is a tile of its own,
+   so it stays sharp and fine whatever the size of the panel. */
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(ROOTimg/grain.png), url(ROOTimg/glow.jpg);
+  background-image: url(ROOTimg/grain.png), image-set("ROOTimg/glow.avif" type("image/avif"), "ROOTimg/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+/* PDF viewers scale the tile without smoothing and the grain turns coarse, so on paper the gradient goes without it. */
+@media print { .panel::before, .shots, .shot { background-image: url(ROOTimg/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }

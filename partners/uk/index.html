@@ -86,6 +86,22 @@
 @media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
 @media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
 .film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
@@ -114,9 +130,15 @@ main summary::after { content: ""; justify-self: center; width: 9px; height: 9px
 main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../../img/grain.png), url(../../img/glow.jpg);
+  background-image: url(../../img/grain.png), image-set("../../img/glow.avif" type("image/avif"), "../../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
 </style>
 <!-- /look -->
-<link rel="stylesheet" href="../partners.css?v=e5b9cd83">
+<link rel="stylesheet" href="../partners.css?v=d08e5135">
 </head>
 <body>
 
@@ -182,7 +204,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
   <h2 id="how">Переваги DuckLarry</h2>
   <p class="big">Головне мірило успіху в мові — це слово. Що більше слів учень справді знає, то більше може сказати.</p>
   <p>Застосунки зазвичай учать за власною програмою, не в лад з уроками. DuckLarry тримається слів, які ви розібрали разом, тож учень і викладач рухаються в одному напрямку.</p>
-  <blockquote><p>За чотири роки я вчився з понад 20 викладачами й перепробував безліч застосунків. Такої близької взаємодії між учнем і викладачем не дав мені жоден. Тому я створив DuckLarry.</p><cite>Roman Shpylovyi, засновник DuckLarry</cite></blockquote>
+  <blockquote><p>За чотири роки я вчився з десятьма викладачами й перепробував безліч застосунків. Такої близької взаємодії між учнем і викладачем не дав мені жоден. Тому я створив DuckLarry.</p><cite>Roman Shpylovyi, засновник DuckLarry</cite></blockquote>
   <div class="shots" tabindex="0"><div><div class="phone"><picture><source srcset="../img/word-uk.avif" type="image/avif"><img src="../img/word-uk.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="Картка слова forget у DuckLarry: значення, приклади з перекладом і теми"></picture></div><div class="phone"><picture><source srcset="../img/home-uk.avif" type="image/avif"><img src="../img/home-uk.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="DuckLarry на своїй фермі: 26 слів, 13 днів поспіль і календар занять"></picture></div><div class="phone"><picture><source srcset="../img/sprint-uk.avif" type="image/avif"><img src="../img/sprint-uk.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="Питання спринту: що означає fish, обрано правильну відповідь"></picture></div></div></div>
   <ul class="tiles"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><h3>Слово збережено, урок триває</h3><p>Досить сказати його вголос, хоч ціле речення за раз. Підходять і вислови, яких немає в підручнику.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h3>Слово зрозуміле до кінця</h3><p>Значення українською, форми й часи, а до найуживаніших слів ще й приклади з перекладом. Тож учень знає, як сказати правильно.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Слова, які лишаються в памʼяті</h3><p>Кожне повертається, перш ніж забудеться. Спринт зі значень, форм і часів вміщається в перерву.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><h3>Потрібне слово завжди поруч</h3><p>Слова самі розкладаються за темами, а слова уроку можна зібрати в одній групі. Вчити можна на різних пристроях, навіть без інтернету.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><h3>Видно, що навчання працює</h3><p>Засвоєних слів більшає на очах. Стрік і календар допомагають не кинути, а поради підказують, що повторити зараз.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><h3>Учитися хочеться щодня</h3><p>DuckLarry чекає на фермі, і не хочеться його підвести. Ще є монети, образи, 14 медалей і нагадування ввечері.</p></li></ul>
   <div class="path"><h3>Кожне слово проходить шлях від «десь чув» до «знаю»</h3><ol class="way"><li>Нове</li><li>Вивчається</li><li>Засвоєне</li></ol></div>
@@ -273,6 +295,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 <section class="col" aria-labelledby="faq">
   <h2 id="faq">Коротко про важливе</h2>
   <details><summary>Чи підійде DuckLarry до моєї програми?</summary><p>Так. Власного курсу він не має: учень додає слова саме з ваших уроків, за яким би підручником ви не працювали.</p></details><details><summary>Які мови можна вчити?</summary><p>Зараз англійську та іспанську, зі значеннями українською. Далі будуть німецька, французька, італійська, португальська та нідерландська.</p></details><details><summary>Скільки це коштує школі?</summary><p>Нічого. Код для ваших учнів безкоштовний.</p></details><details><summary>Чи побачу я слова учнів?</summary><p>Ні. Це особистий словник учня, кабінету викладача в DuckLarry немає.</p></details><details><summary>Чи підходить це підліткам?</summary><p>Так. Якщо учневі ще немає 18, код і підписку варто оформлювати разом із батьками.</p></details>
+  <p class="fine"><a href="../../articles/lesson-words/uk/">Стаття для учнів: як не губити слова з уроку</a></p>
   <div class="sheet"><b>Покажіть пропозицію колегам</b><a class="key light" href="ducklarry-uk.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Завантажити PDF</a></div>
 </section>
 
@@ -286,15 +309,43 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 
 <div class="dock away" id="dock"><a class="key light" href="#bird">Рання пташка</a><a class="key" href="https://ig.me/m/roman.shpyl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><path d="M17.4 6.6h.01"/></svg>Instagram</a></div>
 
+<!-- footer -->
 <footer>
-  <div class="col">
-    <!-- name -->
-<a class="home" href="../../uk/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
-<!-- /name -->
-    <div class="links"><a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&ct=tutors&mt=8">DuckLarry для iPhone</a><a href="../../mac/uk/">DuckLarry для Mac</a><a href="../../privacy/#політика-конфіденційності-ducklarry">Політика конфіденційності</a></div>
-    <p class="small">© 2026 Roman Shpylovyi<br>Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.</p>
+  <div class="foot">
+    <a class="home" href="../../uk/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=tutors&amp;mt=8">Для iPhone</a>
+        <a href="../../mac/uk/">Для Mac</a>
+        <a href="../../partners/uk/">Для викладачів і шкіл</a>
+      </div>
+      <div class="foot-col">
+        <span>Статті</span>
+        <a href="../../articles/lesson-words/uk/">Як не губити слова з уроку</a>
+        <a href="../../articles/spanish-verb-forms/uk/">Найчастіші форми іспанських дієслів</a>
+        <a href="../../articles/english-irregular-verbs/uk/">Найчастіші неправильні дієслова англійської</a>
+        <a href="../../articles/german-verb-forms/uk/">Найчастіші форми німецьких дієслів</a>
+        <a href="../../articles/anki-quizlet/uk/">DuckLarry, Anki чи Quizlet</a>
+        <a href="../../articles/duolingo-babbel/uk/">DuckLarry, Duolingo чи Babbel</a>
+        <a href="../../articles/story/uk/">Чому я створив DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Приватність</span>
+        <a href="../../privacy/#політика-конфіденційності-ducklarry">Політика конфіденційності</a>
+      </div>
+      <div class="foot-col">
+        <span>Підтримка</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.</p>
+    </div>
   </div>
 </footer>
+<!-- /footer -->
 
 <script>
   // On paper, and in the PDF, the name leads to the site itself, wherever the page was printed from.

@@ -56,7 +56,6 @@ a { color: inherit; }
 .contacts .key { grid-column: 1 / -1; }
 
 /* The bar itself is the site's: header.css. */
-footer .home { min-height: 44px; }
 /* The list the bar's key opens: under the bar, at its right edge. */
 .reach { position: fixed; inset: auto; top: 70px; right: max(var(--nav-edge), calc((100% - 1256px) / 2)); width: min(300px, calc(100% - 2 * var(--gutter)));
          margin: 0; padding: 6px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px var(--shade); }
@@ -90,9 +89,8 @@ blockquote { margin: 20px 0 0; padding: 2px 0 2px 18px; border-left: 4px solid v
 blockquote p { color: var(--text); font-weight: 500; }
 cite { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; font-style: normal; }
 
-/* Three phones on the app's own farm, blurred, as on the home page. On a phone they are a row to swipe. */
-.shots { --w: min(58vw, 226px); position: relative; margin-top: 24px; border-radius: 20px; overflow: hidden; isolation: isolate;
-         background: #88C41B url(../img/farm-bg.jpg) 50% 60% / cover no-repeat; background-image: image-set("../img/farm-bg.avif" type("image/avif"), "../img/farm-bg.jpg" type("image/jpeg")); }
+/* Three phones on the colours of the app's farm (glow.css), as on the home page. On a phone they are a row to swipe. */
+.shots { --w: min(58vw, 226px); position: relative; margin-top: 24px; border-radius: 20px; overflow: hidden; isolation: isolate; }
 .shots > div { display: flex; gap: 14px; height: calc(var(--w) * 1.74 + 24px); padding: 24px 20px 0; overflow: auto hidden; scroll-snap-type: x proximity; scroll-padding: 20px; scrollbar-width: none; }
 .shots > div::-webkit-scrollbar { display: none; }
 .phone { flex: none; width: var(--w); height: calc(var(--w) * 1.9); padding: calc(var(--w) * .028) calc(var(--w) * .028) 0; scroll-snap-align: start;
@@ -262,13 +260,6 @@ h2.offer { display: flex; align-items: center; gap: 14px; color: var(--muted); f
 .dock .key { padding: 0 8px 3px; font-size: 16px; }
 .dock.away { transform: translateY(160%); opacity: 0; pointer-events: none; }
 
-footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
-         background: #000; color: var(--text); padding: 40px 0 36px; font-size: 15px; }
-@media (prefers-color-scheme: dark) { footer { background: #000 var(--wave) 0 0 / 14px 8px round no-repeat; } }
-footer .links { display: grid; gap: 4px; margin-top: 18px; }
-footer .links a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
-footer .links a:hover { color: var(--pink); }
-footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
 @media (max-width: 559px) { .sheet .key { width: 100%; } }
 @media (max-width: 559px) { .bird .top { grid-template-columns: minmax(0, 1fr) 106px; } .bird .top > div { display: contents; }
@@ -305,9 +296,6 @@ footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-hei
 @media (min-width: 960px) {
   .dock { display: none; }
 }
-@media (min-width: 900px) {
-  footer .links { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .key, .key:active, .tap, .dock { transition: none; } .key:active, .tap:active { transform: none; } }
 @page { size: A4; margin: 14mm 12mm; }
 @media (min-width: 720px), print { .card ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -315,7 +303,7 @@ footer .small { margin-top: 22px; color: var(--muted); font-size: 13px; line-hei
   :root { --bg: #fff; --text: #1d1d1f; --muted: #6e6e73; --surface: #f5f5f7; --line: #e5e5ea; --tint: #fff0fb; --mark: #fdf0b4; --key: #fff; --key-ring: #d2d2d7; --key-band: #d7d7d7; --line-strong: #c7c7cc;
           --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23c7c7cc' stroke-width='1.6'/%3E%3C/svg%3E");
           --wave-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M-7 4Q-3.5-1 0 4T7 4T14 4T21 4' fill='none' stroke='%23dedee3' stroke-width='1.6'/%3E%3C/svg%3E"); }
-  .dock, footer .home, footer .links, .sheet { display: none; } footer { padding: 12px 0 0; background: none; } footer .small { margin: 0; color: #6e6e73; font-size: 10px; }
+  .dock, .sheet { display: none; }
   .nav { position: static; border: 0; } .nav .nav-bar { height: 60px; max-width: none; padding: 0 var(--gutter); } .wide { padding: 0 var(--gutter); } .film { margin: 14px 0 0; border-radius: 14px; }
   body { font-size: 12.5px; } section { padding-top: 22px; } .hero { padding-top: 8px; }
   h1 { font-size: 34px; } h2 { font-size: 23px; } h2.offer { font-size: 11px; } h3 { font-size: 17px; } .lead, .big { font-size: 15px; }

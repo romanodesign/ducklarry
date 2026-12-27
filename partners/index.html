@@ -100,6 +100,22 @@
 @media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
 @media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
 .film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
@@ -128,9 +144,15 @@ main summary::after { content: ""; justify-self: center; width: 9px; height: 9px
 main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../img/grain.png), url(../img/glow.jpg);
+  background-image: url(../img/grain.png), image-set("../img/glow.avif" type("image/avif"), "../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
 </style>
 <!-- /look -->
-<link rel="stylesheet" href="partners.css?v=e5b9cd83">
+<link rel="stylesheet" href="partners.css?v=d08e5135">
 </head>
 <body>
 
@@ -196,7 +218,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
   <h2 id="how">Why DuckLarry: the benefits</h2>
   <p class="big">Words are the truest measure of progress in any language. The more of them students really know, the more they can say.</p>
   <p>Most apps teach on their own terms, out of step with your lessons. DuckLarry sticks to the words you covered together, so student and teacher move in the same direction.</p>
-  <blockquote><p>In four years I’ve studied with more than 20 tutors and tried more apps than I can count. Not one app brought student and teacher this close together. So I built DuckLarry.</p><cite>Roman Shpylovyi, founder of DuckLarry</cite></blockquote>
+  <blockquote><p>In four years I’ve studied with ten tutors and tried more apps than I can count. Not one app brought student and teacher this close together. So I built DuckLarry.</p><cite>Roman Shpylovyi, founder of DuckLarry</cite></blockquote>
   <div class="shots" tabindex="0"><div><div class="phone"><picture><source srcset="img/word-en.avif" type="image/avif"><img src="img/word-en.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="A word in DuckLarry: querer, its meanings, examples with translations and its topic"></picture></div><div class="phone"><picture><source srcset="img/home-en.avif" type="image/avif"><img src="img/home-en.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="DuckLarry on his farm: 26 words, a 13-day streak and a calendar of practice"></picture></div><div class="phone"><picture><source srcset="img/sprint-en.avif" type="image/avif"><img src="img/sprint-en.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="A question in a sprint: what does amigo mean, answered right"></picture></div></div></div>
   <ul class="tiles"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><h3>The word is saved, the lesson goes on</h3><p>Just say it, even a whole sentence at once. Phrases no textbook has are welcome too.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h3>A word they fully understand</h3><p>The meaning, forms and tenses, and translated examples for the most common words. So they know how to say it right.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Words that stay with them</h3><p>Each one is back before it’s forgotten. A quick sprint covers meanings, forms and tenses, and fits into a coffee break.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><h3>The right word, always at hand</h3><p>Words sort themselves by topic, and a lesson’s words can sit in a group of their own. They can learn on different devices, even offline.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><h3>They can see it’s working</h3><p>The number of words they really know keeps growing. A streak and a calendar help them keep going, and personal tips say what to review now.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><h3>They want to come back every day</h3><p>DuckLarry is waiting on the farm, and nobody wants to let him down. There are coins, outfits, 14 medals and an evening streak reminder too.</p></li></ul>
   <div class="path"><h3>Every word goes from “heard it somewhere” to “I know it”</h3><ol class="way"><li>New</li><li>Still learning</li><li>Solid</li></ol></div>
@@ -287,6 +309,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 <section class="col" aria-labelledby="faq">
   <h2 id="faq">Good to know</h2>
   <details><summary>Does DuckLarry fit my course?</summary><p>Yes. He has no course of his own: students add the words from your lessons, whatever textbook you use.</p></details><details><summary>Which languages can my students learn?</summary><p>Spanish, with meanings in English or Ukrainian, and English, with meanings in Spanish or Ukrainian. German, French, Italian, Portuguese and Dutch are coming.</p></details><details><summary>What does it cost the school?</summary><p>Nothing. The code for your students is free.</p></details><details><summary>Will I see my students’ words?</summary><p>No. The dictionary is the student’s own, and there is no teacher dashboard in DuckLarry.</p></details><details><summary>Is it all right for teenagers?</summary><p>Yes. Students under 18 should redeem the code and start the subscription together with a parent.</p></details>
+  <p class="fine"><a href="../articles/lesson-words/">An article for your students: how to keep words from lessons</a></p>
   <div class="sheet"><b>Share the offer with your team</b><a class="key light" href="ducklarry-en.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Download the PDF</a></div>
 </section>
 
@@ -300,15 +323,42 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 
 <div class="dock away" id="dock"><a class="key light" href="#bird">Early bird</a><a class="key" href="https://ig.me/m/roman.shpyl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><path d="M17.4 6.6h.01"/></svg>Instagram</a></div>
 
+<!-- footer -->
 <footer>
-  <div class="col">
-    <!-- name -->
-<a class="home" href="../"><img src="../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
-<!-- /name -->
-    <div class="links"><a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&ct=tutors&mt=8">DuckLarry for iPhone</a><a href="../mac/">DuckLarry for Mac</a><a href="../privacy/">Privacy Policy</a></div>
-    <p class="small">© 2026 Roman Shpylovyi<br>Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+  <div class="foot">
+    <a class="home" href="../"><img src="../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=tutors&amp;mt=8">For iPhone</a>
+        <a href="../mac/">For Mac</a>
+        <a href="../partners/">For schools and teachers</a>
+      </div>
+      <div class="foot-col">
+        <span>Articles</span>
+        <a href="../articles/lesson-words/">How to keep words from your lessons</a>
+        <a href="../articles/spanish-verb-forms/">The most common Spanish verb forms</a>
+        <a href="../articles/german-verb-forms/">The most common German verb forms</a>
+        <a href="../articles/anki-quizlet/">DuckLarry vs. Anki vs. Quizlet</a>
+        <a href="../articles/duolingo-babbel/">DuckLarry vs. Duolingo vs. Babbel</a>
+        <a href="../articles/story/">Why I built DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Privacy</span>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <span>Support</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+    </div>
   </div>
 </footer>
+<!-- /footer -->
 
 <script>
   // On paper, and in the PDF, the name leads to the site itself, wherever the page was printed from.

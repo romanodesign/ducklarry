@@ -29,23 +29,11 @@ HAS_OWN = ("img/word", "img/practice", "img/fox-farm", "img/shop", "video/say-ho
            "img/mac2/1-words-full", "img/mac2/2-call", "img/mac2/3-listening", "img/mac2/4-known", "img/mac2/5-sent")
 
 # The same in every language.
-SAME = {"DuckLarry", "ducklarry.main@gmail.com", "© 2026 Roman Shpylovyi", "01", "02", "03", "04"}
+SAME = {"DuckLarry", "01", "02", "03", "04"}
 
 BOTH = {
     "DuckLarry for Mac": ("DuckLarry для Mac", "DuckLarry para Mac"),
     "Join the waitlist": ("Записатися в список", "Apuntarme a la lista"),
-    "For iPhone": ("Для iPhone", "Para iPhone"),
-    "For Mac": ("Для Mac", "Para Mac"),
-    "For schools and teachers": ("Для викладачів і шкіл", "Para profesores y escuelas"),
-    "Privacy": ("Приватність", "Privacidad"),
-    "Privacy Policy": ("Політика конфіденційності", "Política de privacidad"),
-    "Support": ("Підтримка", "Ayuda"),
-    "Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions.":
-        ("Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах.",
-         "Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones."),
-    "Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.":
-        ("Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc.",
-         "Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc."),
 }
 
 START = {
@@ -225,6 +213,7 @@ MAC = {
         ("Залиш свою пошту, і ми напишемо, коли DuckLarry для Mac буде готовий, і надішлемо код на безкоштовний місяць Pro.",
          "Déjanos tu correo y te escribiremos cuando DuckLarry para Mac esté listo, con un código para un mes gratis de Pro."),
     "Works with DuckLarry on your iPhone.": ("Працює разом із DuckLarry на iPhone.", "Funciona con DuckLarry en tu iPhone."),
+    "How to keep words from your lessons": ("Як не губити слова з уроку", "Cómo no perder las palabras de clase"),
     "A free month of Pro": ("Місяць Pro безкоштовно", "Un mes gratis de Pro"),
 }
 
@@ -236,7 +225,8 @@ def up(page):
 
 
 def tie(text, lang):
-    """A Ukrainian one-letter word stays with the word after it."""
+    """A Ukrainian one-letter word stays with the word after it, and a percent sign with its number."""
+    text = re.sub(r"(?<=\d) (?=%)", "\u00a0", text)
     return re.sub(r"(?<![\w’ʼ])([УВІЙЗАОувійзао]) (?=\S)", "\\1\u00a0", text) if lang == "uk" else text
 
 
@@ -253,6 +243,8 @@ def address(value, source, lang, target):
         whole = SECTIONS[whole][lang]
     elif whole == "privacy/":
         whole = PRIVACY[lang]
+    elif whole.startswith("articles/") and path.endswith("/"):
+        whole += lang + "/"
     else:
         stem, dot, end = whole.rpartition(".")
         if stem.startswith("img/laptop/"):      # the laptop's frames: img/laptop/d/35.avif, img/laptop/uk/d/35.avif
@@ -270,7 +262,7 @@ def page(source, lang):
     target, at = SECTIONS[source][lang], LANGS.index(lang)
     words, used = WORDS[source], set()
     text = (SITE / source / "index.html").read_text(encoding="utf-8")
-    text = re.sub(r"<!-- (look|header|film|name|language|facts|counter) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
+    text = re.sub(r"<!-- (look|header|film|footer|language|facts|counter) -->.*?<!-- /\1 -->", r"<!-- \1 --><!-- /\1 -->", text, flags=re.S)
     text = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", text, flags=re.S)    # the site's name for search engines: the start page's alone
 
     def said(w):

@@ -89,6 +89,22 @@
 @media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
 @media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
 .film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
@@ -117,6 +133,12 @@ main summary::after { content: ""; justify-self: center; width: 9px; height: 9px
 main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../img/grain.png), url(../img/glow.jpg);
+  background-image: url(../img/grain.png), image-set("../img/glow.avif" type("image/avif"), "../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
 </style>
 <!-- /look -->
 <!-- facts -->
@@ -400,10 +422,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
            position: relative; margin-top: 40px; border-radius: clamp(14px, 1.8vw, 24px);
            overflow: hidden; display: flex; justify-content: center; align-items: flex-start;
            height: calc(var(--rise) + var(--pad) + var(--pw) * .9); }
-  .panel::before { content: ""; position: absolute; inset: var(--rise) 0 0; z-index: -1; border-radius: inherit;
-                  /* The app's farm on a clear day, with no duck, blurred. */
-                  background: #88C41B url(../img/farm-bg.jpg) 50% 60% / cover;
-                  background-image: image-set("../img/farm-bg.avif" type("image/avif"), "../img/farm-bg.jpg" type("image/jpeg")); }
+  .panel::before { content: ""; position: absolute; inset: var(--rise) 0 0; z-index: -1; border-radius: inherit; }
   .phone { --w: var(--pw); width: var(--w); flex: none; padding: calc(var(--w) * .028) calc(var(--w) * .028) 0;
            background: var(--bezel); border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0;
            box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 24px 48px -20px var(--shade); }
@@ -446,17 +465,6 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
   .end .ways { margin-top: 32px; }
   .langs { margin-top: 22px; color: var(--muted); font-size: 15px; }
 
-  /* The footer is black in both themes, with the dark theme's colours. */
-  footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
-           background: #000; color: var(--text); border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
-  .foot { display: grid; gap: 32px; }
-  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
-  .foot-col { display: flex; flex-direction: column; gap: 8px; }
-  .foot-col span { color: var(--muted); font-size: 14px; }
-  .foot-col a { text-decoration: none; padding: 5px 0; margin: -5px 0; }
-  .foot-col a:hover { color: var(--pink); }
-  .small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-
   @media (max-width: 559px) {
     .s { display: inline; }
     .stage { --pw: min(40vw, 200px); }
@@ -469,16 +477,12 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
     .orbit { --pw: 42vw; }
     .ways .key { padding-left: 18px; padding-right: 18px; }
     .ways { gap: 14px; }
-    .foot-col--wide { grid-column: 1 / -1; }
   }
   @media (min-width: 720px) {
     .panel { --pw: min(22vw, 292px); --pad: clamp(36px, 4.6vw, 64px); --lap: clamp(16px, 3.2vw, 44px); }
     .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
-    .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 1080px) {
-    .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-    .small { grid-column: 1 / -1; }
   }
   @media (min-width: 960px) {
   }
@@ -656,11 +660,10 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 </section>
 </main>
 
+<!-- footer -->
 <footer>
-  <div class="wrap foot">
-    <!-- name -->
-<a class="home" href="../es/"><img src="../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
-<!-- /name -->
+  <div class="foot">
+    <a class="home" href="../es/"><img src="../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../img/ducklarry.svg#l"/></svg></a>
     <div class="foot-cols">
       <div class="foot-col">
         <span>DuckLarry</span>
@@ -669,20 +672,30 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
         <a href="../partners/es/">Para profesores y escuelas</a>
       </div>
       <div class="foot-col">
+        <span>Artículos</span>
+        <a href="../articles/lesson-words/es/">Cómo no perder las palabras de clase</a>
+        <a href="../articles/english-irregular-verbs/es/">Los verbos irregulares más usados en inglés</a>
+        <a href="../articles/german-verb-forms/es/">Las formas verbales más usadas en alemán</a>
+        <a href="../articles/anki-quizlet/es/">DuckLarry, Anki o Quizlet</a>
+        <a href="../articles/duolingo-babbel/es/">DuckLarry, Duolingo o Babbel</a>
+        <a href="../articles/story/es/">Por qué creé DuckLarry</a>
+      </div>
+      <div class="foot-col">
         <span>Privacidad</span>
         <a href="../privacy/#política-de-privacidad-de-ducklarry">Política de privacidad</a>
       </div>
-      <div class="foot-col foot-col--wide">
+      <div class="foot-col">
         <span>Ayuda</span>
         <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
       </div>
     </div>
-    <div class="small">
+    <div class="foot-small">
       <p>© 2026 Roman Shpylovyi</p>
       <p>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc.</p>
     </div>
   </div>
 </footer>
+<!-- /footer -->
 
 <script>
   // The stage: the screen plays and the tags fly out once it is in view; it

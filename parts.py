@@ -3,7 +3,8 @@
     python3 -I parts.py      writes them into every page listed in PAGES
 
 It first makes the start page and the Mac page in Ukrainian and Spanish out of
-the English ones (languages.py). Then, on every page:
+the English ones (languages.py), and the articles out of their words
+(articles.py). Then, on every page:
 
 The header is the same bar everywhere: the name, the pages, the language, the
 keys. Only the keys are each page's own. Its look is header.css; header.js closes
@@ -11,7 +12,7 @@ the list of languages. The film is one player: film.css, film.js. The two styles
 are written into each page ("look"), so that a page waits for no style file.
 
 The list of questions on the start page and the partners pages is one, too:
-questions.css.
+questions.css. The foot is one everywhere: `footer` here and footer.css.
 
 In the head, "facts" tells search engines and AI in their own form what the start
 page says in words: the app, its prices, the questions and answers. It is read off
@@ -20,7 +21,7 @@ languages, for search engines; the English pages, whose addresses are the plain
 ones, also send a reader whose browser is in Ukrainian or Spanish there.
 
 A page keeps the marks <!-- header --> and <!-- /header -->, and so for look,
-film, name, language, facts and counter; what stands between them is made here, never by hand.
+film, footer, language, facts and counter; what stands between them is made here, never by hand.
 """
 import hashlib
 import html
@@ -31,10 +32,18 @@ import re
 
 SITE = pathlib.Path(__file__).resolve().parent
 BASE = "https://ducklarry.com/"
-spec = importlib.util.spec_from_file_location("languages", SITE / "languages.py")
-languages = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(languages)
-SECTIONS = languages.SECTIONS
+
+
+def beside(name):
+    """The module `name` of this folder: with -I the folder itself is not on the path."""
+    spec = importlib.util.spec_from_file_location(name, SITE / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+languages, articles = beside("languages"), beside("articles")
+SECTIONS = {**languages.SECTIONS, **articles.sections()}
 STORE = "https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=site&amp;mt=8"  # the campaign mark for the site, for App Store Connect
 WAITLIST = "https://forms.gle/NN7zHrxRvxzzborJ6"
 
@@ -80,7 +89,7 @@ PAGES = (
     ("partners/", "en", offer("Be an early bird", "Get a code")),
     ("partners/", "uk", offer("Бути першими", "Отримати код")),
     ("partners/", "es", offer("Ser de los primeros", "Pedir un código")),
-)
+) + tuple((section, lang, link(articles.STORE, {"en": "Get the app", "uk": "Завантажити", "es": "Descargar"}[lang])) for section, words in articles.ARTICLES.items() for lang in words)
 
 # The plain address speaks the reader's language: the first of the browser's languages the site has. A reader who
 # came from another page of the site, or chose English in the list (#en), is where they want to be and stays.
@@ -95,7 +104,7 @@ SEND = """<script>
     for (var i = 0; i < list.length; i++) {
       var code = String(list[i]).slice(0, 2).toLowerCase();
       if (code === 'en') return;
-      if (code === 'uk' || code === 'es') { location.replace(code + '/' + location.search); return; }
+      if (THERE) { location.replace(code + '/' + location.search); return; }
     }
   })();
 </script>
@@ -105,8 +114,8 @@ SEND = """<script>
 def language(section, lang):
     here = SECTIONS[section]
     return "%s<link rel=\"canonical\" href=\"%s\">\n%s\n<meta property=\"og:url\" content=\"%s\">" % (
-        SEND if lang == "en" else "", BASE + here[lang],
-        "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (c, BASE + here[k]) for c, k in (("en", "en"), ("uk", "uk"), ("es", "es"), ("x-default", "en"))),
+        SEND.replace("THERE", " || ".join("code === '%s'" % c for c in ("uk", "es") if c in here)) if lang == "en" else "", BASE + here[lang],
+        "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (c, BASE + here[k]) for c, k in (("en", "en"), ("uk", "uk"), ("es", "es"), ("x-default", "en")) if k in here),
         BASE + here[lang])
 
 
@@ -124,7 +133,7 @@ def header(section, lang, key):
         language_word, name, short, DOWN, "".join(
             '<li><a href="%s" hreflang="%s" lang="%s"%s>%s%s</a></li>' % (
                 root + SECTIONS[section][c] + ("#en" if c == "en" else ""), c, c, ' aria-current="true"' if c == lang else "", n, TICK if c == lang else "")
-            for c, s, n in LANGS))
+            for c, s, n in LANGS if c in SECTIONS[section]))
     return """<nav class="nav" aria-label="DuckLarry">
   <div class="nav-bar">
     %s
@@ -171,10 +180,48 @@ def film(section, lang):
                                               pause, play, pause, root)
 
 
-def look(section):
-    """The styles of the header, the film and the questions, written into the page: nothing to wait for before it can be drawn."""
-    names = ["header.css"] if section == "mac/" else ["header.css", "film.css", "questions.css"]
-    return "<style>\n%s</style>" % "".join(re.sub(r"/\*.*?\*/\s*", "", (SITE / n).read_text(encoding="utf-8"), flags=re.S) for n in names)
+# The foot: the columns' names and lines, then Apple's words about its names.
+FOOT = {
+    "en": ("For iPhone", "For Mac", "For schools and teachers", "Articles", "Privacy", "Privacy Policy", "Support",
+           "Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc."),
+    "uk": ("Для iPhone", "Для Mac", "Для викладачів і шкіл", "Статті", "Приватність", "Політика конфіденційності", "Підтримка",
+           "Apple, логотип Apple, iPhone і Mac є торговельними марками Apple Inc., зареєстрованими у США та інших країнах і регіонах. App Store є знаком обслуговування Apple Inc."),
+    "es": ("Para iPhone", "Para Mac", "Para profesores y escuelas", "Artículos", "Privacidad", "Política de privacidad", "Ayuda",
+           "Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc."),
+}
+MAIL = "ducklarry.main@gmail.com"
+
+
+def footer(section, lang):
+    root = "../" * SECTIONS[section][lang].count("/") or "./"
+    iphone, mac, schools, read, privacy, policy, support, marks = (html.escape(languages.tie(w, lang)) for w in FOOT[lang])
+    store = STORE.replace("ct=site", "ct=tutors") if section == "partners/" else articles.STORE if section in articles.ARTICLES else STORE
+
+    def column(name, lines):
+        return '<div class="foot-col">\n        <span>%s</span>%s\n      </div>' % (name, "".join('\n        <a href="%s">%s</a>' % x for x in lines))
+
+    written = [(root + SECTIONS[s][lang], html.escape(languages.tie(words[lang]["foot"], lang))) for s, words in articles.ARTICLES.items() if lang in words]
+    columns = [column("DuckLarry", [(store, iphone), (root + SECTIONS["mac/"][lang], mac), (root + SECTIONS["partners/"][lang], schools)])]
+    columns += [column(read, written)] if written else []
+    columns += [column(privacy, [(root + languages.PRIVACY[lang], policy)]), column(support, [("mailto:" + MAIL, MAIL)])]
+    return """<footer>
+  <div class="foot">
+    %s
+    <div class="foot-cols">
+      %s
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>%s</p>
+    </div>
+  </div>
+</footer>""" % (home(root, root + SECTIONS[""][lang]), "\n      ".join(columns), marks)
+
+
+def look(section, root):
+    """The styles of the shared parts the page has, written into it: nothing to wait for before it can be drawn."""
+    names = ["header.css", "footer.css"] + (["film.css", "questions.css"] if section in ("", "partners/") else []) + (["glow.css"] if section != "mac/" else [])
+    return "<style>\n%s</style>" % "".join(re.sub(r"/\*.*?\*/\s*", "", (SITE / n).read_text(encoding="utf-8"), flags=re.S) for n in names).replace("ROOT", "" if root == "./" else root)
 
 
 # DuckLarry Pro by the page's language: the country the page names, its currency, a month, a year, and how the page
@@ -234,11 +281,12 @@ def stamp(path):
 
 def write():
     languages.make()
+    articles.make(languages.SECTIONS, languages.tie)
     for section, lang, key in PAGES:
         page = SECTIONS[section][lang]
         file, root = SITE / page / "index.html", "../" * page.count("/") or "./"
         text = file.read_text(encoding="utf-8")
-        for name, made in (("look", look(section)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("name", home(root, root + SECTIONS[""][lang])), ("language", language(section, lang)), ("facts", facts(lang, text) if section == "" else ""), ("counter", counter())):
+        for name, made in (("look", look(section, root)), ("header", header(section, lang, key)), ("film", film(section, lang)), ("footer", footer(section, lang)), ("language", language(section, lang)), ("facts", facts(lang, text) if section == "" else ""), ("counter", counter())):
             text, n = re.subn(r"<!-- %s -->.*?<!-- /%s -->" % (name, name), lambda m: "<!-- %s -->\n%s\n<!-- /%s -->" % (name, made, name), text, flags=re.S)
             assert n == 1 or (name == "film" and n == 0) or (name == "facts" and section and n == 0), "%s: the marks of the %s stand %d times" % (file, name, n)
         text = re.sub(r'((?:href|src)="([^":?]*?)(header|film|partners)\.(css|js))(?:\?v=\w+)?"', lambda m: '%s?v=%s"' % (m[1], stamp((file.parent / (m[2] + m[3] + "." + m[4])))), text)

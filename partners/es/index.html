@@ -86,6 +86,22 @@
 @media (max-width: 339px) { .under-nav { gap: 10px; } .under-nav .link { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .nav-bar .key, .nav-bar .key:active, .lang .down { transition: none; } .nav-bar .key:active { transform: none; } }
 @media print { .nav-links, .under-nav, .lang, .nav-bar .key { display: none; } }
+footer { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; background: #000; color: var(--text); border-top: 1px solid var(--line);
+         padding: 48px 0 40px; font: 400 15px/1.5 "Rubik", sans-serif; letter-spacing: -0.01em; }
+.foot { display: grid; gap: 32px; max-width: calc(1256px + 2 * var(--nav-edge)); margin: 0 auto; padding: 0 var(--nav-edge); }
+.foot .home { place-self: start; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot-col span { color: var(--muted); font-size: 14px; }
+.foot-col a { color: inherit; text-decoration: none; padding: 5px 0; margin: -5px 0; }
+.foot-col a:hover { color: var(--pink); }
+.foot-small { display: grid; gap: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.foot-small p { margin: 0; }
+@media (max-width: 559px) { .foot-col:last-child { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .foot-cols { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .foot-cols:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } .foot-small { grid-column: 1 / -1; } }
+@media print { footer { padding: 12px 0 0; background: none; border: 0; } .foot { padding: 0 var(--gutter, 0); } .foot .home, .foot-cols { display: none; } .foot-small { gap: 0; color: #6e6e73; font-size: 10px; } }
 .film { position: relative; border-radius: clamp(14px, 1.8vw, 24px); overflow: hidden; aspect-ratio: 16 / 9; background: #FF57D5; isolation: isolate; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-keys { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 10px; }
@@ -114,9 +130,15 @@ main summary::after { content: ""; justify-self: center; width: 9px; height: 9px
 main details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { main summary::after { transition: none; } }
+.panel::before, .shots, .shot {
+  background-color: #a9e234;
+  background-image: url(../../img/grain.png), url(../../img/glow.jpg);
+  background-image: url(../../img/grain.png), image-set("../../img/glow.avif" type("image/avif"), "../../img/glow.jpg" type("image/jpeg"));
+  background-position: 0 0, 72% 60%; background-size: 128px, cover; background-blend-mode: overlay, normal; }
+@media print { .panel::before, .shots, .shot { background-image: url(../../img/glow.jpg); background-position: 72% 60%; background-size: cover; background-blend-mode: normal; } }
 </style>
 <!-- /look -->
-<link rel="stylesheet" href="../partners.css?v=e5b9cd83">
+<link rel="stylesheet" href="../partners.css?v=d08e5135">
 </head>
 <body>
 
@@ -182,7 +204,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
   <h2 id="how">Las ventajas de DuckLarry</h2>
   <p class="big">La mejor medida del progreso en un idioma son las palabras. Cuantas más sabe de verdad el alumno, más puede decir.</p>
   <p>Las aplicaciones suelen enseñar a su manera, sin relación con tus clases. DuckLarry se centra en las palabras que habéis visto juntos, así que alumno y profesor avanzan en la misma dirección.</p>
-  <blockquote><p>En cuatro años he estudiado con más de 20 profesores y he probado un sinfín de aplicaciones. En ninguna encontré una conexión tan estrecha entre alumno y profesor. Por eso creé DuckLarry.</p><cite>Roman Shpylovyi, fundador de DuckLarry</cite></blockquote>
+  <blockquote><p>En cuatro años he estudiado con diez profesores y he probado un sinfín de aplicaciones. En ninguna encontré una conexión tan estrecha entre alumno y profesor. Por eso creé DuckLarry.</p><cite>Roman Shpylovyi, fundador de DuckLarry</cite></blockquote>
   <div class="shots" tabindex="0"><div><div class="phone"><picture><source srcset="../img/word-es.avif" type="image/avif"><img src="../img/word-es.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="Una palabra en DuckLarry: forget, sus significados, ejemplos con traducción y sus temas"></picture></div><div class="phone"><picture><source srcset="../img/home-es.avif" type="image/avif"><img src="../img/home-es.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="DuckLarry en su granja: 26 palabras, 13 días seguidos y el calendario de práctica"></picture></div><div class="phone"><picture><source srcset="../img/sprint-es.avif" type="image/avif"><img src="../img/sprint-es.jpg" width="660" height="1200" loading="lazy" decoding="async" alt="Una pregunta de un sprint: qué significa fish, con la respuesta correcta"></picture></div></div></div>
   <ul class="tiles"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><h3>Palabra guardada, y la clase sigue</h3><p>Basta con decirla, incluso una frase entera de una vez. También valen las expresiones que no salen en el libro.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h3>Una palabra entendida del todo</h3><p>El significado, las formas y los tiempos, y ejemplos con traducción para las palabras más usadas. Así saben cómo decirla bien.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Palabras que no se olvidan</h3><p>Cada una vuelve antes de olvidarse. Un sprint corto repasa significados, formas y tiempos, y cabe en un descanso.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><h3>La palabra justa, siempre a mano</h3><p>Las palabras se ordenan solas por temas y las de una clase pueden ir en su propio grupo. Se aprende en distintos dispositivos, incluso sin conexión.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><h3>Se nota que funciona</h3><p>Cada vez más palabras afianzadas, a la vista. La racha y el calendario ayudan a no dejarlo, y los consejos dicen qué repasar ahora.</p></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><h3>Ganas de volver cada día</h3><p>DuckLarry espera en la granja, y nadie quiere fallarle. Además hay monedas, ropa, 14 medallas y un aviso por la tarde para no perder la racha.</p></li></ul>
   <div class="path"><h3>Cada palabra pasa del «me suena» al «ya me la sé»</h3><ol class="way"><li>Nueva</li><li>En aprendizaje</li><li>Afianzada</li></ol></div>
@@ -273,6 +295,7 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 <section class="col" aria-labelledby="faq">
   <h2 id="faq">Lo importante, en pocas palabras</h2>
   <details><summary>¿Encaja DuckLarry con mi programa?</summary><p>Sí. No tiene un curso propio: el alumno añade las palabras de tus clases, uses el libro que uses.</p></details><details><summary>¿Qué idiomas se pueden aprender?</summary><p>Inglés, con los significados en español o en ucraniano, y español, con los significados en inglés o en ucraniano. Después llegarán el alemán, el francés, el italiano, el portugués y el neerlandés.</p></details><details><summary>¿Cuánto le cuesta a la escuela?</summary><p>Nada. El código para tus alumnos es gratis.</p></details><details><summary>¿Veré las palabras de mis alumnos?</summary><p>No. El diccionario es personal, y DuckLarry no tiene panel para profesores.</p></details><details><summary>¿Sirve para adolescentes?</summary><p>Sí. Si el alumno es menor de 18 años, conviene activar el código y la suscripción junto con sus padres.</p></details>
+  <p class="fine"><a href="../../articles/lesson-words/es/">Un artículo para tus alumnos: cómo no perder las palabras de clase</a></p>
   <div class="sheet"><b>Comparte la propuesta con tu equipo</b><a class="key light" href="ducklarry-es.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Descargar el PDF</a></div>
 </section>
 
@@ -286,15 +309,42 @@ main details p { padding: 0 34px 16px 0; color: var(--muted); font-size: 16px; l
 
 <div class="dock away" id="dock"><a class="key light" href="#bird">Madrugadores</a><a class="key" href="https://ig.me/m/roman.shpyl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><path d="M17.4 6.6h.01"/></svg>Instagram</a></div>
 
+<!-- footer -->
 <footer>
-  <div class="col">
-    <!-- name -->
-<a class="home" href="../../es/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
-<!-- /name -->
-    <div class="links"><a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&ct=tutors&mt=8">DuckLarry para iPhone</a><a href="../../mac/es/">DuckLarry para Mac</a><a href="../../privacy/#política-de-privacidad-de-ducklarry">Política de privacidad</a></div>
-    <p class="small">© 2026 Roman Shpylovyi<br>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc.</p>
+  <div class="foot">
+    <a class="home" href="../../es/"><img src="../../img/icon.webp" width="30" height="30" alt=""><svg class="name" viewBox="4.2 3.8 539.8 95.3" role="img" aria-label="DuckLarry"><use href="../../img/ducklarry.svg#l"/></svg></a>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span>DuckLarry</span>
+        <a href="https://apps.apple.com/app/apple-store/id6824313956?pt=129625617&amp;ct=tutors&amp;mt=8">Para iPhone</a>
+        <a href="../../mac/es/">Para Mac</a>
+        <a href="../../partners/es/">Para profesores y escuelas</a>
+      </div>
+      <div class="foot-col">
+        <span>Artículos</span>
+        <a href="../../articles/lesson-words/es/">Cómo no perder las palabras de clase</a>
+        <a href="../../articles/english-irregular-verbs/es/">Los verbos irregulares más usados en inglés</a>
+        <a href="../../articles/german-verb-forms/es/">Las formas verbales más usadas en alemán</a>
+        <a href="../../articles/anki-quizlet/es/">DuckLarry, Anki o Quizlet</a>
+        <a href="../../articles/duolingo-babbel/es/">DuckLarry, Duolingo o Babbel</a>
+        <a href="../../articles/story/es/">Por qué creé DuckLarry</a>
+      </div>
+      <div class="foot-col">
+        <span>Privacidad</span>
+        <a href="../../privacy/#política-de-privacidad-de-ducklarry">Política de privacidad</a>
+      </div>
+      <div class="foot-col">
+        <span>Ayuda</span>
+        <a href="mailto:ducklarry.main@gmail.com">ducklarry.main@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>© 2026 Roman Shpylovyi</p>
+      <p>Apple, el logotipo de Apple, iPhone y Mac son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc.</p>
+    </div>
   </div>
 </footer>
+<!-- /footer -->
 
 <script>
   // On paper, and in the PDF, the name leads to the site itself, wherever the page was printed from.
