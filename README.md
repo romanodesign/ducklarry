@@ -23,10 +23,15 @@ https://ducklarry.com/.
   named. Pictures and clips of the app in a language stand in a folder of its
   name beside the English ones (`img/uk/word.jpg` beside `img/word.jpg`;
   the laptop's frames are the same render with the screen's picture replaced).
+  On the start and teachers' pages the Ukrainian and English pictures show
+  Spanish learned, the Spanish ones English learned, and the sprint question
+  on the teachers' page is a verb form in a tense in every language.
 - `partners/` — the offer for language teachers and schools, in English
   (`partners/`), Ukrainian (`partners/uk/`) and Spanish (`partners/es/`), each
-  with the same offer as a PDF. The early-bird button
-  opens a Google Form; the privacy policy describes it.
+  with the same offer as a PDF: one partner programme with two codes. The
+  early-bird button opens a Google Form, one in English for every language of
+  the page (it asks which language the teacher teaches); the privacy policy
+  describes it.
 - `beta/` — the page for beta testers (16–30 November 2026), in English and
   Ukrainian: what DuckLarry is, how to install it through TestFlight's public
   link, and how to send feedback. Not indexed by search engines.

@@ -86,9 +86,9 @@ PAGES = (
     ("mac/", "en", link(WAITLIST, "Join waitlist", new=True)),
     ("mac/", "uk", link(WAITLIST, "Записатися", new=True)),
     ("mac/", "es", link(WAITLIST, "Apuntarme", new=True)),
-    ("partners/", "en", offer("Be an early bird", "Get a code")),
-    ("partners/", "uk", offer("Бути першими", "Отримати код")),
-    ("partners/", "es", offer("Ser de los primeros", "Pedir un código")),
+    ("partners/", "en", offer("Be an early bird", "Get the codes")),
+    ("partners/", "uk", offer("Бути першими", "Отримати коди")),
+    ("partners/", "es", offer("Ser de los primeros", "Pedir los códigos")),
 ) + tuple((section, lang, link(articles.STORE, {"en": "Get the app", "uk": "Завантажити", "es": "Descargar"}[lang])) for section, words in articles.ARTICLES.items() for lang in words)
 
 # The plain address speaks the reader's language: the first of the browser's languages the site has. A reader who
@@ -228,7 +228,7 @@ def look(section, root):
 # writes the two. They are App Store Connect's prices; a change there is a change here and in the answer on the page.
 PRICES = {
     "en": ("US", "USD", "5.99", "39.99", "$5.99", "$39.99"),
-    "uk": ("UA", "USD", "3.99", "29.99", "$3,99", "$29,99"),
+    "uk": ("UA", "USD", "5.99", "39.99", "$5,99", "$39,99"),
     "es": ("ES", "EUR", "5.99", "39.99", "5,99 €", "39,99 €"),
 }
 COUNTRIES = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE GB NO CH UA US CA AU"

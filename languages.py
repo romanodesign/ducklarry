@@ -61,15 +61,15 @@ START = {
         ("Нові слова трапляються всюди: на уроці з викладачем, у книжці, у розмові. Скажи слово вголос або введи його, у будь-якій формі.",
          "Las palabras nuevas aparecen en una clase con tu profe, en un libro, en una conversación. Di una en voz alta o escríbela, en cualquiera de sus formas."),
     "DuckLarry’s Home screen: the microphone held down, three Spanish words said, and DuckLarry lists them with their meanings, forms and topics":
-        ("Головний екран DuckLarry: мікрофон утримують, звучать три англійські слова, і DuckLarry показує їх списком зі значеннями, формами й темами",
+        ("Головний екран DuckLarry: мікрофон утримують, звучать три іспанські слова, і DuckLarry показує їх списком зі значеннями, формами й темами",
          "La pantalla de inicio de DuckLarry: con el micrófono pulsado se dicen tres palabras en inglés y DuckLarry las muestra en una lista con sus significados, formas y temas"),
     "A word in DuckLarry: querer, to want, to desire, to love, with three example sentences and its topic":
-        ("Слово в DuckLarry: forget, забувати, з трьома реченнями-прикладами й темами",
+        ("Слово в DuckLarry: querer, хотіти, любити, з трьома реченнями-прикладами й темою",
          "Una palabra en DuckLarry: forget, olvidar, con tres frases de ejemplo y sus temas"),
-    "quiero": ("forgot", "forgot"),
-    "quisiera": ("forgotten", "forgotten"),
-    "querido": ("forgetting", "forgetting"),
-    "Wanting and needing": ("Памʼять", "Memoria"),
+    "quiero": ("quiero", "forgot"),
+    "quisiera": ("quisiera", "forgotten"),
+    "querido": ("querido", "forgetting"),
+    "Wanting and needing": ("Бажання й потреби", "Memoria"),
     "Pause the animation": ("Зупинити анімацію", "Pausar la animación"),
     "Play the animation": ("Увімкнути анімацію", "Reproducir la animación"),
     "See what it means": ("Дізнайся значення", "Mira qué significa"),
@@ -139,7 +139,7 @@ START = {
          "Inglés, con los significados en español o en ucraniano, y español, con los significados en inglés o en ucraniano. Después llegarán el alemán, el francés, el italiano, el portugués y el neerlandés."),
     "How much does DuckLarry cost?": ("Скільки коштує DuckLarry?", "¿Cuánto cuesta DuckLarry?"),
     "It’s free to use, with up to 10 new words a day. DuckLarry Pro takes that limit away. In the US it costs $5.99 a month or $39.99 a year, and new subscribers get the first week of the yearly plan free. The App Store shows the price for your country.":
-        ("Користуватися можна безкоштовно, до 10 нових слів на день. DuckLarry Pro знімає це обмеження. В Україні він коштує $3,99 на місяць або $29,99 на рік. Для нових підписників перший тиждень річної підписки безкоштовний. Ціну для своєї країни видно в App Store.",
+        ("Користуватися можна безкоштовно, до 10 нових слів на день. DuckLarry Pro знімає це обмеження. В Україні він коштує $5,99 на місяць або $39,99 на рік. Для нових підписників перший тиждень річної підписки безкоштовний. Ціну для своєї країни видно в App Store.",
          "Se puede usar gratis, con hasta 10 palabras nuevas al día. DuckLarry Pro quita ese límite. En España cuesta 5,99 € al mes o 39,99 € al año, y los nuevos suscriptores tienen gratis la primera semana del plan anual. El App Store muestra el precio de tu país."),
     "Where can I get DuckLarry?": ("Де можна завантажити DuckLarry?", "¿Dónde puedo descargar DuckLarry?"),
     "In the App Store in 34 countries: the EU, the UK, Norway, Switzerland, Ukraine, the US, Canada and Australia. You need an iPhone 11 or later with iOS 26 or later.":
